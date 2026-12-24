@@ -22,6 +22,8 @@ export interface App {
   icon: string;
   seoTitle?: string;
   features: string[];
+  featureNotes?: Record<string, string>;
+  languages?: string[];
   seoKeywords: string[];
   faqs: FAQ[];
   benefits: string[];
@@ -34,15 +36,28 @@ export const apps: App[] = [
     name: "Anant Panchang: Hindu Calendar",
     topicName: "Panchang",
     tagline: "Daily Panchang, Muhurat & Festivals",
-    shortDescription: "Location-based Hindu Panchang with Tithi, Nakshatra, Vrat, Muhurat, Choghadiya, festivals, timeline, and smart reminders.",
-    longDescription: "Anant Panchang brings daily Panchang, the Hindu calendar, and festival planning into one clear Android app. Pick your city for location-accurate Tithi, Nakshatra, Yoga, Karana, Vaar, sunrise, sunset, moonrise, and moonset—then follow how each element changes through the day on a visual Panchang timeline. Check Abhijit and Brahma Muhurat alongside Rahu Kaal, Gulika Kaal, Yamaganda, Amrit Kaal, and other auspicious or cautionary windows; plan travel, puja, and ceremonies with day and night Choghadiya. Browse festivals month by month, track Ekadashi, Purnima, Amavasya, and other vrat days, set reminders for observances that matter to you, and optionally glance at key details from home screen widgets. Multiple Indian languages and a layout built for everyday use—whether you check Panchang daily or only before an important date.",
+    shortDescription: "Location-based Hindu Panchang with Tithi, Nakshatra, Muhurat Finder, Kundli matching, Choghadiya, festivals, Shraddha Finder, and reminders.",
+    longDescription: "Anant Panchang brings daily Panchang, the Hindu calendar, and festival planning into one clear Android app. Pick your city for location-based Tithi, Nakshatra, Yoga, Karana, Vaar, sunrise, sunset, moonrise, and moonset, then follow how each element changes on a visual Panchang timeline. Use the Muhurat Finder to look for dates for marriage, Griha Pravesh, a vehicle purchase, a naming ceremony, or a business start. Create a Kundli, match two saved Kundlis on the 36-point Ashtakoota scale, and save a PDF report. The Shraddha Finder works out annual and Mahalaya Shraddha days. Browse festivals month by month, set reminders, check day and night Choghadiya, save up to 8 places, share Panchang and Muhurat cards, and keep key details on your home screen with widgets. Available in 10 languages.",
     themeColor: "#FF9933", // Saffron
     category: "Utility & Lifestyle",
     playStoreUrl: "https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar",
     icon: "/panchang.webp",
     seoTitle: "Anant Panchang App | Hindu Calendar, Tithi, Vrat & Muhurat | SmartUp Tech",
-    features: ["Daily Panchang & Timeline", "Tithi, Nakshatra, Yoga & Karana", "Muhurat & Choghadiya", "Vrat & Fasting Days", "Hindu Festivals Calendar", "Location-Based Timings", "Smart Reminders & Widgets", "Multiple Indian Languages"],
-    seoKeywords: ["Anant Panchang", "Anant Panchang: Hindu Calendar", "Panchang App", "Hindu Calendar 2027", "Festival Calendar", "Muhurat App", "Choghadiya", "Ekadashi", "Vrat Reminder", "Drik Panchang", "Kalnirnay", "Hindu Calendar", "Panchangam"],
+    features: ["Daily Panchang & Timeline", "Muhurat Finder", "Kundli & Kundli Matching", "Shraddha Finder", "Hindu Festivals & Vrat", "Choghadiya & Kaal Timings", "Saved Places", "Share Cards", "Reminders & Widgets", "10 Languages"],
+    featureNotes: {
+      "Daily Panchang & Timeline": "Tithi, Nakshatra, Yoga and Karana for your city, with a timeline of when each one changes.",
+      "Muhurat Finder": "Find dates for marriage, Griha Pravesh, vehicle purchase, naming ceremony or business start.",
+      "Kundli & Kundli Matching": "Birth chart, 36-point Ashtakoota matching and PDF report. Watching a video ad may be needed to view a Kundli.",
+      "Shraddha Finder": "Annual and Mahalaya Shraddha days for this year and the next three, with reminders.",
+      "Hindu Festivals & Vrat": "Festivals by month, Ekadashi, Purnima, Amavasya, Pradosh and Sankashti, with festival muhurat timings.",
+      "Choghadiya & Kaal Timings": "Day and night Choghadiya, Rahu Kaal, Gulika, Yamaganda, Abhijit and Brahma Muhurat.",
+      "Saved Places": "Keep up to 8 places. All times follow the one you select.",
+      "Share Cards": "Share Panchang, Muhurat and Kundli images in your language.",
+      "Reminders & Widgets": "Festival and vrat notifications, plus Panchang and Sun & Moon home screen widgets.",
+      "10 Languages": "English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Tamil and Telugu."
+    },
+    languages: ["en", "hi", "bn", "gu", "kn", "ml", "mr", "or", "ta", "te"],
+    seoKeywords: ["Anant Panchang", "Anant Panchang: Hindu Calendar", "Panchang App", "Hindu Calendar 2027", "Muhurat Finder", "Kundli Matching", "Marriage Muhurat", "Shraddha Finder", "Festival Calendar", "Choghadiya", "Ekadashi", "Vrat Reminder", "Panchangam", "Kundli", "Hindu Calendar", "Drik Panchang", "Kalnirnay"],
     benefits: [
       "See exactly when Tithi, Nakshatra, Yoga, and Karana change with a day-long Panchang timeline.",
       "Plan puja, travel, and auspicious work using Muhurat, Choghadiya, and inauspicious kaal timings for your city.",
@@ -56,7 +71,10 @@ export const apps: App[] = [
       { question: "How accurate are the Muhurat and kaal timings?", answer: "Timings are computed from standard Hindu astronomical methods using your selected location, sunrise, and sunset." },
       { question: "Can I set reminders for festivals and vrat?", answer: "Yes. Smart reminders help you track festivals, Ekadashi, Purnima, Amavasya, Pradosh, and other important dates." },
       { question: "Does the app include Choghadiya and a Panchang timeline?", answer: "Yes. Day and night Choghadiya are listed with start and end times, and the timeline shows how Panchang elements shift through the day." },
-      { question: "Is the app free to use?", answer: "Yes. Anant Panchang is free to download with essential Panchang, calendar, and festival features." }
+      { question: "Is the app free to use?", answer: "Yes. Anant Panchang is free to download with essential Panchang, calendar, and festival features." },
+      { question: "Can I find an auspicious date for a wedding or Griha Pravesh?", answer: "Yes. The Muhurat Finder searches a date range for marriage, Griha Pravesh, vehicle purchase, naming ceremony and business start." },
+      { question: "Does the app make and match Kundlis?", answer: "Yes. You can create a Kundli, match two saved Kundlis on the 36-point Ashtakoota scale and save a PDF report. Results are for guidance only." },
+      { question: "Are my Kundli and Shraddha details private?", answer: "Birth details, names and dates for Kundli and Shraddha are saved on your device and are not uploaded." }
     ],
     screenshots: [
       { file: "screenshot-panchang-1.webp", title: "Daily Panchang", description: "Complete Panchang at a glance—Tithi, Nakshatra, Yoga, Karana, sunrise, sunset, and festivals for your location." },
@@ -76,15 +94,27 @@ export const apps: App[] = [
     name: "Today",
     topicName: "Today & History",
     tagline: "Every Day Has a Story",
-    shortDescription: "Discover what makes today special—international and national days, on-this-day history, famous birthdays, and memorials.",
-    longDescription: "Today is your daily companion for curiosity and context. See which international days, national observances, and awareness campaigns fall on today's date, then explore what happened on this day in history—from breakthroughs and milestones to cultural turning points. Browse famous birthdays and death anniversaries, filter discoveries by region and interest, and jump to any date on the calendar to plan ahead or look back. Daily notifications keep you in sync with meaningful anniversaries, and optional brain games offer a quick break between reads. Whether you are preparing for exams, building social content, or simply wondering why today matters, Today connects dates with stories worth knowing.",
+    shortDescription: "Discover what makes today special: stories, international and national days, on-this-day history, famous birthdays, memorials, and a daily quiz.",
+    longDescription: "Today is your daily companion for curiosity and context. Open the Moment of the day and swipe through stories, see which international and national days fall on any date, and read what happened on this day in history. Explore a timeline across the centuries, a calendar, and people born or remembered on a date, then open the full story in the built-in reader. Search for people, events, and dates, take a five-question daily quiz, play daily games, and add a home screen widget. Use Today in 10 languages, with daily notifications for dates worth knowing.",
     themeColor: "#4F46E5", // Indigo
     category: "Information",
     playStoreUrl: "https://play.google.com/store/apps/details?id=net.smartlogic.three65days",
     icon: "/today.webp",
     seoTitle: "Today App | Special Days, History, Birthdays & Daily Facts | SmartUp Tech",
-    features: ["International & National Days", "On This Day in History", "Famous Birthdays", "Death Anniversaries", "Calendar & Search", "Regional Filters", "Daily Notifications", "Daily Games & Puzzles"],
-    seoKeywords: ["International Days App", "Today Special Day", "What Happened Today in History", "Famous Birthdays Today", "Awareness Calendar", "National Days Calendar", "Daily History", "Important Days"],
+    features: ["Stories & Moment of the Day", "International & National Days", "History, Birthdays & Memorials", "Explore Tab", "Daily Quiz", "Universal Search", "Daily Games", "Widget & Notifications", "10 Languages"],
+    featureNotes: {
+      "Stories & Moment of the Day": "A quick visual look at the day's highlights, with the full story one tap away.",
+      "International & National Days": "World observances and national days for any date.",
+      "History, Birthdays & Memorials": "What happened on this day, and who was born or is remembered.",
+      "Explore Tab": "Browse by timeline, calendar or people.",
+      "Daily Quiz": "Five questions about today or yesterday, with a fact after each answer.",
+      "Universal Search": "Search people, events and dates.",
+      "Daily Games": "A fresh set of puzzles each day.",
+      "Widget & Notifications": "A home screen summary widget and optional daily reminders.",
+      "10 Languages": "English, Hindi, French, German, Italian, Dutch, Portuguese, Greek, Romanian and Spanish."
+    },
+    languages: ["en", "hi", "fr", "de", "it", "nl", "pt", "el", "ro", "es"],
+    seoKeywords: ["International Days App", "Today Special Day", "What Happened Today in History", "Famous Birthdays Today", "Daily History Quiz", "Awareness Calendar", "National Days Calendar", "Daily History", "Important Days"],
     benefits: [
       "Answer “what’s special about today?” with observances, history, and notable lives in one place.",
       "Browse any date’s international days, milestones, birthdays, and memorials for planning or learning.",
@@ -98,7 +128,9 @@ export const apps: App[] = [
       { question: "Are there daily notifications?", answer: "Yes. You can enable reminders to stay informed about important days and anniversaries." },
       { question: "Does Today include games?", answer: "Yes. Quick daily games and brain challenges are built in alongside the reading experience." },
       { question: "Who is Today useful for?", answer: "Students, teachers, history fans, quiz lovers, HR teams planning awareness days, and anyone curious about what makes each day unique." },
-      { question: "Does it work without internet?", answer: "Cached content is available offline for many views; an internet connection helps keep listings fresh." }
+      { question: "Does it work without internet?", answer: "Cached content is available offline for many views; an internet connection helps keep listings fresh." },
+      { question: "Is there a daily quiz?", answer: "Yes. A five-question quiz is available for today and yesterday, and you can share your result." },
+      { question: "Which languages does Today support?", answer: "English, Hindi, French, German, Italian, Dutch, Portuguese, Greek, Romanian and Spanish." }
     ],
     screenshots: [
       { file: "screenshot-today-9.webp", title: "Global Observances", description: "World Tapestry. Stay connected with the diverse international and national events happening every day." },
@@ -115,18 +147,31 @@ export const apps: App[] = [
     name: "Calculator+",
     topicName: "Calculator+",
     tagline: "Calculate. Convert. Understand.",
-    shortDescription: "Smart calculator with unit conversion, scientific math, and Graphy visual explanations that show how every answer was built.",
-    longDescription: "Calculator+ combines fast everyday calculations, comprehensive unit conversion, and the Graphy Engine that turns results into clear visual explanations. Use the calculator exactly as before — then open Graphy to see flowcharts, blocks, gauges, and charts that reveal how your answer was produced. From percentage and BMI to EMI and length conversion, every calculation becomes easier to understand, verify, and trust.",
+    shortDescription: "Calculator, unit and currency converter, finance calculators, and phone measuring tools, with Graphy visual explanations.",
+    longDescription: "Calculator+ puts everyday calculation, conversion, and measuring tools in one app. Use the scientific calculator, convert across 15 unit categories and world currencies, and plan money with EMI, FD, RD, and SIP calculators. Percentage, age, BMI, and fuel efficiency tools cover daily questions. The Measure section turns your phone into a bubble level, inclinometer, protractor, compass, ruler, and sound level estimator, with volume, shape, Pythagoras, and fraction helpers and saved projects you can export. Open Graphy to see how supported results were worked out, keep your favourite tools in Explore, and choose your theme and language.",
     themeColor: "#14B8A6", // Teal
     category: "Productivity",
     playStoreUrl: "https://play.google.com/store/apps/details?id=net.smartlogic.unitconverter",
     icon: "/graphy-calculator.webp",
     seoTitle: "Calculator+ App | Visual Math, Unit Conversion & Graphy | SmartUp Tech",
-    features: ["Graphy Visual Explanations", "Unit Conversion", "Scientific Calculator", "Percentage & BMI", "EMI & Finance", "History & Favorites", "Offline Mode"],
-    seoKeywords: ["Calculator+", "Calculator Plus", "Graphy Calculator", "Visual Calculator", "Unit Converter", "Percentage Calculator", "BMI Calculator", "EMI Calculator", "Graphy Engine"],
+    features: ["Scientific Calculator", "Unit & Currency Converter", "Finance Calculators", "Everyday Tools", "Measure Tools", "Measure Projects", "Graphy Visual Explanations", "Explore & Favourites", "Themes & Languages", "Daily Games"],
+    featureNotes: {
+      "Scientific Calculator": "Arithmetic, parentheses, percentages, powers and roots, with history.",
+      "Unit & Currency Converter": "15 unit categories and world currencies with searchable pickers.",
+      "Finance Calculators": "EMI, fixed deposit, recurring deposit and SIP, with charts.",
+      "Everyday Tools": "Percentage, age, BMI and fuel efficiency calculators.",
+      "Measure Tools": "Bubble level, inclinometer, protractor, compass, ruler and sound meter (an estimate, not a certified meter).",
+      "Measure Projects": "Save measurements with notes and export them as PDF or image.",
+      "Graphy Visual Explanations": "See supported calculations as connected steps and export them as PDF or PNG.",
+      "Explore & Favourites": "Pin the tools you use most and pick your start-up screen.",
+      "Themes & Languages": "Appearance choices, number formats and multiple languages.",
+      "Daily Games": "Puzzles for a short break (internet needed)."
+    },
+    languages: ["en", "de", "es", "fr", "hi", "id", "it", "nl", "pl", "pt", "ru", "tr", "vi"],
+    seoKeywords: ["Calculator+", "Calculator Plus", "Unit Converter", "Currency Converter", "EMI Calculator", "SIP Calculator", "BMI Calculator", "Percentage Calculator", "Bubble Level", "Compass", "Sound Meter", "Graphy Calculator"],
     benefits: [
       "See how every answer was built with optional Graphy visual explanations.",
-      "Convert units across 100+ categories with instant, accurate results.",
+      "Convert across 15 unit categories and world currencies as you type.",
       "Switch between flowchart, blocks, gauge, and chart renderers for the same calculation.",
       "One shared calculation engine — Graphy never computes independently of your result.",
       "Fast calculator workflows preserved; Graphy is an optional insight panel, not a replacement."
@@ -137,29 +182,36 @@ export const apps: App[] = [
       { question: "Does Graphy change my calculation result?", answer: "No. Graphy and the calculator share one calculation path. Graphy visualizes the same evaluated result; it never calculates independently." },
       { question: "Which calculators support Graphy?", answer: "Graphy is rolling out across calculators including Percentage, BMI, EMI, Length Converter, and more. Flowchart is the universal fallback for every calculator." },
       { question: "Can I still use it as a regular calculator?", answer: "Yes. Your existing fast calculator and unit conversion workflows are preserved. Graphy is optional — open it when you want to understand the math." },
-      { question: "Does it work offline?", answer: "Yes. Core calculations and unit conversions work offline. Currency rates update when you are online." }
+      { question: "Does it work offline?", answer: "Yes. Core calculations and unit conversions work offline. Currency rates update when you are online." },
+      { question: "Which finance calculators are included?", answer: "EMI, fixed deposit (FD), recurring deposit (RD) and SIP calculators." },
+      { question: "How accurate are the measuring tools?", answer: "They use your phone's sensors, so results depend on the device. The sound meter is an estimate and not a certified instrument. Audio is never recorded, stored or sent." }
     ],
-    screenshots: [
-      { file: "screenshot-graphy-1.webp", title: "Graphy Flowchart", description: "Visual Clarity. See every step from input to result in a clean, connected flowchart." },
-      { file: "screenshot-graphy-2.webp", title: "Blocks Renderer", description: "Structured Insight. Color-coded blocks break complex formulas into digestible pieces." },
-      { file: "screenshot-graphy-3.webp", title: "Unit Conversion", description: "Instant Precision. Convert length, weight, temperature, currency, and 100+ categories as you type." },
-      { file: "screenshot-graphy-4.webp", title: "Percentage & BMI", description: "Decision Support. Gauges and range indicators for percentage, BMI, and bounded results." },
-      { file: "screenshot-graphy-5.webp", title: "EMI Breakdown", description: "Financial Clarity. Bar charts and tables reveal principal, interest, and amortization at a glance." }
-    ]
+    // Add files under public/screenshots/graphy-calculator/ before listing them here.
+    screenshots: []
   },
   {
     id: "citizen-calculator",
     name: "Citizen Calculator",
     topicName: "Calculator",
     tagline: "Simplified Taxation",
-    shortDescription: "Business calculator with GST calculation, tax calculations, and daily utility functions.",
-    longDescription: "Calculate GST instantly with precision. Designed for Indian businesses and professionals who value speed and accuracy. Citizen Calculator brings the familiar interface of traditional calculators to your smartphone with added digital power.",
+    shortDescription: "GST calculator for business, with CGST and SGST split, custom tax rates, history, sharing, and unit and currency conversion.",
+    longDescription: "Calculate GST quickly with a layout that feels like a desk calculator. Citizen Calculator adds or removes GST in one tap, shows the CGST and SGST split, and keeps your own tax rates on the keys. Review history, share a calculation, and convert units and currencies in the same app. Choose a colour theme and button style, and take a break with daily games. Designed for Indian shopkeepers and businesses.",
     themeColor: "#3B82F6", // Blue
     category: "Finance",
     playStoreUrl: "https://play.google.com/store/apps/details?id=net.smartlogic.citizengstcalculator",
     icon: "/citizen-calculator.webp",
     seoTitle: "Citizen Calculator | GST & Business Calculator | SmartUp Tech",
-    features: ["GST Add/Remove", "Tax Calculations", "Percentage Calculations", "Business Calculations", "History Tape", "Custom Tax Rates"],
+    features: ["GST Add/Remove", "Custom Tax Rates", "Business Calculations", "History & Sharing", "Unit & Currency Converter", "Themes & Button Styles", "Daily Games"],
+    featureNotes: {
+      "GST Add/Remove": "One-tap GST keys with the CGST and SGST split.",
+      "Custom Tax Rates": "Set up to five of your own rates.",
+      "Business Calculations": "Percentage, grand total and auto replay.",
+      "History & Sharing": "Review past calculations and share any of them.",
+      "Unit & Currency Converter": "Convert measurements and currencies without leaving the app.",
+      "Themes & Button Styles": "Colour themes and five button styles. Some themes unlock with a video or Pro.",
+      "Daily Games": "Puzzles for a short break (internet needed)."
+    },
+    languages: ["en"],
     seoKeywords: ["GST Calculator", "Citizen Calculator", "Business Calculator", "Tax Calculator"],
     benefits: [
       "Simplify your business accounting with dedicated GST buttons.",
@@ -173,11 +225,13 @@ export const apps: App[] = [
       { question: "Is there a history feature?", answer: "Yes, the app maintains a history of your recent calculations for easy reference." },
       { question: "How do I add or remove GST?", answer: "Dedicated GST+ and GST- buttons allow you to calculate inclusive or exclusive amounts with one tap." },
       { question: "Is it suitable for shopkeepers?", answer: "Absolutely, it's designed specifically for daily business use and retail environments." },
-      { question: "Does it support large number calculations?", answer: "Yes, the calculator is optimized for high-precision business math." }
+      { question: "Does it support large number calculations?", answer: "Yes, the calculator is optimized for high-precision business math." },
+      { question: "Can I share a calculation?", answer: "Yes. Use the share button to send a calculation to your customer or contacts." },
+      { question: "Does it convert units and currencies?", answer: "Yes. The Convert tab has unit and currency converters. Currency rates need an internet connection to refresh." }
     ],
     screenshots: [
       { file: "screenshot-calculator-1.webp", title: "GST Made Simple", description: "One-Tap Tax. Dedicated GST+ and GST- buttons for lightning-fast business calculations." },
-      { file: "screenshot-calculator-2.webp", title: "Business Logic", description: "Professional Grade. Accurate percentage and markup tools designed for Indian trade." },
+      { file: "screenshot-calculator-2.webp", title: "Business Logic", description: "Professional Grade. Accurate percentage and GST tools designed for Indian trade." },
       { file: "screenshot-calculator-3.webp", title: "Calculation History", description: "Digital Tape. Review your previous steps to ensure complete accuracy in your accounting." },
       { file: "screenshot-calculator-4.webp", title: "Custom Tax Rates", description: "Tailored to You. Set up multiple tax brackets to match your specific business needs." },
       { file: "screenshot-calculator-5.webp", title: "Classic Layout", description: "Familiar Power. The reliability of a physical calculator, enhanced with digital precision." },
@@ -197,7 +251,18 @@ export const apps: App[] = [
     playStoreUrl: "https://play.google.com/store/apps/details?id=net.smartlogic.sindhitipno",
     icon: "/sindhi-tipno.webp",
     seoTitle: "Sindhi Tipno App | Sindhi Calendar, Tithi & Festival Reminders | SmartUp Tech",
-    features: ["Sindhi Festival Calendar", "Monthly & Daily Views", "Tithi & Nakshatra", "Muhurat Timings", "Sun & Moon Timings", "Moon Phases", "Upcoming Events", "Search & Reminders"],
+    features: ["Sindhi Festival Calendar", "Monthly & Daily Views", "Panchang Timeline", "Choghadiya & Muhurat", "Sun & Moon Timings", "Search & Upcoming Events", "Reminders & Widgets", "English & Hindi"],
+    featureNotes: {
+      "Sindhi Festival Calendar": "Sindhi and Hindu festivals, with a share button on each.",
+      "Monthly & Daily Views": "Month view, calendar and daily Panchang.",
+      "Panchang Timeline": "See how Tithi and Nakshatra change through the day.",
+      "Choghadiya & Muhurat": "Day and night periods with start and end times.",
+      "Sun & Moon Timings": "Sunrise, sunset, moonrise, moonset and moon phase for your city.",
+      "Search & Upcoming Events": "Find a festival or date and see what is next.",
+      "Reminders & Widgets": "Notifications, plus Panchang and Sun & Moon home screen widgets.",
+      "English & Hindi": "Use the app in either language."
+    },
+    languages: ["en", "hi"],
     seoKeywords: ["Sindhi Tipno", "Sindhi Calendar", "Sindhi Festival Calendar", "Sindhi Panchang", "Cheti Chand", "Sindhi Tipno App", "Sindhi festivals"],
     benefits: [
       "Keep Sindhi festivals and auspicious days visible in a calendar made for the community.",
@@ -212,7 +277,8 @@ export const apps: App[] = [
       { question: "Can I see Tithi, Nakshatra, and Muhurat?", answer: "Yes. Daily Tithi and Nakshatra are shown with change timings, and Muhurat details are available when you need them." },
       { question: "Does Sindhi Tipno work for my location?", answer: "Sun and moon timings are based on the location you select, so they stay relevant at home or while travelling." },
       { question: "Can I search for a festival or set reminders?", answer: "Yes. Search finds festivals and dates quickly, and smart reminders notify you before events that matter to you." },
-      { question: "Can I use it offline?", answer: "Core calendar and festival information is available offline after it has been loaded in the app." }
+      { question: "Can I use it offline?", answer: "Core calendar and festival information is available offline after it has been loaded in the app." },
+      { question: "Are there home screen widgets?", answer: "Yes. There is a Panchang widget and a Sun and Moon timings widget." }
     ],
     screenshots: [
       { file: "screenshot-tipno-1.webp", title: "Authentic Sindhi Calendar", description: "Cultural Roots. The most accurate Tipno tracking lunar phases and community dates." },

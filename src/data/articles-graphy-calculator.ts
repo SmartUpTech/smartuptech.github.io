@@ -10,7 +10,7 @@ export const graphyCalculatorArticles: Article[] = [
 		publishDate: '2026-09-06',
 		category: 'App Guide',
 		seoTitle: 'Calculator+ App | Visual Math, Unit Conversion & Graphy Engine',
-		seoDescription: 'Calculator+ combines fast calculations, 100+ unit conversions, and Graphy visual explanations. See flowcharts, blocks, and charts for every result.',
+		seoDescription: 'Calculator+ combines fast calculations, 15 unit categories, currency conversion, and Graphy visual explanations. See flowcharts, blocks, and charts for every result.',
 		content: `
 			<h2>More Than a Calculator — A Visual Math Companion</h2>
 			<p><strong>Calculator+</strong> is SmartUp Tech's next evolution of everyday calculation. It keeps everything you already rely on — a fast calculator, comprehensive unit converter, scientific keypad, and offline-ready performance — and adds something entirely new: <strong>Graphy</strong>, a visual explanation engine that shows you <em>how</em> every answer was produced.</p>
@@ -21,7 +21,7 @@ export const graphyCalculatorArticles: Article[] = [
 			<p>Calculator+ is organized around five intuitive sections:</p>
 			<ul>
 				<li><strong>Calculate</strong> — Percentage, BMI, GST, Discount, EMI, Scientific, and more specialized calculators</li>
-				<li><strong>Convert</strong> — Length, weight, temperature, area, volume, currency, and 100+ measurement categories</li>
+				<li><strong>Convert</strong> — Length, weight, temperature, area, volume, currency, and more, 15 unit categories in all</li>
 				<li><strong>Explore</strong> — Discover calculators by category and find the right tool for your task</li>
 				<li><strong>Favourites</strong> — Pin the calculators you use most for instant access</li>
 				<li><strong>History</strong> — Review past calculations with full context and re-open Graphy views</li>
@@ -48,7 +48,7 @@ export const graphyCalculatorArticles: Article[] = [
 			<h3>Key Features</h3>
 			<ul>
 				<li>Graphy visual engine with multiple renderers (flowchart, blocks, gauge, charts)</li>
-				<li>100+ unit conversion categories with instant results as you type</li>
+				<li>15 unit conversion categories with instant results as you type</li>
 				<li>Scientific calculator with expression parsing and memory</li>
 				<li>Specialized calculators: Percentage, BMI, GST, Discount, EMI, Age, Compound Interest</li>
 				<li>Calculation history, favorites, and share-ready output</li>
@@ -415,7 +415,7 @@ export const graphyCalculatorArticles: Article[] = [
 			<table>
 				<tr><th>Tab</th><th>What It Does</th><th>When to Use It</th></tr>
 				<tr><td><strong>Calculate</strong></td><td>Specialized calculators: Percentage, BMI, GST, Discount, EMI, Scientific, and more</td><td>When you need a purpose-built formula — not just basic arithmetic</td></tr>
-				<tr><td><strong>Convert</strong></td><td>100+ unit categories: length, weight, temperature, area, volume, currency, and more</td><td>When you need instant conversions as you type</td></tr>
+				<tr><td><strong>Convert</strong></td><td>15 unit categories: length, weight, temperature, area, volume, currency, and more</td><td>When you need instant conversions as you type</td></tr>
 				<tr><td><strong>Explore</strong></td><td>Browse calculators by category and discover new tools</td><td>When you are not sure which calculator fits your task</td></tr>
 				<tr><td><strong>Favourites</strong></td><td>Quick access to calculators you pin</td><td>When you use the same tools daily — BMI, GST, currency, etc.</td></tr>
 				<tr><td><strong>History</strong></td><td>Past calculations with full context; re-open Graphy views</td><td>When you need to verify or repeat a previous result</td></tr>
@@ -529,7 +529,7 @@ export const graphyCalculatorArticles: Article[] = [
 				<li>Coins, timeline, and XY graph renderers (coming progressively)</li>
 				<li>AI-powered insights and what-if suggestions</li>
 				<li>Advanced PDF export</li>
-				<li>Full catalog of 100+ specialized calculators (expanding over time)</li>
+				<li>More specialized calculators over time</li>
 			</ul>
 
 			<div class="bg-gray-50 p-8 rounded-3xl my-8 border border-gray-100">

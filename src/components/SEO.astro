@@ -129,7 +129,7 @@ const appJsonLd = app ? {
   "description": app.longDescription,
   "featureList": app.features,
   "keywords": app.seoKeywords.join(", "),
-  "inLanguage": ["en", "hi"],
+  "inLanguage": app.languages ?? ["en"],
   "countriesSupported": "IN",
 } : null;
 
