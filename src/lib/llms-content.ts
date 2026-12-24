@@ -89,7 +89,7 @@ export function buildLlmsFullTxt(): string {
 		lines.push(`- **Category:** ${app.category}`);
 		lines.push(`- **Tagline:** ${app.tagline}`);
 		lines.push(`- **Summary:** ${app.longDescription}`);
-		lines.push(`- **Features:** ${app.features.join('; ')}`);
+		lines.push('- **Features:**', ...app.features.map((f) => `  - ${f}${app.featureNotes?.[f] ? `: ${app.featureNotes[f]}` : ''}`));
 		lines.push(`- **SEO keywords:** ${app.seoKeywords.join(', ')}`);
 		lines.push('', '### FAQs', '');
 		for (const faq of app.faqs) {
