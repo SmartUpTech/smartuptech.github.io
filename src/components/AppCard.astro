@@ -1,4 +1,5 @@
 ---
+import { playLink } from '../lib/play-link';
 import type { App } from '../data/apps';
 import PlayStoreRating from './PlayStoreRating.astro';
 
@@ -59,7 +60,7 @@ const { app } = Astro.props;
 			Details
 		</a>
 		<a
-			href={app.playStoreUrl}
+			href={playLink(app, 'app-list')}
 			target="_blank"
 			rel="noopener noreferrer"
 			data-track-playstore

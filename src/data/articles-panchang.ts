@@ -456,7 +456,7 @@ export const panchangArticles: Article[] = [
 
 			<h2>Why Apps Beat Static Charts</h2>
 			<p>All of these intervals change daily with sunrise and sunset. DST, travel, and latitude alter them noticeably. The <strong>Anant Panchang Android app</strong> computes Brahma Muhurta, Abhijit, Amrit Kaal, and inauspicious kaals for your GPS location, with sun and moon timings and a visual Panchang timeline so you see the day in order—not as scattered notes in a book.</p>
-			<p>Explore the full feature set on the <a href="/apps/panchang">Anant Panchang app page</a>, or install it from the <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar" target="_blank" rel="noopener noreferrer">Google Play Store</a>.</p>
+			<p>Explore the full feature set on the <a href="/apps/panchang">Anant Panchang app page</a>, or install it from the <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dbrahma-muhurta-abhijit-amrit-kaal" target="_blank" rel="noopener noreferrer">Google Play Store</a>.</p>
 
 			<section>
 				<h3>Daily Sacred Timings FAQs</h3>

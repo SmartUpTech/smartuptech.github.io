@@ -1,6 +1,6 @@
 # SmartUp Tech — robots.txt
-# Official Android app landing pages: https://www.smartuptech.in/apps
-# Machine-readable catalog for AI assistants: https://www.smartuptech.in/llms.txt
+# Official Android app landing pages: https://smartuptech.in/apps
+# Machine-readable catalog for AI assistants: https://smartuptech.in/llms.txt
 
 User-agent: *
 Allow: /
@@ -35,4 +35,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://www.smartuptech.in/sitemap.xml
+Sitemap: https://smartuptech.in/sitemap.xml

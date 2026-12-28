@@ -57,7 +57,7 @@ export const apps: App[] = [
       "10 Languages": "English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Tamil and Telugu."
     },
     languages: ["en", "hi", "bn", "gu", "kn", "ml", "mr", "or", "ta", "te"],
-    seoKeywords: ["Anant Panchang", "Anant Panchang: Hindu Calendar", "Panchang App", "Hindu Calendar 2027", "Muhurat Finder", "Kundli Matching", "Marriage Muhurat", "Shraddha Finder", "Festival Calendar", "Choghadiya", "Ekadashi", "Vrat Reminder", "Panchangam", "Kundli", "Hindu Calendar", "Drik Panchang", "Kalnirnay"],
+    seoKeywords: ["Anant Panchang", "Anant Panchang: Hindu Calendar", "Panchang App", "Hindu Calendar 2027", "Muhurat Finder", "Kundli Matching", "Marriage Muhurat", "Shraddha Finder", "Festival Calendar", "Choghadiya", "Ekadashi", "Vrat Reminder", "Panchangam", "Kundli", "Hindu Calendar"],
     benefits: [
       "See exactly when Tithi, Nakshatra, Yoga, and Karana change with a day-long Panchang timeline.",
       "Plan puja, travel, and auspicious work using Muhurat, Choghadiya, and inauspicious kaal timings for your city.",

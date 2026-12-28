@@ -2,7 +2,6 @@
 import type { App } from '../data/apps';
 import type { Article } from '../data/articles';
 import { apps } from '../data/apps';
-import { getPlayStoreRating } from '../data/play-store-ratings';
 
 interface Props {
 	app?: App;
@@ -25,7 +24,7 @@ if (app?.icon && !article && !Astro.props.ogImage) {
   ogImage = app.icon;
 }
 
-const siteUrl = Astro.site || "https://www.smartuptech.in";
+const siteUrl = Astro.site || "https://smartuptech.in";
 
 function normalizePath(pathname: string): string {
 	let path = pathname;
@@ -68,12 +67,6 @@ const seoDescription = article
     ? `${app.shortDescription} Download ${app.name} free on Google Play for Android. ${app.features.slice(0, 4).join(', ')}.`
     : (description || "SmartUp Tech develops high-impact Android applications focused on utility, cultural heritage, and daily productivity for millions of users worldwide."));
 
-const seoKeywords = app
-  ? app.seoKeywords.join(", ")
-  : (isHomePage || isAppsIndex
-    ? apps.flatMap((entry) => entry.seoKeywords).slice(0, 24).join(", ")
-    : undefined);
-
 const applicationCategoryMap: Record<string, string> = {
   "Finance": "FinanceApplication",
   "Productivity": "UtilitiesApplication",
@@ -91,7 +84,6 @@ const organizationRef = {
 
 const appPageUrl = app ? new URL(`/apps/${app.id}`, siteUrl).href : null;
 const playPackage = app ? playPackageId(app.playStoreUrl) : null;
-const playStoreRating = app ? getPlayStoreRating(app.id) : undefined;
 
 const appJsonLd = app ? {
   "@context": "https://schema.org",
@@ -116,19 +108,8 @@ const appJsonLd = app ? {
     "availability": "https://schema.org/InStock",
     "url": app.playStoreUrl,
   },
-  ...(playStoreRating && playStoreRating.ratings > 0 ? {
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": playStoreRating.score,
-      "ratingCount": playStoreRating.ratings,
-      "reviewCount": playStoreRating.reviews,
-      "bestRating": 5,
-      "worstRating": 1,
-    },
-  } : {}),
   "description": app.longDescription,
   "featureList": app.features,
-  "keywords": app.seoKeywords.join(", "),
   "inLanguage": app.languages ?? ["en"],
   "countriesSupported": "IN",
 } : null;
@@ -195,19 +176,6 @@ const appsItemListJsonLd = (isHomePage || isAppsIndex) ? {
       "operatingSystem": "Android",
       "applicationCategory": applicationCategoryMap[entry.category] || "UtilitiesApplication",
       "description": entry.shortDescription,
-      ...((): Record<string, unknown> => {
-        const rating = getPlayStoreRating(entry.id);
-        if (!rating || rating.ratings <= 0) return {};
-        return {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: rating.score,
-            ratingCount: rating.ratings,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        };
-      })(),
     },
   })),
 } : null;
@@ -271,7 +239,6 @@ const breadcrumbJsonLd = breadcrumbs.length > 1 ? {
 <title>{seoTitle}</title>
 <meta name="title" content={seoTitle} />
 <meta name="description" content={seoDescription} />
-{seoKeywords && <meta name="keywords" content={seoKeywords} />}
 <meta name="author" content="SmartUp Tech" />
 <meta name="publisher" content="SmartUp Tech" />
 <link rel="canonical" href={canonicalURL} />
