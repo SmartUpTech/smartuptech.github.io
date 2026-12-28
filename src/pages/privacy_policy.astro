@@ -11,7 +11,7 @@ const lastUpdated = "December 2026";
 	<SEO
 		slot="head"
 		title="Privacy Policy | SmartUp Tech"
-		description="Learn how SmartUp Tech handles your data. We prioritize your privacy and transparency."
+		description="What Anant Panchang, Today, Calculator+, Citizen Calculator and Sindhi Tipno collect, the permissions they use, ads, and how to delete your data."
 	/>
 	<Navbar />
 
@@ -23,79 +23,139 @@ const lastUpdated = "December 2026";
 
 				<div class="prose prose-lg max-w-none space-y-12 text-gray-600 leading-relaxed">
 					<section class="space-y-4">
-						<p>
-							This page informs you of our policies regarding the collection, use, and disclosure of personal information when you use our Service and the choices you have associated with that data.
-						</p>
-						<p>
-							By using our apps, you agree to the collection and use of information in accordance with this policy. <strong>SmartUp Tech does not collect any personally identifiable information from its users.</strong>
-						</p>
+						<p>SmartUp Tech makes Android apps. This policy covers our apps: Anant Panchang: Hindu Calendar, Today, Calculator+, Citizen Calculator and Sindhi Tipno. Each app has its own section below. The sections at the end apply to all of them.</p>
+						<p>Questions? Write to <a href="mailto:smartlogic08@gmail.com" class="text-black underline [overflow-wrap:anywhere]">smartlogic08@gmail.com</a>.</p>
 					</section>
 
 					<section class="space-y-4">
-						<h2 class="text-3xl font-bold text-black pt-4">Information Collection and Use</h2>
-						<p>
-							We do not collect personal information directly. However, our applications utilize third-party services that may collect information used to identify you.
-						</p>
-						<p>
-							Link to the privacy policy of third-party service providers used by the app:
-						</p>
+						<h2 id="anant-panchang" class="text-2xl md:text-3xl font-bold text-black pt-4">Anant Panchang: Hindu Calendar (अनंत पंचांग)</h2>
+						<h3 class="text-xl font-bold text-black pt-4">Information we collect</h3>
+						<p>We do not ask for your name, email or phone number, and the app has no accounts or sign-in. We do not run our own server that stores user data. Google’s services process the data below, and some of it, such as the app instance ID and the advertising ID, can identify a device.</p>
+						<p>Firebase (Analytics, Crashlytics and Cloud Messaging) receives:</p>
 						<ul class="list-disc pl-6 space-y-2">
-							<li><a href="https://www.google.com/policies/privacy/" target="_blank" rel="noopener noreferrer" class="text-black underline">Google Play Services</a></li>
-							<li><a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank" rel="noopener noreferrer" class="text-black underline">AdMob</a></li>
+							<li><strong>Usage events</strong>, for example: app opened, screen viewed (such as Panchang, Timeline or Calendar), festival viewed or shared, reminder created or deleted, share image created or shared, notification opened, and a Shraddha person added, shared or exported.</li>
+							<li><strong>Settings</strong>: app language, theme, time format, number style, whether automatic location is on, and the <strong>city, state and country name</strong> you selected (not GPS coordinates).</li>
+							<li><strong>Device and app details</strong> that Google collects automatically: app instance ID, device model, OS version, country, crash reports and diagnostics.</li>
+						</ul>
+						<p>Daily notifications use Firebase Cloud Messaging topics based on the time zone of your selected city. Your phone joins and leaves these topics. Everyone gets the same blank message.</p>
+						<p><strong>Kundli birth details and Shraddha names are not part of any of this.</strong></p>
+						<p>The app uses the internet over HTTPS only, for ads, Firebase, Google Play services and Play in-app review. Panchang, Kundli and Muhurat calculations are done on your device. Widgets show the Panchang for your selected city and send no data.</p>
+						<h3 class="text-xl font-bold text-black pt-4">Permissions</h3>
+						<ul class="list-disc pl-6 space-y-2">
+							<li><strong>Approximate location</strong> (ACCESS_COARSE_LOCATION): used only while the app is open, and only if you tap to use your location, to find your city for Panchang timings. The location is matched to a city on your device. The app does not ask for precise or background location. You can pick a city by hand instead.</li>
+							<li><strong>Internet and network state</strong> (INTERNET, ACCESS_NETWORK_STATE): to connect and to check whether you are online.</li>
+							<li><strong>Notifications</strong> (POST_NOTIFICATIONS): asked only when you turn on reminders or daily updates.</li>
+							<li><strong>Start after restart</strong> (RECEIVE_BOOT_COMPLETED): so reminders and widget updates resume after your phone restarts.</li>
+							<li><strong>Vibration</strong> (VIBRATE): for notification vibration.</li>
+							<li><strong>Storage</strong> (WRITE_EXTERNAL_STORAGE, Android 9 and older only): asked only when you save a share image to the “VedicPanchang” gallery album. Newer Android needs no storage permission.</li>
+						</ul>
+						<p>The app does not use exact alarms.</p>
+						<h3 class="text-xl font-bold text-black pt-4">Ads</h3>
+						<p>The app shows Google AdMob ads: banner, full-screen (interstitial), app-open, and a rewarded video ad that is offered before a new Kundli result and to show your own name on share images. AdMob may use your Android advertising ID, IP address and device information.</p>
+						<ul class="list-disc pl-6 space-y-2">
+							<li>In the EEA, the UK and some other regions, a Google consent form (User Messaging Platform) asks for your choice. You can refuse personalised ads there and get non-personalised ads.</li>
+							<li>To change your choice later, open Settings, then Data and privacy, then Ad choices in the app (available in regions where a choice is required).</li>
+							<li>To reset or delete your advertising ID, open Android Settings, then Privacy, then Ads.</li>
+						</ul>
+						<h3 class="text-xl font-bold text-black pt-4">Third-party services</h3>
+						<ul class="list-disc pl-6 space-y-2">
+							<li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-black underline">Google Play Services</a></li>
+							<li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" class="text-black underline">Google AdMob</a></li>
+							<li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="text-black underline">Firebase Analytics, Crashlytics and Cloud Messaging</a></li>
+							<li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-black underline">Google Play in-app review (Play Core)</a></li>
+						</ul>
+						<h3 class="text-xl font-bold text-black pt-4">Data on your device</h3>
+						<p>These stay on your device and are never uploaded by us:</p>
+						<ul class="list-disc pl-6 space-y-2">
+							<li>Kundli birth details and saved kundlis</li>
+							<li>Shraddha names and dates</li>
+							<li>Your name and photo for share images, if you add them</li>
+							<li>Saved reminders and saved cities</li>
+							<li>Theme, language and time-format settings</li>
+						</ul>
+						<p>If Android backup is on, Android may back up your settings, reminders and saved cities to your own Google account, or copy them to a new phone. Kundlis, Shraddha details, and your share-image name and photo are left out.</p>
+						<h3 class="text-xl font-bold text-black pt-4">Sharing</h3>
+						<p>Share images, Kundli PDFs and Shraddha calendar files are created on your device and handed to the app you pick. We do not see them. Anything you share leaves the app only because you chose to share it.</p>
+						<h3 class="text-xl font-bold text-black pt-4">Retention and deletion</h3>
+						<ul class="list-disc pl-6 space-y-2">
+							<li>Data on your device is under your control. Delete it in the app, clear the app’s data or uninstall the app. A backup held in your Google account is managed in your Google or Android backup settings.</li>
+							<li>Firebase Analytics data is kept by Google under its standard retention settings.</li>
+							<li>To ask for deletion, email <a href="mailto:smartlogic08@gmail.com" class="text-black underline [overflow-wrap:anywhere]">smartlogic08@gmail.com</a>. Include your app instance ID if you can; without it we cannot identify your data. The app does not show this ID.</li>
+							<li>Uninstalling the app stops all collection.</li>
+						</ul>
+					</section>
+
+					<section class="space-y-4">
+						<h2 id="other-apps" class="text-2xl md:text-3xl font-bold text-black pt-4">Our other apps</h2>
+						<p>This applies to Today, Calculator+, Citizen Calculator and Sindhi Tipno.</p>
+						<p>By using our apps, you agree to the collection and use of information in accordance with this policy. <strong>SmartUp Tech does not collect any personally identifiable information from its users.</strong></p>
+						<p>We do not collect personal information directly. However, our applications utilize third-party services that may collect information used to identify you. Privacy policies of these providers:</p>
+						<ul class="list-disc pl-6 space-y-2">
+							<li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-black underline">Google Play Services</a></li>
+							<li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" class="text-black underline">AdMob</a></li>
 							<li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="text-black underline">Firebase (analytics, crash reports and notifications)</a></li>
 						</ul>
 					</section>
 
 					<section class="space-y-4">
-						<h2 class="text-3xl font-bold text-black pt-4">Device Permissions</h2>
-						<p>Permissions differ from app to app and are used only for the features that need them.</p>
+						<h2 id="today" class="text-2xl md:text-3xl font-bold text-black pt-4">Today</h2>
 						<ul class="list-disc pl-6 space-y-2">
-							<li><strong>Location:</strong> to show Panchang and calendar timings for your place, and true north in the compass.</li>
-							<li><strong>Microphone:</strong> only for the Calculator+ sound meter, while that screen is open. Audio is never recorded, stored or sent.</li>
 							<li><strong>Notifications:</strong> for the reminders and daily updates you turn on.</li>
 						</ul>
-						<p>Kundli birth details and Shraddha names and dates entered in Anant Panchang are saved on your device and are not uploaded.</p>
 					</section>
 
 					<section class="space-y-4">
-						<h2 class="text-3xl font-bold text-black pt-4">Storage</h2>
-						<p>
-							Some of our apps may require storage permissions. These permissions are used specifically to save content (such as screenshots or user-generated reports) to your device's internal storage at your request.
-						</p>
-						<p>
-							The app does not write any other hidden information to your device, nor does it read any private information from your storage.
-						</p>
+						<h2 id="calculator-plus" class="text-2xl md:text-3xl font-bold text-black pt-4">Calculator+</h2>
+						<ul class="list-disc pl-6 space-y-2">
+							<li><strong>Microphone:</strong> only for the sound meter, while that screen is open. Audio is never recorded, stored or sent.</li>
+							<li><strong>Location:</strong> for true north in the compass.</li>
+						</ul>
 					</section>
 
 					<section class="space-y-4">
-						<h2 class="text-3xl font-bold text-black pt-4">Security</h2>
-						<p>
-							We value your trust in providing us with your information, and we strive to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
-						</p>
+						<h2 id="citizen-calculator" class="text-2xl md:text-3xl font-bold text-black pt-4">Citizen Calculator</h2>
+						<ul class="list-disc pl-6 space-y-2">
+							<li>No location, microphone or notification permission is used.</li>
+						</ul>
 					</section>
 
 					<section class="space-y-4">
-						<h2 class="text-3xl font-bold text-black pt-4">Children’s Privacy</h2>
-						<p>
-							Our Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers.
-						</p>
+						<h2 id="sindhi-tipno" class="text-2xl md:text-3xl font-bold text-black pt-4">Sindhi Tipno</h2>
+						<ul class="list-disc pl-6 space-y-2">
+							<li><strong>Location:</strong> to show Panchang and calendar timings for your place.</li>
+							<li><strong>Notifications:</strong> for the reminders and daily updates you turn on.</li>
+						</ul>
 					</section>
 
 					<section class="space-y-4">
-						<h2 class="text-3xl font-bold text-black pt-4">Changes to This Privacy Policy</h2>
-						<p>
-							We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page. These changes are effective immediately after they are posted on this page.
-						</p>
+						<h2 class="text-2xl md:text-3xl font-bold text-black pt-4">Children</h2>
+						<p>Our apps are for a general audience and are not directed to children under 13. We do not knowingly collect children’s personal data. If you believe a child has given us any, please contact us at <a href="mailto:smartlogic08@gmail.com" class="text-black underline [overflow-wrap:anywhere]">smartlogic08@gmail.com</a>.</p>
 					</section>
 
 					<section class="space-y-4">
-						<h2 class="text-3xl font-bold text-black pt-4">Contact Us</h2>
-						<p>
-							If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at:
-						</p>
-						<a href="mailto:smartlogic08@gmail.com" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-black hover:opacity-70 transition-opacity underline underline-offset-8">
-							smartlogic08@gmail.com
-						</a>
+						<h2 class="text-2xl md:text-3xl font-bold text-black pt-4">Security</h2>
+						<p>We value your trust in providing us with your information, and we strive to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.</p>
+					</section>
+
+					<section class="space-y-4">
+						<h2 class="text-2xl md:text-3xl font-bold text-black pt-4">Your rights</h2>
+						<p>You can ask to access, correct or delete your personal data by emailing <a href="mailto:smartlogic08@gmail.com" class="text-black underline [overflow-wrap:anywhere]">smartlogic08@gmail.com</a>. We respond within a reasonable time.</p>
+						<ul class="list-disc pl-6 space-y-2">
+							<li><strong>India:</strong> you have rights under the Digital Personal Data Protection Act, 2023.</li>
+							<li><strong>EEA and UK:</strong> you have rights under the GDPR, including to object and to complain to your data protection authority.</li>
+							<li><strong>California:</strong> you have rights to know, delete and correct your personal information, without being treated differently for asking.</li>
+						</ul>
+					</section>
+
+					<section class="space-y-4">
+						<h2 class="text-2xl md:text-3xl font-bold text-black pt-4">Changes</h2>
+						<p>We post any new version of this policy on this page with an updated date. For material changes, we also mention it in the Play Store release notes.</p>
+					</section>
+
+					<section class="space-y-4">
+						<h2 class="text-2xl md:text-3xl font-bold text-black pt-4">Contact</h2>
+						<p>SmartUp Tech</p>
+						<a href="mailto:smartlogic08@gmail.com" class="inline-block text-xl font-bold text-black hover:opacity-70 transition-opacity underline underline-offset-8 [overflow-wrap:anywhere]">smartlogic08@gmail.com</a>
 					</section>
 				</div>
 			</div>
