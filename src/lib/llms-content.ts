@@ -2,7 +2,7 @@ import { apps } from '../data/apps';
 import { articles } from '../data/articles';
 import { formatPlayStoreScore, getPlayStoreRating } from '../data/play-store-ratings';
 
-const SITE = 'https://www.smartuptech.in';
+const SITE = 'https://smartuptech.in';
 
 function playPackageId(playStoreUrl: string): string {
 	const match = playStoreUrl.match(/[?&]id=([^&]+)/);

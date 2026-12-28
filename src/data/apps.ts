@@ -21,6 +21,8 @@ export interface App {
   playStoreUrl: string;
   icon: string;
   seoTitle?: string;
+  seoDescription?: string;
+  shareImage?: string;
   features: string[];
   featureNotes?: Record<string, string>;
   languages?: string[];
@@ -42,7 +44,9 @@ export const apps: App[] = [
     category: "Utility & Lifestyle",
     playStoreUrl: "https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar",
     icon: "/panchang.webp",
-    seoTitle: "Anant Panchang App | Hindu Calendar, Tithi, Vrat & Muhurat | SmartUp Tech",
+    seoTitle: "Anant Panchang: Hindu Calendar, Tithi, Vrat & Muhurat App",
+    seoDescription: "Android Panchang app with Tithi, Nakshatra, festivals, vrat reminders, Choghadiya, Rahu Kaal and Muhurat for your city, in 10 Indian languages.",
+    shareImage: "/share/anant-panchang.jpg",
     features: ["Daily Panchang & Timeline", "Muhurat Finder", "Kundli & Kundli Matching", "Shraddha Finder", "Hindu Festivals & Vrat", "Choghadiya & Kaal Timings", "Saved Places", "Share Cards", "Reminders & Widgets", "10 Languages"],
     featureNotes: {
       "Daily Panchang & Timeline": "Tithi, Nakshatra, Yoga and Karana for your city, with a timeline of when each one changes.",
@@ -57,7 +61,7 @@ export const apps: App[] = [
       "10 Languages": "English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Tamil and Telugu."
     },
     languages: ["en", "hi", "bn", "gu", "kn", "ml", "mr", "or", "ta", "te"],
-    seoKeywords: ["Anant Panchang", "Anant Panchang: Hindu Calendar", "Panchang App", "Hindu Calendar 2027", "Muhurat Finder", "Kundli Matching", "Marriage Muhurat", "Shraddha Finder", "Festival Calendar", "Choghadiya", "Ekadashi", "Vrat Reminder", "Panchangam", "Kundli", "Hindu Calendar", "Drik Panchang", "Kalnirnay"],
+    seoKeywords: ["Anant Panchang", "Anant Panchang: Hindu Calendar", "Panchang App", "Hindu Calendar 2027", "Muhurat Finder", "Kundli Matching", "Marriage Muhurat", "Shraddha Finder", "Festival Calendar", "Choghadiya", "Ekadashi", "Vrat Reminder", "Panchangam", "Kundli", "Hindu Calendar"],
     benefits: [
       "See exactly when Tithi, Nakshatra, Yoga, and Karana change with a day-long Panchang timeline.",
       "Plan puja, travel, and auspicious work using Muhurat, Choghadiya, and inauspicious kaal timings for your city.",

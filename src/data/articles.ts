@@ -11,6 +11,8 @@ export interface Article {
 	excerpt: string;
 	coverImage: string;
 	publishDate: string;
+	/** Set when the text of the article changes. */
+	updatedDate?: string;
 	category: string;
 	content: string;
 	seoTitle?: string;
