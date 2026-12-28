@@ -5,11 +5,6 @@
 User-agent: *
 Allow: /
 
-# Disallow build files and internal Astro paths
-Disallow: /_astro/
-Disallow: /chunks/
-Disallow: /assets/
-
 # AI / LLM crawlers (explicit allow for discoverability)
 User-agent: GPTBot
 Allow: /
