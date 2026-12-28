@@ -483,5 +483,95 @@ export const panchangArticles: Article[] = [
 			<h3>Conclusion</h3>
 			<p>Brahma Muhurta, Abhijit, and Amrit Kaal are not mystical curiosities—they are a structured way to align human attention with the sun’s daily arc. Paired with cautionary kaals, they turn the Panchang from a festival calendar into a living schedule for mindful action.</p>
 		`
+	},
+	{
+		slug: 'choghadiya-guide',
+		appId: 'panchang',
+		title: 'Choghadiya: Meaning, Seven Types and How to Read It',
+		excerpt: 'How day and night are divided into Choghadiya, what Amrut, Shubh, Labh, Chal, Udveg, Kaal and Rog mean, and the order for each weekday.',
+		coverImage: '/blog/panchang/blog-panchang-mahurat.webp',
+		publishDate: '2026-12-28',
+		category: 'Auspicious Timings',
+		content: `
+			<h2>What is Choghadiya?</h2>
+			<p>Choghadiya is a simple way to pick a good part of the day. The time from sunrise to sunset is divided into eight equal parts, and so is the time from sunset to the next sunrise. Each part has one of seven names.</p>
+			<p>Because the parts depend on sunrise and sunset, their clock times change with the date and the city. A part is about an hour and a half long, but it is longer or shorter as the days change.</p>
+
+			<h2>The seven Choghadiya</h2>
+			<ul>
+				<li><strong>Amrut</strong> (very good): worship, new beginnings, travel, purchases, health and medicine.</li>
+				<li><strong>Shubh</strong> (good): auspicious ceremonies, worship, education, family functions, starting new work.</li>
+				<li><strong>Labh</strong> (good): business and trade, buying and selling, financial deals, opening an account, study.</li>
+				<li><strong>Chal</strong> (neutral): travel and routine work. Avoid it for important or lasting new beginnings.</li>
+				<li><strong>Udveg</strong> (inauspicious): used for government and official matters. Avoid ceremonies, new ventures and signing.</li>
+				<li><strong>Kaal</strong> (inauspicious): only routine duties and charity. Avoid new work, travel and purchases.</li>
+				<li><strong>Rog</strong> (inauspicious): only work that cannot wait. Avoid new starts, travel and medical procedures you can schedule.</li>
+			</ul>
+
+			<h2>Day Choghadiya order</h2>
+			<p>Part 1 starts at sunrise.</p>
+			<div style="overflow-x:auto">
+				<table>
+					<tr><th>Part</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+					<tr><th>1</th><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td></tr>
+					<tr><th>2</th><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td></tr>
+					<tr><th>3</th><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td></tr>
+					<tr><th>4</th><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td></tr>
+					<tr><th>5</th><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td></tr>
+					<tr><th>6</th><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td></tr>
+					<tr><th>7</th><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td></tr>
+					<tr><th>8</th><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td></tr>
+				</table>
+			</div>
+
+			<h2>Night Choghadiya order</h2>
+			<p>Part 1 starts at sunset. The weekday is the one on which that sunset falls.</p>
+			<div style="overflow-x:auto">
+				<table>
+					<tr><th>Part</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+					<tr><th>1</th><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td></tr>
+					<tr><th>2</th><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td></tr>
+					<tr><th>3</th><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td></tr>
+					<tr><th>4</th><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td></tr>
+					<tr><th>5</th><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td></tr>
+					<tr><th>6</th><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td></tr>
+					<tr><th>7</th><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td><td>Shubh</td><td>Chal</td><td>Kaal</td></tr>
+					<tr><th>8</th><td>Shubh</td><td>Chal</td><td>Kaal</td><td>Udveg</td><td>Amrut</td><td>Rog</td><td>Labh</td></tr>
+				</table>
+			</div>
+
+			<h2>How to use it</h2>
+			<p>Find your city's sunrise and sunset, divide the span by eight, and count to the part you need. Choghadiya is one guide among several: many families also check <a href="/articles/panchang/rahu-kaal-explained">Rahu Kaal</a>, and use a fuller <a href="/articles/panchang/muhurat-guide">Muhurat</a> for weddings and other major events.</p>
+			<p><a href="/apps/panchang">Anant Panchang</a> lists day and night Choghadiya with start and end times for your city. Get it from <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dchoghadiya-guide" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
+		`
+	},
+	{
+		slug: 'how-to-read-todays-panchang',
+		appId: 'panchang',
+		title: "How to Read Today's Panchang",
+		excerpt: "What each line of the day's Panchang tells you, in the order most people check it: Tithi, weekday, Nakshatra, Yoga, Karana, sunrise and the timings to use or avoid.",
+		coverImage: '/blog/panchang/blog-panchang-panchang.webp',
+		publishDate: '2026-12-28',
+		category: 'Panchang Basics',
+		content: `
+			<h2>Start with your city</h2>
+			<p>A Panchang is worked out for a place. Sunrise, sunset, moonrise and the timings based on them differ from city to city, so check that the city is yours before reading anything else.</p>
+
+			<h2>The five limbs</h2>
+			<ul>
+				<li><strong>Tithi:</strong> the lunar day. It can begin or end at any hour, so note the time it changes. See <a href="/articles/panchang/tithi-explained">Tithi explained</a>.</li>
+				<li><strong>Vaar:</strong> the weekday, counted from sunrise to the next sunrise.</li>
+				<li><strong>Nakshatra:</strong> the lunar mansion the Moon is in. See the <a href="/articles/panchang/nakshatra-guide">Nakshatra guide</a>.</li>
+				<li><strong>Yoga and Karana:</strong> a combination of the Sun and Moon positions, and half of a Tithi. See <a href="/articles/panchang/yoga-and-karana-guide">Yoga and Karana</a>.</li>
+			</ul>
+
+			<h2>Sun and Moon</h2>
+			<p>Sunrise matters most: the Tithi running at sunrise usually names the day. Some festivals and fasts follow the Tithi at another time, such as noon, evening or moonrise, so a festival can fall on a day whose sunrise Tithi is different.</p>
+
+			<h2>Timings to use or avoid</h2>
+			<p>Look for <a href="/articles/panchang/brahma-muhurta-abhijit-amrit-kaal">Brahma Muhurta, Abhijit and Amrit Kaal</a> for favourable windows, <a href="/articles/panchang/rahu-kaal-explained">Rahu Kaal</a>, Yamaganda and Gulika for the ones people avoid, and <a href="/articles/panchang/choghadiya-guide">Choghadiya</a> for a quick view of the whole day.</p>
+
+			<p><a href="/apps/panchang">Anant Panchang</a> shows these for the city you pick, with a timeline of when each one changes. Get it from <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dhow-to-read-todays-panchang" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
+		`
 	}
 ];

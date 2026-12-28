@@ -11,9 +11,11 @@ interface Props {
 	ogImage?: string;
 	isHomePage?: boolean;
 	isAppsIndex?: boolean;
+	/** An article list for an app, as opposed to the app page itself. */
+	isHub?: boolean;
 }
 
-const { app, article, title, description, isHomePage = false, isAppsIndex = false } = Astro.props;
+const { app, article, title, description, isHomePage = false, isAppsIndex = false, isHub = false } = Astro.props;
 let { ogImage = "/smart-up-tech.webp" } = Astro.props;
 
 if (article?.coverImage && !Astro.props.ogImage) {
@@ -22,6 +24,12 @@ if (article?.coverImage && !Astro.props.ogImage) {
 
 if (app?.icon && !article && !Astro.props.ogImage) {
   ogImage = app.icon;
+}
+
+// A 1200x630 JPEG previews reliably in WhatsApp and other chat apps.
+const shareImage = apps.find((entry) => entry.id === (article?.appId ?? app?.id))?.shareImage;
+if (shareImage && !Astro.props.ogImage) {
+  ogImage = shareImage;
 }
 
 const siteUrl = Astro.site || "https://smartuptech.in";
@@ -63,9 +71,9 @@ const seoTitle = article
 
 const seoDescription = article
   ? (article.seoDescription || article.excerpt)
-  : (app
-    ? `${app.shortDescription} Download ${app.name} free on Google Play for Android. ${app.features.slice(0, 4).join(', ')}.`
-    : (description || "SmartUp Tech develops high-impact Android applications focused on utility, cultural heritage, and daily productivity for millions of users worldwide."));
+  : (description || (app
+    ? app.seoDescription || `${app.shortDescription} Download ${app.name} free on Google Play for Android. ${app.features.slice(0, 4).join(', ')}.`
+    : "SmartUp Tech develops high-impact Android applications focused on utility, cultural heritage, and daily productivity for millions of users worldwide."));
 
 const applicationCategoryMap: Record<string, string> = {
   "Finance": "FinanceApplication",
@@ -85,7 +93,7 @@ const organizationRef = {
 const appPageUrl = app ? new URL(`/apps/${app.id}`, siteUrl).href : null;
 const playPackage = app ? playPackageId(app.playStoreUrl) : null;
 
-const appJsonLd = app ? {
+const appJsonLd = app && !isHub ? {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": app.name,
@@ -114,7 +122,7 @@ const appJsonLd = app ? {
   "countriesSupported": "IN",
 } : null;
 
-const faqJsonLd = app && app.faqs.length > 0 ? {
+const faqJsonLd = app && !isHub && app.faqs.length > 0 ? {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": app.faqs.map((faq) => ({
@@ -182,7 +190,7 @@ const appsItemListJsonLd = (isHomePage || isAppsIndex) ? {
 
 const articleJsonLd = article ? {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": "Article",
   "headline": article.seoTitle || article.title,
   "description": article.seoDescription || article.excerpt,
   "image": new URL(article.coverImage, siteUrl).href,
@@ -195,7 +203,7 @@ const articleJsonLd = article ? {
     },
   },
   "datePublished": article.publishDate,
-  "dateModified": article.publishDate,
+  "dateModified": article.updatedDate ?? article.publishDate,
   "mainEntityOfPage": canonicalURL.href,
   "inLanguage": "en-IN",
   "keywords": article.category,
@@ -258,12 +266,18 @@ const breadcrumbJsonLd = breadcrumbs.length > 1 ? {
 <meta property="og:description" content={seoDescription} />
 <meta property="og:image" content={ogImageURL} />
 <meta property="og:image:alt" content={seoTitle} />
+{ogImage === shareImage && (
+  <>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </>
+)}
 {app && <meta property="og:see_also" content={app.playStoreUrl} />}
 
 {article && (
   <>
     <meta property="article:published_time" content={article.publishDate} />
-    <meta property="article:modified_time" content={article.publishDate} />
+    <meta property="article:modified_time" content={article.updatedDate ?? article.publishDate} />
     <meta property="article:author" content="SmartUp Tech" />
     <meta property="article:section" content={article.category} />
   </>
