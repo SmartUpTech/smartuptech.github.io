@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS } from '../../../lib/langs.ts';
+import { HOW } from '../../../lib/how.ts';
+import body from '../../../lib/how-it-is-calculated.html?raw';
+import { TOPS, placeOf, slim } from '../../../lib/site.ts';
+import { ui } from '../../../lib/i18n.ts';
+import { href } from '../../../lib/routes.ts';
+import { breadcrumbs } from '../../../lib/seo.ts';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const { lang } = Astro.params; const l = lang as any; const u = ui(l); const h = HOW[l as 'hi'];
+const place = placeOf(TOPS[0], 0, l);
+---
+<Base lang={l} title={`${h.title} | ${u.brand}`} description={h.desc} path="how-it-is-calculated/" nav="learn" ogType="article" jsonld={[breadcrumbs(l, [[u.home, ''], [u.navLearn, 'learn/panchang/'], [h.title, 'how-it-is-calculated/']]), { '@context': 'https://schema.org', '@type': 'TechArticle', headline: 'How it is calculated', inLanguage: 'en', description: h.desc, publisher: { '@type': 'Organization', name: 'SmartUp Tech' } }]} config={{ page: 'other', place: slim(place) }}>
+  <div class="in sec calc">
+    <nav class="crumbs mut"><a href={href(l, '')}>{u.home}</a> / <a href={href(l, 'learn/panchang/')}>{u.navLearn}</a></nav>
+    <h1 class="h2 hi" style="font-size:36px;margin-top:14px">{h.title}</h1>
+    {h.note && <p class="mut">{h.note}</p>}
+    <article lang="en" set:html={body}></article>
+    <p><a class="lk" href={href(l, '')}>{u.navPanchang} &rarr;</a></p>
+  </div>
+</Base>

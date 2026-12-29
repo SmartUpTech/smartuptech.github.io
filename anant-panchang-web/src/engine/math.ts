@@ -2,6 +2,7 @@
 // The operand order of every expression is kept, so rounding matches the app. App mode only: every moment is
 // an epoch millisecond, and the day starts at the place's sunrise.
 import { MAIN, EXTRA } from './moonTerms.ts';
+import { lahiri } from './lahiri.ts';
 
 export const D2R = Math.PI / 180;
 export const R2D = 180 / Math.PI;
@@ -372,14 +373,9 @@ export class PanchangMath {
     return nut;
   }
 
-  /** Lahiri ayanamsa, in degrees. */
+  /** Lahiri ayanamsa, in degrees, negated (the sidereal longitude is the tropical one plus this). Calculated in lahiri.ts. */
   calcayan(jd: number): number {
-    const t = (jd - 2415020) / 36525;
-    const om = 259.183275 - 1934.142008333206 * t + 0.0020777778 * t * t + 0.0000022222222 * t * t * t;
-    const ls = 279.696678 + 36000.76892 * t + 0.0003025 * t * t;
-    let aya = 17.23 * sin(D2R * om) + 1.27 * sin(D2R * ls * 2) - (5025.64 + 1.11 * t) * t;
-    aya = (aya - 80861.27) / 3600.0;
-    return aya;
+    return -lahiri(jd);
   }
 
   mdy2julian(m: number, d: number, y: number): number {
