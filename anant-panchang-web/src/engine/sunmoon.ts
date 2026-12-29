@@ -1,4 +1,4 @@
-import { Body, Observer, SearchAltitude, MakeTime } from 'astronomy-engine';
+import { Body, Observer, SearchRiseSet, MakeTime } from 'astronomy-engine';
 
 // Port of SunMoonCalculator.java (T. Alonso Albi, OAN Spain) and the parts of SunMoonHelper.java that the
 // Anant Panchang app uses for sunrise, sunset, moonrise and moonset.
@@ -339,53 +339,23 @@ export function sunriseMillis(year: number, month0: number, day: number, lat: nu
   } catch { return null; }
 }
 
-function moonEventAfter(startMs: number, lonRad: number, latRad: number, isRise: boolean): number | null {
-  let search = startMs;
-  if (!isRise) search += 60_000;
-  for (let i = 0; i < 5; i++) {
-    const smc = calcAt(search, lonRad, latRad);
-    const jd = isRise ? smc.moonRise : smc.moonSet;
-    if (jd !== -1) { const r = jdToMillis(jd); if (r > startMs) return r; }
-    search += 18 * 3600_000;
-  }
-  return null;
-}
-
 export interface MoonTimes { moonrise: number | null; moonset: number | null }
 
-/** Moonrise nearest to local solar noon of the date, and the moonset that follows it (rough, before the centre-of-disk refinement). */
-export function moonTimesRough(year: number, month0: number, day: number, lat: number, lon: number): MoonTimes {
-  const lonRad = lon * DEG_TO_RAD, latRad = lat * DEG_TO_RAD;
-  const dayStart = solarDayStart(year, month0, day, lon);
-  const noon = dayStart + DAY_MS / 2;
-  const m1 = moonEventAfter(noon - 18 * 3600_000, lonRad, latRad, true);
-  if (m1 === null) return { moonrise: null, moonset: null };
-  const m2 = moonEventAfter(m1, lonRad, latRad, true);
-  const d1 = Math.abs(m1 - noon);
-  const d2 = m2 !== null ? Math.abs(m2 - noon) : Infinity;
-  const rise = d1 < d2 ? m1 : m2;
-  if (rise === null) return { moonrise: null, moonset: null };
-  return { moonrise: rise, moonset: moonEventAfter(rise, lonRad, latRad, false) };
-}
-
-/** The Moon's centre crossing the horizon, found as Panchangs (Drik) time it (Sky.moonHorizon in the app). */
+/**
+ * The next moonrise or moonset within a day and a half of [fromMs], by the standard almanac definition: the Moon's upper edge
+ * on the horizon, with atmospheric refraction, from sea level. The only moonrise and moonset calculation (Sky.moonHorizon in the app).
+ */
 function moonHorizon(fromMs: number, lat: number, lon: number, rising: boolean): number | null {
-  const t = SearchAltitude(Body.Moon, new Observer(lat, lon, 0), rising ? +1 : -1, MakeTime(new Date(fromMs)), 1.0, 0.0);
+  const t = SearchRiseSet(Body.Moon, new Observer(lat, lon, 0), rising ? +1 : -1, MakeTime(new Date(fromMs)), 1.5, 0);
   return t ? t.date.getTime() : null;
 }
 
-function refine(rough: number, lat: number, lon: number, rising: boolean): number {
-  const exact = moonHorizon(rough - 30 * 60_000, lat, lon, rising);
-  if (exact === null || Math.abs(exact - rough) > 30 * 60_000) return rough;
-  return exact;
-}
-
-/** Moonrise and moonset as the app shows them (SunMoonHelper.getSunMoonInfo). */
+/** Moonrise nearest to local solar noon of the date, and the moonset that follows it (SunMoonHelper.getSunMoonInfo in the app). */
 export function moonTimes(year: number, month0: number, day: number, lat: number, lon: number): MoonTimes {
-  const r = moonTimesRough(year, month0, day, lat, lon);
-  if (r.moonrise === null) return { moonrise: null, moonset: null };
-  return {
-    moonrise: refine(r.moonrise, lat, lon, true),
-    moonset: r.moonset === null ? null : refine(r.moonset, lat, lon, false),
-  };
+  const noon = solarDayStart(year, month0, day, lon) + DAY_MS / 2;
+  const m1 = moonHorizon(noon - 18 * 3600_000, lat, lon, true);
+  if (m1 === null) return { moonrise: null, moonset: null };
+  const m2 = moonHorizon(m1 + 60_000, lat, lon, true);
+  const rise = m2 !== null && Math.abs(m2 - noon) < Math.abs(m1 - noon) ? m2 : m1;
+  return { moonrise: rise, moonset: moonHorizon(rise + 60_000, lat, lon, false) };
 }
