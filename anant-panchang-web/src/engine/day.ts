@@ -13,7 +13,7 @@ export interface DayData {
   sunrise: number | null; sunset: number | null; sunriseNext: number | null;
   moonrise: number | null; moonset: number | null;
   brahma: P.TimeSpan | null; abhijit: P.TimeSpan | null; vijay: P.TimeSpan | null;
-  rahu: P.TimeSpan | null; yamagand: P.TimeSpan | null; gulika: P.TimeSpan | null; amrit: P.TimeSpan | null;
+  rahu: P.TimeSpan | null; yamagand: P.TimeSpan | null; gulika: P.TimeSpan | null; amrit: P.TimeSpan[];
   dayChoghadiya: P.Choghadiya[]; nightChoghadiya: P.Choghadiya[];
 }
 
@@ -24,7 +24,6 @@ export function computeDay(year: number, month: number, day: number, place: Plac
   const mo = moonTimes(year, month - 1, day, place.lat, place.lon);
   const sr = s.sunrise, ss = s.sunset;
   const has = sr !== null && ss !== null;
-  const nak = panchang.nakshatras[0];
   return {
     date: { year, month, day, weekday }, place, panchang,
     sunrise: sr, sunset: ss, sunriseNext: s.sunriseNext, moonrise: mo.moonrise, moonset: mo.moonset,
@@ -34,7 +33,7 @@ export function computeDay(year: number, month: number, day: number, place: Plac
     rahu: has ? P.rahuKaal(weekday, sr!, ss!) : null,
     yamagand: has ? P.yamagand(weekday, sr!, ss!) : null,
     gulika: has ? P.gulika(weekday, sr!, ss!) : null,
-    amrit: nak ? P.amritKaal(nak.name, nak.start, nak.end) : null,
+    amrit: sr !== null && s.sunriseNext !== null ? P.amritKaals(panchang.nakshatras, sr, s.sunriseNext) : [],
     dayChoghadiya: has ? P.dayChoghadiya(weekday, sr!, ss!) : [],
     nightChoghadiya: ss !== null && s.sunriseNext !== null ? P.nightChoghadiya(weekday, ss, s.sunriseNext) : [],
   };

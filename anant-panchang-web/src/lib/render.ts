@@ -186,7 +186,7 @@ ${dayFest.length ? `<div class="chips fest-row">${festivalChips(dayFest, ctx, 8)
 
   const hours = `<section class="in sec"><div class="eyebrow">${a.choghadiya}</div><h2 class="h2 hi">${u.hourByHour}</h2><p class="mut small">${u.hourByHourSub}</p>
 <div class="card pad">${dayBar(d, ctx)}</div>
-<div class="two"><div class="card pad"><h3>${icon('check-good', 20)}${u.doToday}</h3>${periodRow(a.brahma_muhurta, d.brahma, tz, 'good')}${periodRow(a.abhijit_muhurat, d.abhijit, tz, 'good')}${periodRow(a.vijay_muhurat, d.vijay, tz, 'good')}${periodRow(a.amrit_kaal, d.amrit, tz, 'good')}</div>
+<div class="two"><div class="card pad"><h3>${icon('check-good', 20)}${u.doToday}</h3>${periodRow(a.brahma_muhurta, d.brahma, tz, 'good')}${periodRow(a.abhijit_muhurat, d.abhijit, tz, 'good')}${periodRow(a.vijay_muhurat, d.vijay, tz, 'good')}${d.amrit.map(x => periodRow(a.amrit_kaal, x, tz, 'good')).join('')}</div>
 <div class="card pad"><h3>${icon('warn-bad', 20)}${u.avoidToday}</h3>${periodRow(a.rahu_kaal, d.rahu, tz, 'bad')}${periodRow(a.yamagand, d.yamagand, tz, 'bad')}${periodRow(a.gulika_kaal, d.gulika, tz, 'bad')}</div></div>
 <div class="two">${chogTable(u.dayChoghadiya, d.dayChoghadiya, d, ctx)}${chogTable(u.nightChoghadiya, d.nightChoghadiya, d, ctx)}</div>
 <p><a class="lk" href="${href(ctx.lang, 'learn/choghadiya/')}">${u.learnAbout} ${arrow()}</a></p></section>`;
