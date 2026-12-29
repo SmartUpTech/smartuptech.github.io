@@ -345,6 +345,22 @@ export interface MoonTimes { moonrise: number | null; moonset: number | null }
  * The next moonrise or moonset within a day and a half of [fromMs], by the standard almanac definition: the Moon's upper edge
  * on the horizon, with atmospheric refraction, from sea level. The only moonrise and moonset calculation (Sky.moonHorizon in the app).
  */
+/** Moonrise nearest to local solar noon of the date, and the moonset that follows it (rough, before the centre-of-disk refinement). */
+export function moonTimesRough(year: number, month0: number, day: number, lat: number, lon: number): MoonTimes {
+  const lonRad = lon * DEG_TO_RAD, latRad = lat * DEG_TO_RAD;
+  const dayStart = solarDayStart(year, month0, day, lon);
+  const noon = dayStart + DAY_MS / 2;
+  const m1 = moonEventAfter(noon - 18 * 3600_000, lonRad, latRad, true);
+  if (m1 === null) return { moonrise: null, moonset: null };
+  const m2 = moonEventAfter(m1, lonRad, latRad, true);
+  const d1 = Math.abs(m1 - noon);
+  const d2 = m2 !== null ? Math.abs(m2 - noon) : Infinity;
+  const rise = d1 < d2 ? m1 : m2;
+  if (rise === null) return { moonrise: null, moonset: null };
+  return { moonrise: rise, moonset: moonEventAfter(rise, lonRad, latRad, false) };
+}
+
+/** The Moon's centre crossing the horizon, found as reference Panchangs time it (Sky.moonHorizon in the app). */
 function moonHorizon(fromMs: number, lat: number, lon: number, rising: boolean): number | null {
   const t = SearchRiseSet(Body.Moon, new Observer(lat, lon, 0), rising ? +1 : -1, MakeTime(new Date(fromMs)), 1.5, 0);
   return t ? t.date.getTime() : null;

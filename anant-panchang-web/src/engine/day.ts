@@ -27,8 +27,8 @@ export function computeDay(year: number, month: number, day: number, place: Plac
   return {
     date: { year, month, day, weekday }, place, panchang,
     sunrise: sr, sunset: ss, sunriseNext: s.sunriseNext, moonrise: mo.moonrise, moonset: mo.moonset,
-    brahma: sr !== null ? P.brahmaMuhurta(sr, s.sunsetPrev) : null,
-    abhijit: has && weekday !== 3 ? P.abhijit(sr!, ss!) : null, // none on a Wednesday, as in the app and Drik Panchang
+    brahma: sr !== null ? P.brahmaMuhurta(sr) : null,
+    abhijit: has && weekday !== 3 ? P.abhijit(sr!, ss!) : null, // none on a Wednesday, as in the app
     vijay: has ? P.vijay(sr!, ss!) : null,
     rahu: has ? P.rahuKaal(weekday, sr!, ss!) : null,
     yamagand: has ? P.yamagand(weekday, sr!, ss!) : null,
