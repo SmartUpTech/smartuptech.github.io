@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS } from '../../../lib/langs.ts';
+import { LEARN, TOPICS } from '../../../lib/learn.ts';
+import { TOPS, placeOf, slim } from '../../../lib/site.ts';
+import { ui } from '../../../lib/i18n.ts';
+import { href } from '../../../lib/routes.ts';
+import { breadcrumbs } from '../../../lib/seo.ts';
+export function getStaticPaths() { return LANGS.flatMap((lang) => TOPICS.map((topic) => ({ params: { lang, topic } }))); }
+const { lang, topic } = Astro.params; const l = lang as any; const t = topic as (typeof TOPICS)[number];
+const u = ui(l); const e = LEARN[l as 'hi'][t];
+const place = placeOf(TOPS[0], 0, l);
+const desc = e.p[0];
+---
+<Base lang={l} title={`${e.h} | ${u.brand}`} description={desc} path={`learn/${t}/`} nav="learn" ogType="article" jsonld={[breadcrumbs(l, [[u.home, ''], [u.navLearn, `learn/panchang/`], [e.h, `learn/${t}/`]]), { '@context': 'https://schema.org', '@type': 'Article', headline: e.h, inLanguage: l, description: desc, publisher: { '@type': 'Organization', name: 'SmartUp Tech' } }]} config={{ page: 'other', place: slim(place) }}>
+  <div class="in sec prose">
+    <nav class="crumbs mut"><a href={href(l, '')}>{u.home}</a> / <a href={href(l, 'learn/panchang/')}>{u.navLearn}</a></nav>
+    <h1 class="h2 hi" style="font-size:36px;margin-top:14px">{e.h}</h1>
+    {e.p.map((p) => <p>{p}</p>)}
+    <div class="tabs">{TOPICS.map((x) => <a href={href(l, `learn/${x}/`)} aria-current={x === t ? 'page' : undefined}>{LEARN[l as 'hi'][x].h.replace(/\?$/, '')}</a>)}</div>
+    <p><a class="lk" href={href(l, '')}>{u.navPanchang} &rarr;</a></p>
+  </div>
+</Base>

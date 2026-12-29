@@ -1,0 +1,737 @@
+[
+ {
+  "slug": "new-delhi",
+  "name": {
+   "en": "New Delhi",
+   "hi": "नई दिल्ली",
+   "mr": "नवी दिल्ली",
+   "gu": "નવી દિલ્હી"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Delhi",
+  "lat": 28.6358,
+  "lon": 77.2245,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "mumbai",
+  "name": {
+   "en": "Mumbai",
+   "hi": "मुंबई",
+   "mr": "मुंबई",
+   "gu": "મુંબઈ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Maharashtra",
+  "lat": 19.0728,
+  "lon": 72.8826,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "bengaluru",
+  "name": {
+   "en": "Bengaluru",
+   "hi": "बेंगलुरु",
+   "mr": "बेंगळुरू",
+   "gu": "બેંગલુરુ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Karnataka",
+  "lat": 12.9719,
+  "lon": 77.5937,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "hyderabad",
+  "name": {
+   "en": "Hyderabad",
+   "hi": "हैदराबाद",
+   "mr": "हैदराबाद",
+   "gu": "હૈદરાબાદ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Telangana",
+  "lat": 17.384,
+  "lon": 78.4564,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "ahmedabad",
+  "name": {
+   "en": "Ahmedabad",
+   "hi": "अहमदाबाद",
+   "mr": "अहमदाबाद",
+   "gu": "અમદાવાદ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Gujarat",
+  "lat": 23.0258,
+  "lon": 72.5873,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "chennai",
+  "name": {
+   "en": "Chennai",
+   "hi": "चेन्नई",
+   "mr": "चेन्नई",
+   "gu": "ચેન્નઈ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Tamil Nadu",
+  "lat": 13.0878,
+  "lon": 80.2785,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "kolkata",
+  "name": {
+   "en": "Kolkata",
+   "hi": "कोलकाता",
+   "mr": "कोलकाता",
+   "gu": "કોલકાતા"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "West Bengal",
+  "lat": 22.5411,
+  "lon": 88.3378,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "pune",
+  "name": {
+   "en": "Pune",
+   "hi": "पुणे",
+   "mr": "पुणे",
+   "gu": "પુણે"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Maharashtra",
+  "lat": 18.5196,
+  "lon": 73.8554,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "jaipur",
+  "name": {
+   "en": "Jaipur",
+   "hi": "जयपुर",
+   "mr": "जयपूर",
+   "gu": "જયપુર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Rajasthan",
+  "lat": 27.0,
+  "lon": 76.0,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "lucknow",
+  "name": {
+   "en": "Lucknow",
+   "hi": "लखनऊ",
+   "mr": "लखनौ",
+   "gu": "લખનૌ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttar Pradesh",
+  "lat": 26.8393,
+  "lon": 80.9231,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "surat",
+  "name": {
+   "en": "Surat",
+   "hi": "सूरत",
+   "mr": "सुरत",
+   "gu": "સુરત"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Gujarat",
+  "lat": 21.178,
+  "lon": 72.8119,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "nagpur",
+  "name": {
+   "en": "Nagpur",
+   "hi": "नागपुर",
+   "mr": "नागपूर",
+   "gu": "નાગપુર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Maharashtra",
+  "lat": 21.1463,
+  "lon": 79.0849,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "indore",
+  "name": {
+   "en": "Indore",
+   "hi": "इंदौर",
+   "mr": "इंदूर",
+   "gu": "ઇન્દોર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Madhya Pradesh",
+  "lat": 22.6667,
+  "lon": 75.75,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "bhopal",
+  "name": {
+   "en": "Bhopal",
+   "hi": "भोपाल",
+   "mr": "भोपाळ",
+   "gu": "ભોપાલ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Madhya Pradesh",
+  "lat": 23.2547,
+  "lon": 77.4029,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "patna",
+  "name": {
+   "en": "Patna",
+   "hi": "पटना",
+   "mr": "पाटणा",
+   "gu": "પટના"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Bihar",
+  "lat": 25.4167,
+  "lon": 85.1667,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "vadodara",
+  "name": {
+   "en": "Vadodara",
+   "hi": "वडोदरा",
+   "mr": "वडोदरा",
+   "gu": "વડોદરા"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Gujarat",
+  "lat": 22.2994,
+  "lon": 73.2081,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "rajkot",
+  "name": {
+   "en": "Rajkot",
+   "hi": "राजकोट",
+   "mr": "राजकोट",
+   "gu": "રાજકોટ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Gujarat",
+  "lat": 22.3333,
+  "lon": 70.8333,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "nashik",
+  "name": {
+   "en": "Nashik",
+   "hi": "नासिक",
+   "mr": "नाशिक",
+   "gu": "નાસિક"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Maharashtra",
+  "lat": 19.9973,
+  "lon": 73.791,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "varanasi",
+  "name": {
+   "en": "Varanasi",
+   "hi": "वाराणसी",
+   "mr": "वाराणसी",
+   "gu": "વારાણસી"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttar Pradesh",
+  "lat": 25.3167,
+  "lon": 83.0104,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "agra",
+  "name": {
+   "en": "Agra",
+   "hi": "आगरा",
+   "mr": "आग्रा",
+   "gu": "આગ્રા"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttar Pradesh",
+  "lat": 27.1833,
+  "lon": 78.0167,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "kanpur",
+  "name": {
+   "en": "Kanpur",
+   "hi": "कानपुर",
+   "mr": "कानपूर",
+   "gu": "કાનપુર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttar Pradesh",
+  "lat": 26.4652,
+  "lon": 80.3498,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "ludhiana",
+  "name": {
+   "en": "Ludhiana",
+   "hi": "लुधियाना",
+   "mr": "लुधियाना",
+   "gu": "લુધિયાણા"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Punjab",
+  "lat": 30.912,
+  "lon": 75.8538,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "chandigarh",
+  "name": {
+   "en": "Chandigarh",
+   "hi": "चंडीगढ़",
+   "mr": "चंदीगड",
+   "gu": "ચંડીગઢ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Chandigarh",
+  "lat": 30.7363,
+  "lon": 76.7884,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "ranchi",
+  "name": {
+   "en": "Ranchi",
+   "hi": "रांची",
+   "mr": "रांची",
+   "gu": "રાંચી"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Jharkhand",
+  "lat": 23.3432,
+  "lon": 85.3094,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "guwahati",
+  "name": {
+   "en": "Guwahati",
+   "hi": "गुवाहाटी",
+   "mr": "गुवाहाटी",
+   "gu": "ગુવાહાટી"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Assam",
+  "lat": 26.1844,
+  "lon": 91.7458,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "thiruvananthapuram",
+  "name": {
+   "en": "Thiruvananthapuram",
+   "hi": "तिरुवनंतपुरम",
+   "mr": "तिरुवनंतपुरम",
+   "gu": "તિરુવનંતપુરમ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Kerala",
+  "lat": 8.604,
+  "lon": 76.9857,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "kochi",
+  "name": {
+   "en": "Cochin",
+   "hi": "कोच्चि",
+   "mr": "कोची",
+   "gu": "કોચી"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Kerala",
+  "lat": 9.9399,
+  "lon": 76.2602,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "coimbatore",
+  "name": {
+   "en": "Coimbatore",
+   "hi": "कोयंबत्तूर",
+   "mr": "कोइंबतूर",
+   "gu": "કોઇમ્બતુર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Tamil Nadu",
+  "lat": 10.8,
+  "lon": 77.09,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "visakhapatnam",
+  "name": {
+   "en": "Visakhapatnam",
+   "hi": "विशाखापत्तनम",
+   "mr": "विशाखापट्टणम",
+   "gu": "વિશાખાપટ્ટનમ"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Andhra Pradesh",
+  "lat": 17.6801,
+  "lon": 83.2016,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "amritsar",
+  "name": {
+   "en": "Amritsar",
+   "hi": "अमृतसर",
+   "mr": "अमृतसर",
+   "gu": "અમૃતસર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Punjab",
+  "lat": 31.67,
+  "lon": 74.84,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "dehradun",
+  "name": {
+   "en": "Dehradun",
+   "hi": "देहरादून",
+   "mr": "डेहराडून",
+   "gu": "દેહરાદૂન"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttarakhand",
+  "lat": 30.33,
+  "lon": 78.06,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "raipur",
+  "name": {
+   "en": "Raipur",
+   "hi": "रायपुर",
+   "mr": "रायपूर",
+   "gu": "રાયપુર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Chhattisgarh",
+  "lat": 21.2562,
+  "lon": 81.6902,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "bhubaneswar",
+  "name": {
+   "en": "Bhubaneswar",
+   "hi": "भुवनेश्वर",
+   "mr": "भुवनेश्वर",
+   "gu": "ભુવનેશ્વર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Odisha",
+  "lat": 20.2724,
+  "lon": 85.8338,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "ujjain",
+  "name": {
+   "en": "Ujjain",
+   "hi": "उज्जैन",
+   "mr": "उज्जैन",
+   "gu": "ઉજ્જૈન"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Madhya Pradesh",
+  "lat": 23.4167,
+  "lon": 75.5,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "mathura",
+  "name": {
+   "en": "Mathura",
+   "hi": "मथुरा",
+   "mr": "मथुरा",
+   "gu": "મથુરા"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttar Pradesh",
+  "lat": 27.6333,
+  "lon": 77.5833,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "ayodhya",
+  "name": {
+   "en": "Ayodhya",
+   "hi": "अयोध्या",
+   "mr": "अयोध्या",
+   "gu": "અયોધ્યા"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttar Pradesh",
+  "lat": 26.7991,
+  "lon": 82.2047,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "haridwar",
+  "name": {
+   "en": "Haridwar",
+   "hi": "हरिद्वार",
+   "mr": "हरिद्वार",
+   "gu": "હરિદ્વાર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Uttarakhand",
+  "lat": 29.9479,
+  "lon": 78.1603,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "kolhapur",
+  "name": {
+   "en": "Kolhapur",
+   "hi": "कोल्हापुर",
+   "mr": "कोल्हापूर",
+   "gu": "કોલ્હાપુર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Maharashtra",
+  "lat": 16.6901,
+  "lon": 74.2298,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "solapur",
+  "name": {
+   "en": "Solapur",
+   "hi": "सोलापुर",
+   "mr": "सोलापूर",
+   "gu": "સોલાપુર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Maharashtra",
+  "lat": 17.75,
+  "lon": 75.5,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "jamnagar",
+  "name": {
+   "en": "Jamnagar",
+   "hi": "जामनगर",
+   "mr": "जामनगर",
+   "gu": "જામનગર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Gujarat",
+  "lat": 22.4729,
+  "lon": 70.0667,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "bhavnagar",
+  "name": {
+   "en": "Bhavnagar",
+   "hi": "भावनगर",
+   "mr": "भावनगर",
+   "gu": "ભાવનગર"
+  },
+  "country": "India",
+  "countryId": 101,
+  "state": "Gujarat",
+  "lat": 21.7629,
+  "lon": 72.1533,
+  "tz": "Asia/Kolkata"
+ },
+ {
+  "slug": "new-york",
+  "name": {
+   "en": "New York City",
+   "hi": "न्यूयॉर्क",
+   "mr": "न्यूयॉर्क",
+   "gu": "ન્યૂયોર્ક"
+  },
+  "country": "United States",
+  "countryId": 233,
+  "state": "New York",
+  "lat": 40.7143,
+  "lon": -74.006,
+  "tz": "America/New_York"
+ },
+ {
+  "slug": "london",
+  "name": {
+   "en": "London",
+   "hi": "लंदन",
+   "mr": "लंडन",
+   "gu": "લંડન"
+  },
+  "country": "United Kingdom",
+  "countryId": 232,
+  "state": "Westminster",
+  "lat": 51.5085,
+  "lon": -0.1257,
+  "tz": "Europe/London"
+ },
+ {
+  "slug": "dubai",
+  "name": {
+   "en": "Dubai",
+   "hi": "दुबई",
+   "mr": "दुबई",
+   "gu": "દુબઈ"
+  },
+  "country": "United Arab Emirates",
+  "countryId": 231,
+  "state": "Dubai",
+  "lat": 25.0657,
+  "lon": 55.1713,
+  "tz": "Asia/Dubai"
+ },
+ {
+  "slug": "singapore",
+  "name": {
+   "en": "Singapore",
+   "hi": "सिंगापुर",
+   "mr": "सिंगापूर",
+   "gu": "સિંગાપોર"
+  },
+  "country": "Singapore",
+  "countryId": 199,
+  "state": "Central Singapore",
+  "lat": 1.2897,
+  "lon": 103.8501,
+  "tz": "Asia/Singapore"
+ },
+ {
+  "slug": "sydney",
+  "name": {
+   "en": "Sydney",
+   "hi": "सिडनी",
+   "mr": "सिडनी",
+   "gu": "સિડની"
+  },
+  "country": "Australia",
+  "countryId": 14,
+  "state": "New South Wales",
+  "lat": -33.8678,
+  "lon": 151.2073,
+  "tz": "Australia/Sydney"
+ },
+ {
+  "slug": "toronto",
+  "name": {
+   "en": "Toronto",
+   "hi": "टोरंटो",
+   "mr": "टोरंटो",
+   "gu": "ટોરોન્ટો"
+  },
+  "country": "Canada",
+  "countryId": 39,
+  "state": "Ontario",
+  "lat": 43.7001,
+  "lon": -79.4163,
+  "tz": "America/Toronto"
+ },
+ {
+  "slug": "los-angeles",
+  "name": {
+   "en": "Los Angeles",
+   "hi": "लॉस एंजिल्स",
+   "mr": "लॉस एंजेलिस",
+   "gu": "લોસ એન્જલસ"
+  },
+  "country": "United States",
+  "countryId": 233,
+  "state": "California",
+  "lat": 34.0522,
+  "lon": -118.2437,
+  "tz": "America/Los_Angeles"
+ },
+ {
+  "slug": "kathmandu",
+  "name": {
+   "en": "Kathmandu",
+   "hi": "काठमांडू",
+   "mr": "काठमांडू",
+   "gu": "કાઠમંડૂ"
+  },
+  "country": "Nepal",
+  "countryId": 154,
+  "state": "Bagmati",
+  "lat": 27.709,
+  "lon": 85.2849,
+  "tz": "Asia/Kathmandu"
+ }
+]

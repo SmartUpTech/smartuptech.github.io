@@ -31,3 +31,4 @@ User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://smartuptech.in/sitemap.xml
+Sitemap: https://smartuptech.in/anant-panchang-web/sitemap.xml

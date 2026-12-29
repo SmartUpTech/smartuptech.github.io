@@ -6,6 +6,12 @@ import CTAButton from '../components/CTAButton.astro';
 ---
 
 <Layout title="Page not found | SmartUp Tech">
+	<script is:inline>
+		// Anant Panchang pages for dates outside the pre-built window are made in the browser: send them to the live page.
+		var m = location.pathname.match(/^\/anant-panchang-web\/(hi|en|mr|gu)\/panchang\/([a-z0-9-]+)\/(\d{4}-\d{2}-\d{2})\/?$/);
+		if (m) location.replace('/anant-panchang-web/' + m[1] + '/panchang/?c=' + m[2] + '&d=' + m[3]);
+	</script>
+
 	<Fragment slot="head">
 		<title>Page not found | SmartUp Tech</title>
 		<meta name="robots" content="noindex" />

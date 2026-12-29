@@ -1,0 +1,35 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { LANGS } from '../../../../lib/langs.ts';
+import { TOPS, placeOf, slim, BUILD_NOW } from '../../../../lib/site.ts';
+import { YEARS } from '../../../../lib/festivalData.ts';
+import { monthHtml } from '../../../../lib/context.ts';
+import { renderFestivalList } from '../../../../lib/render.ts';
+import { TITLES, breadcrumbs } from '../../../../lib/seo.ts';
+import { ui, gregMonthName } from '../../../../lib/i18n.ts';
+import { href } from '../../../../lib/routes.ts';
+import { shows, sortFestivals } from '../../../../lib/festivals.ts';
+export function getStaticPaths() { return LANGS.flatMap((lang) => YEARS.flatMap((year) => Array.from({ length: 12 }, (_, i) => ({ params: { lang, year: String(year), month: String(i + 1) } })))); }
+const { lang, year, month } = Astro.params; const l = lang as any; const y = +year!, m = +month!;
+const u = ui(l), T = TITLES[l as 'hi'];
+const place = placeOf(TOPS[0], 0, l);
+const { html, ctx } = await monthHtml(l, place, y, m, BUILD_NOW);
+const monthName = gregMonthName(l, m);
+const v = { month: monthName, year: String(y), place: place.displayName! };
+const prev = m === 1 ? [y - 1, 12] : [y, m - 1], next = m === 12 ? [y + 1, 1] : [y, m + 1];
+const inMonth = sortFestivals([...ctx.festivals.entries()].filter(([d]) => d.startsWith(`${y}-${String(m).padStart(2, '0')}`)).flatMap(([, f]) => f).filter((f) => f.p <= 2 && shows(f, ctx.system))).sort((a, b) => a.d.localeCompare(b.d));
+const has = (yy: number) => YEARS.includes(yy);
+---
+<Base lang={l} title={T.month(v)} description={T.monthDesc(v)} path={`calendar/${y}/${m}/`} nav="calendar" jsonld={[breadcrumbs(l, [[u.home, ''], [u.navCalendar, `calendar/${y}/${m}/`]])]} config={{ page: 'month', place: slim(place), year: y, month: m }}>
+  <div class="in sec">
+    <div class="eyebrow">{u.navCalendar}</div>
+    <h1 class="h2 hi">{monthName} {y}</h1>
+    <p class="mut small"><span id="month-place">{place.displayName}</span> · {u.sunriseNote}</p>
+    <div class="tabs">
+      {has(prev[0]) && <a href={href(l, `calendar/${prev[0]}/${prev[1]}/`)} rel="prev">&larr; {gregMonthName(l, prev[1])} {prev[0]}</a>}
+      {has(next[0]) && <a href={href(l, `calendar/${next[0]}/${next[1]}/`)} rel="next">{gregMonthName(l, next[1])} {next[0]} &rarr;</a>}
+    </div>
+    <div id="month-root" set:html={html}></div>
+    {inMonth.length > 0 && <><h2 class="h2 hi" style="margin-top:32px">{u.festivalDates}</h2><div set:html={renderFestivalList(inMonth, ctx)}></div></>}
+  </div>
+</Base>

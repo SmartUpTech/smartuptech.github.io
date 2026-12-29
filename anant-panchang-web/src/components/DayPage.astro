@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { dayHtml } from '../lib/context.ts';
+import { TITLES, faqLd, breadcrumbs, appLd } from '../lib/seo.ts';
+import { faqItems } from '../lib/render.ts';
+import { fmtTime, longDate, parseYmd } from '../lib/format.ts';
+import { appStrings, ui } from '../lib/i18n.ts';
+import { tithiLabel } from '../lib/render.ts';
+import { slim, BUILD_NOW } from '../lib/site.ts';
+import type { PlaceInfo } from '../lib/render.ts';
+import type { Lang } from '../lib/langs.ts';
+
+interface Props { lang: Lang; place: PlaceInfo; date: string; mode: 'home' | 'city' | 'dated'; path: string }
+const { lang, place, date, mode, path } = Astro.props;
+const { html, ctx, data } = await dayHtml(lang, place, date, BUILD_NOW);
+const T = TITLES[lang], a = appStrings(lang), u = ui(lang), tz = place.tz;
+const { year, month, day } = parseYmd(date);
+const v = { date: longDate(lang, year, month, day), place: place.displayName ?? place.name, tithi: tithiLabel(lang, data.panchang.tithis[0].name), nak: a.nakshatra[data.panchang.nakshatras[0].name], rise: data.sunrise ? fmtTime(data.sunrise, tz) : '', set: data.sunset ? fmtTime(data.sunset, tz) : '' };
+const title = mode === 'home' ? T.home(v) : mode === 'city' ? T.city(v) : T.day(v);
+const desc = mode === 'home' ? T.homeDesc(v) : mode === 'city' ? T.cityDesc(v) : T.dayDesc(v);
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: lang, dateModified: new Date(BUILD_NOW).toISOString(), about: { '@type': 'Thing', name: 'Hindu Panchang' } },
+  breadcrumbs(lang, [[u.home, ''], [u.navPanchang, `panchang/${place.slug}/`]]),
+  faqLd(faqItems(data, ctx)), appLd(lang),
+];
+---
+<Base lang={lang} title={title} description={desc} path={path} nav="panchang" jsonld={jsonld} config={{ page: 'day', mode, place: slim(place), date }}>
+  <div id="app-root" set:html={html}></div>
+</Base>

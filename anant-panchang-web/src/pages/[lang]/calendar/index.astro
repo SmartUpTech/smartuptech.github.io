@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { langPaths } from '../../../lib/site.ts';
+import { BASE } from '../../../lib/langs.ts';
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.params;
+const l = lang as string;
+---
+<Base lang={l as any} title="Calendar" description="Hindu calendar" path="calendar/" nav="calendar" noindex alternates={false}>
+  <div class="in sec"><p><a class="lk" id="go" data-base={BASE} data-lang={l} href={`${BASE}/${l}/calendar/2026/12/`}>→</a></p></div>
+  <script is:inline>
+    var a=document.getElementById('go'),d=new Date(),y=Math.min(2030,Math.max(2026,d.getFullYear()));
+    location.replace(a.dataset.base+'/'+a.dataset.lang+'/calendar/'+y+'/'+(d.getFullYear()===y?d.getMonth()+1:1)+'/');
+  </script>
+</Base>
