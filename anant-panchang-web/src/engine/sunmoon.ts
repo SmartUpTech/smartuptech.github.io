@@ -368,7 +368,7 @@ export function moonTimesRough(year: number, month0: number, day: number, lat: n
   return { moonrise: rise, moonset: moonEventAfter(rise, lonRad, latRad, false) };
 }
 
-/** The Moon's centre crossing the horizon, found as Panchangs (Drik) time it (Sky.moonHorizon in the app). */
+/** The Moon's centre crossing the horizon, found as reference Panchangs time it (Sky.moonHorizon in the app). */
 function moonHorizon(fromMs: number, lat: number, lon: number, rising: boolean): number | null {
   const t = SearchAltitude(Body.Moon, new Observer(lat, lon, 0), rising ? +1 : -1, MakeTime(new Date(fromMs)), 1.0, 0.0);
   return t ? t.date.getTime() : null;
