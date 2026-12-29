@@ -1,6 +1,6 @@
 # Anant Panchang (अनंत पंचांग)
 
-> An accurate, trusted Hindu Panchang for every city: tithi, nakshatra, yoga, karana, vara, sunrise, sunset, moonrise, moonset, Rahu Kaal, Yamagand, Gulika Kaal, Abhijit and Vijay Muhurat, Brahma Muhurta, Amrit Kaal, Choghadiya, and the dates of Hindu festivals and vrats. Free to use. Languages: Hindi, English, Marathi, Gujarati. Made by SmartUp Tech, the makers of the Anant Panchang Android app.
+> An accurate, trusted Hindu Panchang for every city: tithi, nakshatra, yoga, karana, vara, sunrise, sunset, moonrise, moonset, Rahu Kaal, Yamagand, Gulika Kaal, Abhijit (the 8th of 15 parts of the daytime) and Vijay Muhurat, Brahma Muhurta, Amrit Kaal, Choghadiya, and the dates of Hindu festivals and vrats. Free to use. Languages: Hindi, English, Marathi, Gujarati. Made by SmartUp Tech, the makers of the Anant Panchang Android app.
 
 ## How the values are made
 - Every value is calculated, not looked up: sun and moon positions for the chosen place and date, with the Panchang day running from local sunrise to the next sunrise.

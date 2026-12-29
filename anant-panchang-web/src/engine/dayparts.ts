@@ -23,10 +23,8 @@ export const rahuKaal = (weekday: number, sr: number, ss: number) => part(sr, ss
 export const yamagand = (weekday: number, sr: number, ss: number) => part(sr, ss, YAMAGAND_OCTADS[weekday] - 1, 8);
 export const gulika = (weekday: number, sr: number, ss: number) => part(sr, ss, GULIKA_OCTADS[weekday] - 1, 8);
 export const vijay = (sr: number, ss: number) => part(sr, ss, 10, 15);
-export function abhijit(sr: number, ss: number): TimeSpan {
-  const noon = sr + Math.trunc((ss - sr) / 2);
-  return { start: noon - 24 * MINUTE, end: noon + 24 * MINUTE };
-}
+/** The 8th of the 15 equal parts of the daytime: centred on local midday, one fifteenth of the daylight long. */
+export const abhijit = (sr: number, ss: number) => part(sr, ss, 7, 15);
 export const brahmaMuhurta = (sr: number): TimeSpan => ({ start: sr - 96 * MINUTE, end: sr - 48 * MINUTE });
 export function amritKaal(nakshatra: number, start: number, end: number): TimeSpan {
   const ghati = (end - start) / 60.0;

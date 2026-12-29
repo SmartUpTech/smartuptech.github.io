@@ -19,6 +19,7 @@ test('Delhi, 29 Dec 2026: values match published Panchang (tithi, nakshatra, yog
   assert.equal(fmtTime(d.sunrise!, tz), '7:12 AM');
   assert.equal(fmtTime(d.sunset!, tz), '5:33 PM');
   assert.equal(fmtRange(d.rahu!.start, d.rahu!.end, tz), '2:58 PM - 4:15 PM');
+  assert.equal(fmtRange(d.abhijit!.start, d.abhijit!.end, tz), '12:02 PM - 12:43 PM'); // 8th of 15 parts, as Drik Panchang
   assert.equal(fmtRange(d.yamagand!.start, d.yamagand!.end, tz), '9:48 AM - 11:05 AM');
 });
 
