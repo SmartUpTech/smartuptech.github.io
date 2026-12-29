@@ -314,7 +314,7 @@ function eventOnDay(dayStart: number, eventJD: number, lonRad: number, latRad: n
   return null;
 }
 
-export interface SunTimes { sunrise: number | null; sunset: number | null; sunriseNext: number | null }
+export interface SunTimes { sunrise: number | null; sunset: number | null; sunriseNext: number | null; sunsetPrev: number | null }
 
 export function sunTimes(year: number, month0: number, day: number, lat: number, lon: number): SunTimes {
   const lonRad = lon * DEG_TO_RAD, latRad = lat * DEG_TO_RAD;
@@ -323,7 +323,10 @@ export function sunTimes(year: number, month0: number, day: number, lat: number,
   const sunrise = eventOnDay(dayStart, smc.sunRise, lonRad, latRad, true);
   const sunset = eventOnDay(dayStart, smc.sunSet, lonRad, latRad, false);
   const next = calcAt(dayStart + DAY_MS + 1000, lonRad, latRad);
-  return { sunrise, sunset, sunriseNext: next.sunRise !== -1 ? jdToMillis(next.sunRise) : null };
+  const prevStart = dayStart - DAY_MS;
+  const prev = calcAt(prevStart + 1000, lonRad, latRad);
+  const sunsetPrev = eventOnDay(prevStart, prev.sunSet, lonRad, latRad, false);
+  return { sunrise, sunset, sunriseNext: next.sunRise !== -1 ? jdToMillis(next.sunRise) : null, sunsetPrev };
 }
 
 /** Sunrise of the calendar date at the place, or null where the Sun does not rise (SunMoonHelper.sunriseMillis). */
