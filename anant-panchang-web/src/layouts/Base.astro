@@ -4,6 +4,7 @@ import { LANGS, LANG_META, BASE, SITE } from '../lib/langs.ts';
 import type { Lang } from '../lib/langs.ts';
 import { ui, appStrings } from '../lib/i18n.ts';
 import { href } from '../lib/routes.ts';
+import { HOW } from '../lib/how.ts';
 
 interface Props {
   lang: Lang; title: string; description: string;
@@ -55,7 +56,7 @@ const links = [
 <main id="main"><slot/></main>
 <footer class="foot"><div class="in">
   <div style="max-width:420px"><h4 class="hi">{u.brand}</h4><p style="margin:6px 0">{u.footerAbout}</p></div>
-  <div><h4>{u.footerLinks}</h4><ul><li><a href={href(lang, '')}>{u.navPanchang}</a></li><li><a href={links[1][2]}>{u.navCalendar}</a></li><li><a href={links[2][2]}>{u.navFestivals}</a></li><li><a href={href(lang, 'learn/panchang/')}>{u.navLearn}</a></li></ul></div>
+  <div><h4>{u.footerLinks}</h4><ul><li><a href={href(lang, '')}>{u.navPanchang}</a></li><li><a href={links[1][2]}>{u.navCalendar}</a></li><li><a href={links[2][2]}>{u.navFestivals}</a></li><li><a href={href(lang, 'learn/panchang/')}>{u.navLearn}</a></li><li><a href={href(lang, 'how-it-is-calculated/')}>{HOW[lang].title}</a></li></ul></div>
   <div><h4>{u.footerLang}</h4><ul>{LANGS.map((l) => <li><a href={`${BASE}/${l}/${path}`} hreflang={LANG_META[l].htmlLang}>{LANG_META[l].name}</a></li>)}</ul></div>
   <div><h4>SmartUp Tech</h4><ul><li><a href="https://smartuptech.in/privacy-policy">{u.privacy}</a></li><li><a href="https://smartuptech.in/">smartuptech.in</a></li></ul><p style="margin:8px 0 0">© {new Date().getFullYear()} SmartUp Tech. {u.allRights}.</p></div>
 </div></footer>

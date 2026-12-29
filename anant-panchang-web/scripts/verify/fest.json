@@ -1,0 +1,60 @@
+{
+ "sunrise_2": "2027-01-02 07:14:05",
+ "tithi_at_sunrise_2": "Krishna Dashami",
+ "sunrise_3": "2027-01-03 07:14:19",
+ "tithi_at_sunrise_3": "Krishna Ekadashi",
+ "sunrise_4": "2027-01-04 07:14:31",
+ "tithi_at_sunrise_4": "Krishna Dwadashi",
+ "sunrise_5": "2027-01-05 07:14:42",
+ "tithi_at_sunrise_5": "Krishna Trayodashi",
+ "sunrise_6": "2027-01-06 07:14:51",
+ "tithi_at_sunrise_6": "Krishna Chaturdashi",
+ "ekadashi": [
+  "2027-01-02 14:24:41",
+  "2027-01-03 16:08:51"
+ ],
+ "dwadashi": [
+  "2027-01-03 16:08:51",
+  "2027-01-04 18:16:11"
+ ],
+ "hari_vasara_ends": "2027-01-03 22:40:41",
+ "prat_4jan": [
+  "2027-01-04 07:14:31",
+  "2027-01-04 09:19:05"
+ ],
+ "trayodashi": [
+  "2027-01-04 18:16:11",
+  "2027-01-05 20:40:06"
+ ],
+ "sunset_5": "2027-01-05 17:38:07",
+ "pradosh_5": [
+  "2027-01-05 17:38:07",
+  "2027-01-05 20:21:28"
+ ],
+ "chaturdashi": [
+  "2027-01-05 20:40:06",
+  "2027-01-06 23:14:39"
+ ],
+ "nishita_5": [
+  "2027-01-05 23:59:16",
+  "2027-01-06 00:53:42"
+ ],
+ "moonrise_26dec_centre": "2026-12-26 20:18:34",
+ "tithi_at_moonrise_26dec": "Krishna Chaturthi",
+ "chaturthi_26dec": [
+  "2026-12-26 20:05:31",
+  "2026-12-27 17:13:42"
+ ],
+ "moonrise_25dec": "2026-12-25 19:06:03",
+ "tithi_at_moonrise_25dec": "Krishna Dwitiya",
+ "makar_sankranti": "2027-01-14 21:06:01",
+ "sunset_14": "2027-01-14 17:45:10",
+ "sun_15": [
+  "2027-01-15 07:15:02",
+  "2027-01-15 17:45:59"
+ ],
+ "maha_punya_15": [
+  "2027-01-15 07:15:02",
+  "2027-01-15 09:00:11"
+ ]
+}
