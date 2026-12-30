@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS } from '../../../lib/langs.ts';
+import { TOPS, placeOf, slim, BUILD_NOW } from '../../../lib/site.ts';
+import { YEARS, loadYear, loadNames } from '../../../lib/festivalData.ts';
+import { buildCtx } from '../../../lib/context.ts';
+import { renderFestivalList } from '../../../lib/render.ts';
+import { TITLES, breadcrumbs } from '../../../lib/seo.ts';
+import { ui, gregMonthName } from '../../../lib/i18n.ts';
+import { href } from '../../../lib/routes.ts';
+import { categoryOf, shows } from '../../../lib/festivals.ts';
+export function getStaticPaths() { return LANGS.flatMap((lang) => YEARS.map((year) => ({ params: { lang, year: String(year) } }))); }
+const { lang, year } = Astro.params; const l = lang as any; const y = +year!;
+const u = ui(l), T = TITLES[l as 'hi'];
+const place = placeOf(TOPS[0], 0, l);
+const ctx = await buildCtx(l, place, `${y}-01-01`, BUILD_NOW);
+const all = (await loadYear(y)).filter((f) => f.p <= 2 && shows(f, ctx.system));
+const months = Array.from({ length: 12 }, (_, i) => ({ m: i + 1, list: all.filter((f) => +f.d.slice(5, 7) === i + 1) }));
+const cats = ['festival', 'ekadashi', 'pradosh', 'purnima', 'chaturthi', 'vrat'] as const;
+---
+<Base lang={l} title={T.festYear({ year: String(y) })} description={T.festYearDesc({ year: String(y) })} path={`festivals/${y}/`} nav="festivals" jsonld={[breadcrumbs(l, [[u.home, ''], [u.navFestivals, `festivals/${y}/`]])]} config={{ page: 'other', place: slim(place) }}>
+  <div class="in sec">
+    <div class="eyebrow">{u.navFestivals}</div>
+    <h1 class="h2 hi">{T.festYear({ year: String(y) }).split(' | ')[0]}</h1>
+    <p class="mut small">{u.monthSystemNote}</p>
+    <div class="tabs">{YEARS.map((yy) => <a href={href(l, `festivals/${yy}/`)} aria-current={yy === y ? 'page' : undefined}>{yy}</a>)}</div>
+    <div class="tabs" id="cat-tabs"><button type="button" data-cat="all" aria-current="page">{u.allCategories}</button>{cats.map((c) => <button type="button" data-cat={c}>{(u as any)[c]}</button>)}</div>
+    {months.map(({ m, list }) => list.length > 0 && (
+      <section id={`m${m}`} style="margin-top:26px"><h2 class="h2 hi">{gregMonthName(l, m)} {y}</h2>
+        <ul class="flist">{list.map((f) => <li data-cat={categoryOf(f.n)} set:html={renderFestivalList([f], ctx).replace(/^<ul class="flist">|<\/ul>$/g, '')}></li>)}</ul>
+      </section>))}
+  </div>
+  <script is:inline>
+    document.querySelectorAll('#cat-tabs button').forEach(function(b){b.addEventListener('click',function(){
+      var c=b.dataset.cat;document.querySelectorAll('#cat-tabs button').forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','page');
+      document.querySelectorAll('.flist li').forEach(function(li){li.hidden=!(c==='all'||li.dataset.cat===c)});
+      document.querySelectorAll('section[id^=m]').forEach(function(s){s.hidden=!s.querySelector('li:not([hidden])')});});});
+  </script>
+</Base>

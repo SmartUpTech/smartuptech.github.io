@@ -1,0 +1,76 @@
+---
+import '../styles/site.css';
+import { LANGS, LANG_META, BASE, SITE } from '../lib/langs.ts';
+import type { Lang } from '../lib/langs.ts';
+import { ui, appStrings } from '../lib/i18n.ts';
+import { href } from '../lib/routes.ts';
+import { HOW } from '../lib/how.ts';
+
+interface Props {
+  lang: Lang; title: string; description: string;
+  /** path under /{lang}/ , e.g. "panchang/new-delhi/" ; "" for the home page. */
+  path: string; nav?: 'panchang' | 'calendar' | 'festivals' | 'muhurat' | 'kundli' | 'learn' | ''; noindex?: boolean;
+  jsonld?: unknown[]; config?: Record<string, unknown>; ogType?: string; alternates?: boolean;
+}
+const { lang, title, description, path, nav = '', noindex = false, jsonld = [], config = {}, ogType = 'website', alternates = true } = Astro.props;
+const u = ui(lang);
+const canonical = `${SITE}${BASE}/${lang}/${path}`;
+const cfg = JSON.stringify({ lang, base: BASE, ...config });
+const NOJS: Record<Lang, [string, string]> = {
+  hi: ['पूरे पंचांग के लिए JavaScript चालू करें।', 'यह पेज चलाने के लिए अपने ब्राउज़र में JavaScript चालू करें।'],
+  en: ['Turn on JavaScript to see times for your own city and date.', 'Turn on JavaScript in your browser to use this page.'],
+  mr: ['तुमच्या शहराच्या वेळा पाहण्यासाठी JavaScript चालू करा.', 'हे पान वापरण्यासाठी तुमच्या ब्राउझरमध्ये JavaScript चालू करा.'],
+  gu: ['તમારા શહેરના સમય જોવા માટે JavaScript ચાલુ કરો.', 'આ પેજ વાપરવા માટે તમારા બ્રાઉઝરમાં JavaScript ચાલુ કરો.'],
+};
+const needsJs = config.page === 'muhurat' || config.page === 'kundli';
+const links = [
+  ['panchang', u.navPanchang, href(lang, '')], ['calendar', u.navCalendar, href(lang, `calendar/${new Date().getUTCFullYear()}/${new Date().getUTCMonth() + 1}/`)],
+  ['festivals', u.navFestivals, href(lang, `festivals/${new Date().getUTCFullYear()}/`)], ['muhurat', u.navMuhurat, href(lang, 'muhurat/')],
+  ['kundli', u.navKundli, href(lang, 'kundli/')], ['learn', u.navLearn, href(lang, 'learn/panchang/')],
+] as const;
+---
+<!doctype html>
+<html lang={LANG_META[lang].htmlLang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex,follow">}
+{alternates && LANGS.map((l) => <link rel="alternate" hreflang={LANG_META[l].htmlLang} href={`${SITE}${BASE}/${l}/${path}`}/>)}
+{alternates && <link rel="alternate" hreflang="x-default" href={`${SITE}${BASE}/hi/${path}`}/>}
+<meta property="og:title" content={title}><meta property="og:description" content={description}>
+<meta property="og:type" content={ogType}><meta property="og:url" content={canonical}>
+<meta property="og:site_name" content={appStrings('en').app_name}><meta property="og:locale" content={LANG_META[lang].ogLocale}>
+<meta property="og:image" content={`${SITE}${BASE}/brand/og.png`}><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF6600">
+<link rel="icon" href={`${BASE}/brand/favicon.svg`} type="image/svg+xml"><link rel="apple-touch-icon" href={`${BASE}/brand/icon-180.png`}>
+<link rel="manifest" href={`${BASE}/manifest.webmanifest`}>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Serif+Devanagari:wght@400;500&family=Noto+Serif+Gujarati:wght@400;500&display=swap" rel="stylesheet">
+{jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)}></script>)}
+</head>
+<body oncontextmenu="return false" oncopy="return false" oncut="return false">
+<noscript><div class="nojs" role="alert">{NOJS[lang][needsJs ? 1 : 0]}</div></noscript>
+<header class="nav"><div class="in">
+  <a class="logo hi" href={href(lang, '')}><img src={`${BASE}/brand/logo-mark.svg`} width="30" height="30" alt="">{u.brand}</a>
+  <nav class="nl" aria-label="main">{links.map(([k, label, h]) => <a href={h} aria-current={nav === k ? 'page' : undefined}>{label}</a>)}</nav>
+  <div class="tools">
+    <div class="searchbox"><img src={`${BASE}/icons/search.webp`} width="18" height="18" alt=""><input id="q" type="search" autocomplete="off" placeholder={u.searchHint} aria-label={u.search} role="combobox" aria-expanded="false" aria-controls="results"><div id="results" class="results" role="listbox" hidden></div></div>
+    <button class="pill" type="button" id="city-pill"><img class="ic" src={`${BASE}/icons/my-location.svg`} width="18" height="18" alt=""><span id="city-name">…</span></button>
+    <div class="langs" aria-label="language">{LANGS.map((l) => <a href={`${BASE}/${l}/${path}`} hreflang={LANG_META[l].htmlLang} lang={LANG_META[l].htmlLang} aria-current={l === lang ? 'true' : undefined}>{LANG_META[l].name}</a>)}</div>
+  </div>
+</div></header>
+<main id="main"><slot/></main>
+<footer class="foot"><div class="in">
+  <div style="max-width:420px"><h4 class="hi">{u.brand}</h4><p style="margin:6px 0">{u.footerAbout}</p></div>
+  <div><h4>{u.footerLinks}</h4><ul><li><a href={href(lang, '')}>{u.navPanchang}</a></li><li><a href={links[1][2]}>{u.navCalendar}</a></li><li><a href={links[2][2]}>{u.navFestivals}</a></li><li><a href={links[3][2]}>{u.navMuhurat}</a></li><li><a href={links[4][2]}>{u.navKundli}</a></li><li><a href={href(lang, 'learn/panchang/')}>{u.navLearn}</a></li><li><a href={href(lang, 'how-it-is-calculated/')}>{HOW[lang].title}</a></li></ul></div>
+  <div><h4>{u.footerLang}</h4><ul>{LANGS.map((l) => <li><a href={`${BASE}/${l}/${path}`} hreflang={LANG_META[l].htmlLang}>{LANG_META[l].name}</a></li>)}</ul></div>
+  <div><h4>SmartUp Tech</h4><ul><li><a href="https://smartuptech.in/privacy-policy">{u.privacy}</a></li><li><a href="https://smartuptech.in/">smartuptech.in</a></li></ul><p style="margin:8px 0 0">© {new Date().getFullYear()} SmartUp Tech. {u.allRights}.</p></div>
+</div></footer>
+<script id="ap-config" type="application/json" set:html={cfg}></script>
+<script src="../client/main.ts"></script>
+{(config.page === 'muhurat' || config.page === 'kundli') && <script src="../client/tools.ts"></script>}
+</body>
+</html>

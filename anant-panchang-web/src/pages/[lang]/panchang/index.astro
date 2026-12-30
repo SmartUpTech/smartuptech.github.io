@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { langPaths, TOPS, placeOf, slim } from '../../../lib/site.ts';
+import { TITLES } from '../../../lib/seo.ts';
+import { ui } from '../../../lib/i18n.ts';
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.params; const l = lang as any;
+const place = placeOf(TOPS[0], 0, l);
+const v = { place: place.displayName! };
+---
+<Base lang={l} title={TITLES[l as 'hi'].city(v)} description={TITLES[l as 'hi'].cityDesc(v)} path="panchang/" nav="panchang" noindex alternates={false} config={{ page: 'day', mode: 'dynamic', place: slim(place), date: '' }}>
+  <div id="app-root"><div class="in sec"><p class="mut">{ui(l).placeholderLoading}…</p></div></div>
+</Base>

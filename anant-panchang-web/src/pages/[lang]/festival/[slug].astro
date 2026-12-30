@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, playLink } from '../../../lib/langs.ts';
+import { TOPS, placeOf, slim, BUILD_NOW } from '../../../lib/site.ts';
+import { YEARS, loadYear, loadNames } from '../../../lib/festivalData.ts';
+import { TITLES, breadcrumbs, appLd } from '../../../lib/seo.ts';
+import { ui, gregMonthName, weekdayName } from '../../../lib/i18n.ts';
+import { href } from '../../../lib/routes.ts';
+import { categoryOf, CATEGORY_ICON, festivalName, festivalSlug, defaultSystem, shows } from '../../../lib/festivals.ts';
+import { BASE } from '../../../lib/langs.ts';
+export async function getStaticPaths() {
+  const names = new Set<string>();
+  for (const y of YEARS) for (const f of await loadYear(y)) names.add(f.n);
+  return LANGS.flatMap((lang) => [...names].map((n) => ({ params: { lang, slug: festivalSlug(n) }, props: { en: n } })));
+}
+const { lang, slug } = Astro.params; const { en } = Astro.props as { en: string }; const l = lang as any;
+const u = ui(l), T = TITLES[l as 'hi'];
+const place = placeOf(TOPS[0], 0, l);
+const system = defaultSystem(place.country, place.state, l);
+const names = await loadNames(l);
+const rows = [];
+for (const y of YEARS) for (const f of await loadYear(y)) if (f.n === en && shows(f, system)) rows.push(f);
+const name = festivalName(rows[0] ?? { d: '', n: en, p: 3 }, l, names, system);
+const cat = categoryOf(en);
+const fmt = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${gregMonthName(l, m)} ${y}`; };
+const wd = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return weekdayName(l, new Date(Date.UTC(y, m - 1, dd)).getUTCDay()); };
+const upcoming = rows.filter((r) => r.d >= new Date(BUILD_NOW).toISOString().slice(0, 10));
+const first = upcoming[0] ?? rows[0];
+const yr = first ? first.d.slice(0, 4) : '';
+const title = T.fest({ name, year: yr }), desc = T.festDesc({ name, dates: rows.slice(0, 5).map((r) => fmt(r.d)).join(', ') });
+const jsonld = [breadcrumbs(l, [[u.home, ''], [u.navFestivals, `festivals/${yr}/`], [name, `festival/${slug}/`]]), appLd(l),
+  ...(first ? [{ '@context': 'https://schema.org', '@type': 'Event', name, startDate: first.d, endDate: first.d, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', location: { '@type': 'VirtualLocation', url: `https://smartuptech.in${BASE}/${l}/festival/${slug}/` }, description: desc }] : [])];
+---
+<Base lang={l} title={title} description={desc} path={`festival/${slug}/`} nav="festivals" jsonld={jsonld} ogType="article" config={{ page: 'other', place: slim(place) }}>
+  <div class="in sec prose">
+    <nav class="crumbs mut"><a href={href(l, '')}>{u.home}</a> / <a href={href(l, `festivals/${yr}/`)}>{u.navFestivals}</a></nav>
+    <div class="eyebrow" style="margin-top:14px">{(u as any)[cat]}</div>
+    <h1 class="h2 hi" style="font-size:36px">{name}</h1>
+    {first && <p style="font-size:20px"><b style="font-weight:500">{fmt(first.d)}</b> <span class="mut">· {wd(first.d)}</span></p>}
+    <h2 class="h2 hi">{u.datesTitle}</h2>
+    <ul class="flist">{rows.map((r) => <li><div class="card frow"><span class="tile"><img class="ic" src={`${BASE}/icons/${CATEGORY_ICON[cat]}.svg`} width="24" height="24" alt=""></span><span class="fn"><b>{fmt(r.d)}</b><span class="mut small">{wd(r.d)}</span></span></div></li>)}</ul>
+    <p class="mut small">{u.sunriseNote}</p>
+    <div class="appban" style="margin-top:28px"><div><div class="eyebrow light">{u.appBadge}</div><h2 class="h2 hi light">{u.appTitle}</h2><p>{u.appBody}</p></div><a class="btn" href={playLink('festival', l)} rel="noopener">{u.appCta}</a></div>
+  </div>
+</Base>

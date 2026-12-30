@@ -1,0 +1,27 @@
+# Anant Panchang (अनंत पंचांग)
+
+> An accurate, trusted Hindu Panchang for every city: tithi, nakshatra, yoga, karana, vara, sunrise, sunset, moonrise, moonset, Rahu Kaal, Yamagand, Gulika Kaal, Abhijit (the 8th of 15 parts of the daytime) and Vijay Muhurat, Brahma Muhurta, Amrit Kaal, Choghadiya, and the dates of Hindu festivals and vrats. Free to use. Languages: Hindi, English, Marathi, Gujarati. Made by SmartUp Tech, the makers of the Anant Panchang Android app.
+
+## How the values are made
+- Every value is calculated, not looked up: sun and moon positions for the chosen place and date, with the Panchang day running from local sunrise to the next sunrise.
+- Tithi, nakshatra, yoga and karana are the ones in force at local sunrise; every change during the day is listed with its end time.
+- Times are shown in the local time of the city, in 12-hour format.
+- Festival and vrat dates come from the Anant Panchang calendar database (2026 to 2030 on this site). Amanta or Purnimanta month naming follows the state of the city.
+- Cities: about 153,000 places in 223 countries. Pages for the largest cities are pre-built; any other city is calculated in the browser.
+
+## Main pages (replace {lang} with hi, en, mr or gu)
+- Today's Panchang, default city: https://smartuptech.in/anant-panchang-web/{lang}/
+- Today's Panchang for a city: https://smartuptech.in/anant-panchang-web/{lang}/panchang/{city}/ (for example new-delhi, mumbai, bengaluru, ahmedabad, pune, new-york, london)
+- A Panchang for a given day: https://smartuptech.in/anant-panchang-web/{lang}/panchang/{city}/{yyyy-mm-dd}/
+- Monthly calendar: https://smartuptech.in/anant-panchang-web/{lang}/calendar/{year}/{month}/
+- Festivals and vrats of a year: https://smartuptech.in/anant-panchang-web/{lang}/festivals/{year}/
+- One festival with its dates: https://smartuptech.in/anant-panchang-web/{lang}/festival/{name}/
+- What each term means: https://smartuptech.in/anant-panchang-web/{lang}/learn/panchang/ (also tithi, nakshatra, yoga, karana, vara, choghadiya)
+
+## Sitemap
+- https://smartuptech.in/anant-panchang-web/sitemap.xml
+
+## App
+- Muhurat Finder (marriage, griha pravesh, vehicle, naming, business dates for any city): https://smartuptech.in/anant-panchang-web/en/muhurat/
+- Kundli and Kundli matching (birth chart, Navamsa, Vimshottari dasha, 36-point Ashtakoota): https://smartuptech.in/anant-panchang-web/en/kundli/
+- Anant Panchang for Android (notifications, widgets, saved Kundlis, PDF reports): https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar

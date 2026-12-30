@@ -443,7 +443,7 @@ export const panchangArticles: Article[] = [
 			<p><strong>Amrit Kaal</strong> (also written Amrit Kalam) is another favorable slice of the day derived from dividing the sunrise–sunset span. The name evokes <em>amrita</em> (nectar)—a time when activities started may flow more smoothly. Panchang listings often show Amrit Kaal alongside Shubh periods and contrast it with Ashubh spans like Rahu Kaal.</p>
 
 			<h3>Relationship to Other Muhurats</h3>
-			<p>Where Abhijit is fixed to the solar midday structure, Amrit Kaal’s placement follows Panchang algorithms used in your regional tradition (North Indian vs South Indian tables can differ slightly). What matters for daily use is consistency: follow one trusted source for your lineage or region rather than mixing charts.</p>
+			<p>Where Abhijit is fixed to the solar midday structure, Amrit Kaal’s placement is worked out for the location of your city, so the tables differ from one city to another. What matters for daily use is to follow the Panchang of your own city rather than mixing charts from other places.</p>
 
 			<h2>Balancing the Sacred and the Cautionary</h2>
 			<p>A complete day on <strong>Anant Panchang</strong> typically shows both supportive and cautionary bands on one timeline:</p>

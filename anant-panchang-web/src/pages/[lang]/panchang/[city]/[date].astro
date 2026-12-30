@@ -1,0 +1,16 @@
+---
+import DayPage from '../../../../components/DayPage.astro';
+import { LANGS } from '../../../../lib/langs.ts';
+import { TOPS, placeOf, BUILD_NOW } from '../../../../lib/site.ts';
+import { placeToday, } from '../../../../lib/context.ts';
+import { addYmd } from '../../../../lib/render.ts';
+import { DATED_CITIES, WINDOW_AFTER, WINDOW_BEFORE } from '../../../../lib/routes.ts';
+export const getStaticPaths = () => LANGS.flatMap((lang) => TOPS.slice(0, DATED_CITIES).flatMap((t) => {
+  const today = placeToday(t.tz, BUILD_NOW);
+  return Array.from({ length: WINDOW_BEFORE + WINDOW_AFTER + 1 }, (_, i) => ({ params: { lang, city: t.slug, date: addYmd(today, i - WINDOW_BEFORE) } }));
+}));
+const { lang, city, date } = Astro.params;
+const rank = TOPS.findIndex((t) => t.slug === city);
+const place = placeOf(TOPS[rank], rank, lang as any);
+---
+<DayPage lang={lang as any} place={place} date={date!} mode="dated" path={`panchang/${city}/${date}/`} />

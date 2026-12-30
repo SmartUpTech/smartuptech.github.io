@@ -1,0 +1,11 @@
+---
+import { BASE } from '../lib/langs.ts';
+---
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>अनंत पंचांग | Anant Panchang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href={`https://smartuptech.in${BASE}/hi/`}>
+<meta http-equiv="refresh" content={`1;url=${BASE}/hi/`}>
+<script is:inline define:vars={{ BASE }}>
+  var s;try{s=localStorage.getItem('ap_lang')}catch(e){}
+  var n=(navigator.language||'hi').slice(0,2);var l=['hi','en','mr','gu'].indexOf(s||n)>=0?(s||n):'hi';location.replace(BASE+'/'+l+'/');
+</script></head>
+<body><p><a href={`${BASE}/hi/`}>अनंत पंचांग</a> · <a href={`${BASE}/en/`}>Anant Panchang</a> · <a href={`${BASE}/mr/`}>अनंत पंचांग (मराठी)</a> · <a href={`${BASE}/gu/`}>અનંત પંચાંગ</a></p></body></html>

@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Four times a day (00:05, 06:05, 12:05 and 18:05 IST) so that the saved "today" pages of Anant Panchang
+    # stay close to the date of every time zone for readers and crawlers that do not run JavaScript.
+    - cron: '35 0,6,12,18 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,6 +38,18 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      - name: Build Anant Panchang web (served under /anant-panchang-web)
+        working-directory: anant-panchang-web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Add Anant Panchang web to the site
+        run: |
+          mkdir -p dist/anant-panchang-web
+          cp -r anant-panchang-web/dist/. dist/anant-panchang-web/
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3

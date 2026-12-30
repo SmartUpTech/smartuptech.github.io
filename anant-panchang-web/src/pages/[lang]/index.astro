@@ -1,0 +1,9 @@
+---
+import DayPage from '../../components/DayPage.astro';
+import { langPaths, TOPS, placeOf, BUILD_NOW } from '../../lib/site.ts';
+import { placeToday } from '../../lib/context.ts';
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.params;
+const place = placeOf(TOPS[0], 0, lang as any);
+---
+<DayPage lang={lang as any} place={place} date={placeToday(place.tz, BUILD_NOW)} mode="home" path="" />

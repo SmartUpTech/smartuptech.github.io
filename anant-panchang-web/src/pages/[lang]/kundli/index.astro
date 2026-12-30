@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { langPaths } from '../../../lib/site.ts';
+import { tools } from '../../../lib/tools.ts';
+import { ui } from '../../../lib/i18n.ts';
+import { BASE, SITE } from '../../../lib/langs.ts';
+export function getStaticPaths() { return langPaths(); }
+const { lang } = Astro.params; const l = lang as any; const t = tools(l);
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.kundli, description: t.kundliSub, url: `${SITE}${BASE}/${lang}/kundli/`, applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', inLanguage: lang }];
+---
+<Base lang={l} title={`${t.kundliH1} – ${ui(l).brand}`} description={t.kundliSub} path="kundli/" nav="kundli" jsonld={jsonld} config={{ page: 'kundli' }}>
+  <section class="hero"><div class="in"><p class="eyebrow">{t.kundli}</p><h1>{t.kundliH1}</h1><p class="mut" style="max-width:640px">{t.kundliSub}</p></div></section>
+  <div class="in sec"><div id="tool-root"><p class="mut">{ui(l).placeholderLoading}…</p></div></div>
+</Base>

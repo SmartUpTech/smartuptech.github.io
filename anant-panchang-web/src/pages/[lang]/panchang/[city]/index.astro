@@ -1,0 +1,11 @@
+---
+import DayPage from '../../../../components/DayPage.astro';
+import { LANGS } from '../../../../lib/langs.ts';
+import { TOPS, placeOf, BUILD_NOW } from '../../../../lib/site.ts';
+import { placeToday } from '../../../../lib/context.ts';
+export function getStaticPaths() { return LANGS.flatMap((lang) => TOPS.map((t) => ({ params: { lang, city: t.slug } }))); }
+const { lang, city } = Astro.params;
+const rank = TOPS.findIndex((t) => t.slug === city);
+const place = placeOf(TOPS[rank], rank, lang as any);
+---
+<DayPage lang={lang as any} place={place} date={placeToday(place.tz, BUILD_NOW)} mode="city" path={`panchang/${city}/`} />
