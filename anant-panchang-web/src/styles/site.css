@@ -169,3 +169,4 @@ html[lang=en] .eyebrow{letter-spacing:.14em;text-transform:uppercase}
 .tools{flex-wrap:nowrap;margin-left:auto}.searchbox input{width:220px}.logo{padding:10px 0}
 @media(max-width:560px){.tools{flex-wrap:wrap}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{width:14px;height:8px;border-radius:3px;display:inline-block}.legend i.mk-good{background:#17694A}.legend i.mk-bad{background:#A3223A}
+[hidden]{display:none!important}

@@ -27,7 +27,7 @@ const cats = ['festival', 'ekadashi', 'pradosh', 'purnima', 'chaturthi', 'vrat']
     <div class="tabs" id="cat-tabs"><button type="button" data-cat="all" aria-current="page">{u.allCategories}</button>{cats.map((c) => <button type="button" data-cat={c}>{(u as any)[c]}</button>)}</div>
     {months.map(({ m, list }) => list.length > 0 && (
       <section id={`m${m}`} style="margin-top:26px"><h2 class="h2 hi">{gregMonthName(l, m)} {y}</h2>
-        <ul class="flist">{list.map((f) => <li data-cat={categoryOf(f.n)} set:html={renderFestivalList([f], ctx).replace(/^<ul class="flist">|<\/ul>$/g, '')}></li>)}</ul>
+        <ul class="flist">{list.map((f) => <li data-cat={categoryOf(f.n)} set:html={renderFestivalList([f], ctx).replace(/^<ul class="flist"><li>|<\/li><\/ul>$/g, '')}></li>)}</ul>
       </section>))}
   </div>
   <script is:inline>
