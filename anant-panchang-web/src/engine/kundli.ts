@@ -71,10 +71,10 @@ export function birthPanchang(c: Chart): BirthPanchang {
 // ---- Ashtakoota matching (North Indian convention) --------------------------------------------------------------
 // Graha: 0 Sun 1 Moon 2 Mars 3 Mercury 4 Jupiter 5 Venus 6 Saturn. Varna rank: 0 Shudra .. 3 Brahmin.
 const RASHI_LORD = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
-const RASHI_VARNA = [2, 1, 0, 3, 2, 1, 0, 3, 2, 1, 0, 3];
-const NAK_YONI = [0, 1, 2, 3, 3, 4, 5, 2, 5, 6, 6, 7, 8, 9, 8, 9, 10, 10, 4, 11, 12, 11, 13, 0, 13, 7, 1];
-const NAK_GANA = [0, 1, 2, 1, 0, 1, 0, 0, 2, 2, 1, 1, 0, 2, 0, 2, 0, 2, 2, 1, 1, 0, 2, 2, 1, 1, 0]; // 0 Deva 1 Manushya 2 Rakshasa
-const NADI_CYCLE = [0, 1, 2, 2, 1, 0];
+export const RASHI_VARNA = [2, 1, 0, 3, 2, 1, 0, 3, 2, 1, 0, 3];
+export const NAK_YONI = [0, 1, 2, 3, 3, 4, 5, 2, 5, 6, 6, 7, 8, 9, 8, 9, 10, 10, 4, 11, 12, 11, 13, 0, 13, 7, 1];
+export const NAK_GANA = [0, 1, 2, 1, 0, 1, 0, 0, 2, 2, 1, 1, 0, 2, 0, 2, 0, 2, 2, 1, 1, 0, 2, 2, 1, 1, 0]; // 0 Deva 1 Manushya 2 Rakshasa
+export const NADI_CYCLE = [0, 1, 2, 2, 1, 0];
 const PADA_CANCELS_NADI = new Set([2, 3, 4, 7, 8, 11, 13, 14, 17, 19, 20, 22, 23, 24, 25]);
 const VASHYA_TABLE = [[2, 1, 1, 0, 1], [1, 2, 0.5, 0, 1], [1, 0.5, 2, 1, 1], [0, 0, 1, 2, 0], [1, 1, 1, 0, 2]];
 const YONI_TABLE = [
@@ -127,4 +127,64 @@ export function match(groom: Moon, bride: Moon): Match {
     : bhakootDosha ? (total >= 26 ? 'good' : total >= 21 ? 'acceptable' : 'not_recommended')
     : total >= 31 ? 'excellent' : total >= 21 ? 'good' : total >= 17 ? 'acceptable' : 'not_recommended';
   return { points, total, nadiDosha, bhakootDosha, verdict };
+}
+
+// ---- What a Janma Patrika shows beyond the chart (KundliExtras.kt of the app) ---------------------------------------
+export interface BirthExtras {
+  sunrise: number | null; sunset: number | null; isDay: boolean | null;
+  /** Minutes from the sunrise that began the Hindu day to the birth. */
+  sinceSunrise: number | null;
+  /** The equinoctial noon shadow in angulas (12 tan latitude). */
+  palabha: number;
+  sunSign: number; sunDegree: number; sankranti: number | null; uttarayana: boolean;
+  /** 0 Vasanta, 1 Grishma, 2 Varsha, 3 Sharad, 4 Hemanta, 5 Shishira. */
+  ritu: number;
+  /** 1 = Magh ... 12 = Paush as the app numbers the months; 0 if unknown. */
+  lunarMonth: number; adhikMonth: boolean; krishnaPaksha: boolean;
+  vikram: number; shaka: number;
+  /** 0..59, from Prabhava; -1 if unknown. */
+  samvatsara: number;
+  charan: number; syllable: number;
+  dashaLord: BodyId; dashaYears: number; dashaServed: number;
+  tithiEnd: number; nakshatraEnd: number; yogaEnd: number; nextYoga: number;
+}
+/** Vikram Samvat of a lunar day from the year counted from Chaitra; the Gujarati year turns on Kartika Shukla Pratipada. */
+export function vikramFromChaitraYear(chaitraYear: number, month: number, adhik: boolean, gujarati: boolean): number {
+  if (!gujarati) return chaitraYear;
+  const behind = (month > 3 && month < 10) || (month === 3 && !adhik) || (month === 10 && adhik);
+  return behind ? chaitraYear - 1 : chaitraYear;
+}
+export function birthExtras(b: Birth, c: Chart, gujaratiYear: boolean): BirthExtras {
+  const millis = c.millis, DAY = 86_400_000, sun = c.positions[0], moon = c.positions[1];
+  // Sunrise of the Hindu day that holds the birth (the last one at or before it), and the sunset after it.
+  let rise: number | null = S.sunHorizon(millis - DAY - DAY / 2, b.lat, b.lon, true), set: number | null = null;
+  if (rise !== null) {
+    for (let i = 0; i < 3; i++) { const next = S.sunHorizon(rise + 3_600_000, b.lat, b.lon, true); if (next !== null && next <= millis) rise = next; }
+    set = S.sunHorizon(rise, b.lat, b.lon, false);
+  }
+  const signIndex = S.signIndex(sun);
+  const lm = S.lunarMonthAt(millis), month = (lm.sign + 3) % 12 + 1, adhik = lm.adhik;
+  // The year changes at Chaitra Shukla Pratipada (month 3, ordinary Chaitra); Margashirsha and Paush can run into January and February.
+  const before = month <= 2 || (month === 3 && adhik) || (month >= 11 && b.month <= 2);
+  const chaitraYear = b.year + (before ? 56 : 57), shaka = chaitraYear - 135;
+  const nakshatra = c.nakshatra[1], charan = c.pada[1];
+  const position = moon / (360 / 27), first = Math.trunc(position) % 9;
+  const diff = moon - sun, tithiIdx = S.tithiOf(diff), yogaIdx = S.yogaOf(sun + moon);
+  return {
+    sunrise: rise, sunset: set, isDay: rise !== null && set !== null ? millis >= rise && millis < set : null,
+    sinceSunrise: rise !== null ? (millis - rise) / 60_000 : null,
+    palabha: 12 * Math.tan(Math.min(Math.max(b.lat, -66), 66) * Math.PI / 180),
+    sunSign: signIndex, sunDegree: sun % 30,
+    sankranti: S.nextCrossing(millis - 31 * DAY, signIndex * 30, 0.9856, S.siderealSun),
+    uttarayana: [9, 10, 11, 0, 1, 2].includes(signIndex),
+    ritu: [[11, 0], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10]].findIndex((p) => p.includes(signIndex)),
+    lunarMonth: month, adhikMonth: adhik, krishnaPaksha: tithiIdx >= 15,
+    vikram: vikramFromChaitraYear(chaitraYear, month, adhik, gujaratiYear), shaka,
+    // Prabhava is 0; Shaka 1947 (Chaitra 2025) was Vishvavasu, the 39th.
+    samvatsara: ((shaka - 1909) % 60 + 60) % 60,
+    charan, syllable: nakshatra * 4 + charan - 1,
+    dashaLord: ORDER[first][0], dashaYears: ORDER[first][1], dashaServed: position - Math.trunc(position),
+    tithiEnd: S.tithiSpan(tithiIdx, millis).end, nakshatraEnd: S.nakshatraSpan(nakshatra, millis).end, yogaEnd: S.yogaSpan(yogaIdx, millis).end,
+    nextYoga: (yogaIdx + 1) % 27,
+  };
 }

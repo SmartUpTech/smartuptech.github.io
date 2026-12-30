@@ -1,8 +1,9 @@
 // The Muhurat Finder and Kundli pages. Everything is calculated in the browser; nothing is sent or stored (only the chosen city).
 import type { Lang } from '../lib/langs.ts';
 import { playLink } from '../lib/langs.ts';
-import { appStrings } from '../lib/i18n.ts';
-import { tools, EVENT_ICONS } from '../lib/tools.ts';
+import { appStrings, lunarMonthName, ui } from '../lib/i18n.ts';
+import { tools, EVENT_ICONS, EXTRA_HEADS } from '../lib/tools.ts';
+import { KUNDLI_NAMES } from '../lib/kundliNames.ts';
 import { href } from '../lib/routes.ts';
 import { esc, fmtRange, fmtTime } from '../lib/format.ts';
 import { monthShort } from '../lib/render.ts';
@@ -138,7 +139,44 @@ function chartReport(b: K.Birth, name: string, place: PlaceInfo): string {
   <div class="card pad sec"><h3>${esc(t.birthPanchang)}</h3><div class="kvs">${chip(t.tithi, `${bp.shukla ? t.shukla : t.krishna} ${tithis[bp.tithi]}`)}${chip(t.nakshatra, naks[bp.nakshatra])}${chip(t.yoga, yogs[bp.yoga])}${chip(t.karana, kar[bp.karana])}</div></div>
   <div class="card pad sec"><h3>${esc(t.dasha)}</h3><p class="mut small">${esc(t.antar)}: <b>${esc(t.planets[current.lord])} – ${esc(sub ? t.planets[sub.lord] : '')}</b> (${esc(t.till)} ${sub ? dateLabel(sub.end, b.tz) : ''})</p>
   <div class="tbl"><table><thead><tr><th>${esc(t.maha)}</th><th></th><th></th></tr></thead><tbody>${periods.map((p) => `<tr${p === current ? ' class="cur"' : ''}><td>${esc(t.planets[p.lord])}</td><td>${dateLabel(p.start, b.tz)}</td><td>${dateLabel(p.end, b.tz)}</td></tr>`).join('')}</tbody></table></div></div>
-  ${appBox()}`;
+  ${extrasReport(b, c, place)}${appBox()}`;
+}
+
+// The sections that follow the charts in the app's Kundli PDF: birth details, calendar, the Sun, end times, attributes and dasha balance.
+function extrasReport(b: K.Birth, c: K.Chart, place: PlaceInfo): string {
+  const n = KUNDLI_NAMES[lang] as Record<string, string | string[]>, str = (k: string) => n[k] as string, arr = (k: string) => n[k] as string[];
+  const heads = EXTRA_HEADS[lang], x = K.birthExtras(b, c, lang === 'gu' || (place.country === 'India' && (place.state ?? '').trim() === 'Gujarat'));
+  const tz = b.tz, ui_ = ui(lang);
+  const moon = K.moonOf(c.positions[1]), naks = a.nakshatra as unknown as string[], signs = t.rashi;
+  const clock = (ms: number | null) => (ms === null ? null : fmtTime(ms, tz));
+  const stamp = (ms: number | null) => (ms === null ? null : `${dateLabel(ms, tz)}, ${fmtTime(ms, tz)}`);
+  const hm = (min: number) => `${Math.trunc(min / 60)}:${pad(Math.trunc(min % 60))}`;
+  const dm = (v: number) => { const m = Math.trunc(Math.abs(v) * 60); return `${Math.trunc(m / 60)}° ${pad(m % 60)}′`; };
+  const span = (years: number) => { const months = Math.trunc(years * 12), days = Math.trunc((years * 12 - months) * 30); return str('pdf_ymd').replace('%1$d', String(Math.trunc(months / 12))).replace('%2$d', String(months % 12)).replace('%3$d', String(days)); };
+  const ghati = x.sinceSunrise === null ? null : (() => { const total = x.sinceSunrise / 24; return `${Math.trunc(total)} : ${pad(Math.trunc((total - Math.trunc(total)) * 60))}`; })();
+  const angula = Math.trunc(x.palabha), vyangula = Math.trunc((x.palabha - angula) * 60);
+  type Row = [string, string | null];
+  const table = (title: string, rows: Row[]) => {
+    const shown = rows.filter((r): r is [string, string] => !!r[1]);
+    return shown.length ? `<div class="card pad sec"><h3>${esc(title)}</h3><div class="tbl"><table><tbody>${shown.map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table></div></div>` : '';
+  };
+  const month = x.lunarMonth > 0 ? lunarMonthName(lang, x.lunarMonth) + (x.adhikMonth ? ` (${ui_.adhik})` : '') : null;
+  return [
+    table(heads.birth, [[str('pdf_day_night'), x.isDay === null ? null : str(x.isDay ? 'pdf_day_birth' : 'pdf_night_birth')], [str('pdf_palabha'), `${angula} / ${vyangula}`],
+      [str('pdf_ghati'), ghati], [str('pdf_sunrise'), clock(x.sunrise)], [str('pdf_sunset'), clock(x.sunset)]]),
+    table(heads.calendar, [[str('pdf_vikram'), x.vikram > 0 ? String(x.vikram) : null], [str('pdf_shaka'), x.shaka > 0 ? String(x.shaka) : null],
+      [str('pdf_samvatsara'), arr('pdf_samvatsara_names')[x.samvatsara]], [str('pdf_ayana'), str(x.uttarayana ? 'pdf_uttarayana' : 'pdf_dakshinayana')],
+      [str('pdf_ritu'), arr('pdf_ritu_names')[x.ritu]], [str('pdf_month'), month]]),
+    table(heads.sun, [[str('pdf_sankranti'), signs[x.sunSign]], [str('pdf_sun_degrees'), dm(x.sunDegree)], [str('pdf_sankranti_date'), stamp(x.sankranti)],
+      [str('pdf_ishtakaal'), x.sinceSunrise === null ? null : hm(x.sinceSunrise)]]),
+    table(heads.ends, [[str('pdf_tithi_ends'), stamp(x.tithiEnd)], [str('pdf_nakshatra_ends'), stamp(x.nakshatraEnd)], [str('pdf_yoga_ends'), stamp(x.yogaEnd)],
+      [str('pdf_next_yoga'), (a.yog as unknown as string[])[x.nextYoga]]]),
+    table(heads.attrs, [[str('pdf_charan'), `${naks[moon.nakshatra]} · ${t.pada} ${x.charan}`], [str('pdf_varna'), arr('pdf_varna_names')[K.RASHI_VARNA[moon.rashi]]],
+      [str('pdf_vashya'), arr('pdf_vashya_names')[moon.vashya]], [str('pdf_yoni'), arr('pdf_yoni_names')[K.NAK_YONI[moon.nakshatra]]],
+      [str('pdf_gana'), arr('pdf_gana_names')[K.NAK_GANA[moon.nakshatra]]], [str('pdf_nadi'), arr('pdf_nadi_names')[K.NADI_CYCLE[moon.nakshatra % 6]]],
+      [str('pdf_syllable'), arr('pdf_syllables')[x.syllable]]]),
+    table(heads.balance, [[str('pdf_mahadasha'), t.planets[x.dashaLord]], [str('pdf_served'), span(x.dashaServed * x.dashaYears)], [str('pdf_left'), span((1 - x.dashaServed) * x.dashaYears)]]),
+  ].join('');
 }
 const S_nak = (lon: number) => Math.floor(((lon % 360) + 360) % 360 * 27 / 360) % 27;
 const appBox = () => `<a class="card tilecard sec" href="${playLink('kundli', lang)}" rel="noopener"><span class="tile"><img src="${BASE}/icons/kundli-chart.svg" width="24" height="24" alt=""></span><b>${esc(t.appH)}</b><span class="mut small">${esc(t.appP)}</span></a>`;
