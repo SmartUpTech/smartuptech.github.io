@@ -9,6 +9,7 @@ import { addYmd } from '../lib/render.ts';
 import { dayWords } from '../lib/dayWords.ts';
 import { loadNames } from '../lib/festivalData.ts';
 import { festivalSlug } from '../lib/festivals.ts';
+import { muhuratBlock } from '../lib/muhuratView.ts';
 import { esc, parseYmd, ymd } from '../lib/format.ts';
 
 interface Cfg { lang: Lang; base: string; page?: string; mode?: string; place?: PlaceInfo; date?: string; year?: number; month?: number }
@@ -143,7 +144,7 @@ async function search(raw: string) {
 }
 async function choose(p: PlaceInfo) {
   save(p);
-  if (cfg.page === 'muhurat' || cfg.page === 'kundli') { setPill(p); if (results) results.hidden = true; if (input) input.value = ''; window.dispatchEvent(new CustomEvent('ap-place', { detail: p })); return; }
+  if (cfg.page === 'muhurat' || cfg.page === 'kundli' || cfg.page === 'shraddha') { setPill(p); if (results) results.hidden = true; if (input) input.value = ''; window.dispatchEvent(new CustomEvent('ap-place', { detail: p })); return; }
   const date = current?.date ?? placeToday(p.tz);
   if (cfg.page === 'month') { location.href = href(lang, `calendar/${cfg.year}/${cfg.month}/`); return; }
   if (cfg.page === 'day' || !cfg.page) location.href = p.slug && cfg.mode !== 'dated' && cfg.mode !== 'dynamic' ? cityHref(lang, p.slug) : urlFor(p, date);
@@ -198,6 +199,11 @@ new MutationObserver(() => markExternal(document)).observe(document.body, { chil
   } else if (cfg.page === 'month') {
     const p = s ?? cfg.place!; setPill(p);
     if (p.name !== cfg.place!.name || p.lat !== cfg.place!.lat) await renderMonthPage(p, cfg.year!, cfg.month!);
-  } else { setPill(s ?? cfg.place ?? DEFAULT); }
+  } else {
+    const p = s ?? cfg.place ?? DEFAULT; setPill(p);
+    // A festival page shows its muhurat for the saved city, not the city it was built for.
+    const fm = document.querySelector<HTMLElement>('[data-fm]');
+    if (fm && s) fm.innerHTML = muhuratBlock(fm.dataset.event!, fm.dataset.dates!.split(','), { lat: p.lat, lon: p.lon, tz: p.tz, name: p.displayName ?? p.name }, lang);
+  }
 })();
 void LANGS; void ymd;

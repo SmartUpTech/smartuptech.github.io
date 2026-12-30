@@ -38,4 +38,7 @@ The site's GitHub Actions workflow also runs four times a day (00:05, 06:05, 12:
 
 - `src/engine/sky.ts` is a port of the app's `astro/Sky.kt`, `MoonSeries.kt` and `DeltaT.kt`; every calculation (Sun, Moon, ayanamsa, tithi, nakshatra, yoga, karana, rise and set, lunar month, ascendant, Sankranti) lives there once. `tests/sky.test.ts` checks it against the JPL fixtures of the app's `EngineAccuracyTest`. Times shown are rounded to the nearest minute, as in the app.
 - `src/engine/muhurat.ts` ports `MuhuratRules` and `MuhuratEngine` (5-minute grid, edges to the second). `src/engine/kundli.ts` ports the chart, Vimshottari dasha, birth Panchang and Ashtakoota matching. Pages `/{lang}/muhurat/` and `/{lang}/kundli/` run in the browser (`src/client/tools.ts`); nothing is sent.
+- `src/engine/festivalMuhurat.ts` ports `FestivalRules.kt`, `FestivalMuhurats.kt` and `Parana.kt` (festival puja windows and Ekadashi Parana); `src/lib/muhuratView.ts` shows them on the day page and the festival pages. `tests/festivalMuhurat.test.ts` holds the app's 55 reference windows and 7 Parana windows.
+- `kundli.ts` also holds `birthExtras` (KundliExtras.kt). Its name tables and labels are generated from the app's `strings_report.xml` by `scripts/export_kundli_names.py <app res folder>` into `src/lib/kundliNames.ts`.
+- `src/engine/shraddha.ts` ports `ShraddhaEngine.kt`; the page is `/{lang}/shraddha/`. `tests/shraddha.test.ts` holds the app's Pitru Paksha 2025 and 2026 published lists.
 - When `docs/17_Calculations.md` in the app changes, update these files to match.

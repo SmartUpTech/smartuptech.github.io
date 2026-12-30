@@ -1,8 +1,12 @@
 // The Muhurat Finder and Kundli pages. Everything is calculated in the browser; nothing is sent or stored (only the chosen city).
 import type { Lang } from '../lib/langs.ts';
 import { playLink } from '../lib/langs.ts';
-import { appStrings } from '../lib/i18n.ts';
-import { tools, EVENT_ICONS } from '../lib/tools.ts';
+import { appStrings, lunarMonthName, ui, weekdayName } from '../lib/i18n.ts';
+import { SHRADDHA } from '../lib/shraddhaWords.ts';
+import * as H from '../engine/shraddha.ts';
+import { zonedLocalToEpoch } from '../engine/tz.ts';
+import { tools, EVENT_ICONS, EXTRA_HEADS } from '../lib/tools.ts';
+import { KUNDLI_NAMES } from '../lib/kundliNames.ts';
 import { href } from '../lib/routes.ts';
 import { esc, fmtRange, fmtTime } from '../lib/format.ts';
 import { monthShort } from '../lib/render.ts';
@@ -12,7 +16,7 @@ import { EVENT_IDS, findMuhurats, type EventId } from '../engine/muhurat.ts';
 import * as K from '../engine/kundli.ts';
 import { localFields } from '../engine/tz.ts';
 
-const cfg = JSON.parse(document.getElementById('ap-config')!.textContent || '{}') as { lang: Lang; base: string; page: 'muhurat' | 'kundli' };
+const cfg = JSON.parse(document.getElementById('ap-config')!.textContent || '{}') as { lang: Lang; base: string; page: 'muhurat' | 'kundli' | 'shraddha' };
 const lang = cfg.lang, BASE = cfg.base, t = tools(lang), a = appStrings(lang);
 const root = document.getElementById('tool-root')!;
 const KEY = 'ap_place_v1';
@@ -138,8 +142,47 @@ function chartReport(b: K.Birth, name: string, place: PlaceInfo): string {
   <div class="card pad sec"><h3>${esc(t.birthPanchang)}</h3><div class="kvs">${chip(t.tithi, `${bp.shukla ? t.shukla : t.krishna} ${tithis[bp.tithi]}`)}${chip(t.nakshatra, naks[bp.nakshatra])}${chip(t.yoga, yogs[bp.yoga])}${chip(t.karana, kar[bp.karana])}</div></div>
   <div class="card pad sec"><h3>${esc(t.dasha)}</h3><p class="mut small">${esc(t.antar)}: <b>${esc(t.planets[current.lord])} – ${esc(sub ? t.planets[sub.lord] : '')}</b> (${esc(t.till)} ${sub ? dateLabel(sub.end, b.tz) : ''})</p>
   <div class="tbl"><table><thead><tr><th>${esc(t.maha)}</th><th></th><th></th></tr></thead><tbody>${periods.map((p) => `<tr${p === current ? ' class="cur"' : ''}><td>${esc(t.planets[p.lord])}</td><td>${dateLabel(p.start, b.tz)}</td><td>${dateLabel(p.end, b.tz)}</td></tr>`).join('')}</tbody></table></div></div>
-  ${appBox()}`;
+  ${extrasReport(b, c, place)}${printBtn()}${appBox()}`;
 }
+
+// The sections that follow the charts in the app's Kundli PDF: birth details, calendar, the Sun, end times, attributes and dasha balance.
+function extrasReport(b: K.Birth, c: K.Chart, place: PlaceInfo): string {
+  const n = KUNDLI_NAMES[lang] as Record<string, string | string[]>, str = (k: string) => n[k] as string, arr = (k: string) => n[k] as string[];
+  const heads = EXTRA_HEADS[lang], x = K.birthExtras(b, c, lang === 'gu' || (place.country === 'India' && (place.state ?? '').trim() === 'Gujarat'));
+  const tz = b.tz, ui_ = ui(lang);
+  const moon = K.moonOf(c.positions[1]), naks = a.nakshatra as unknown as string[], signs = t.rashi;
+  const clock = (ms: number | null) => (ms === null ? null : fmtTime(ms, tz));
+  const stamp = (ms: number | null) => (ms === null ? null : `${dateLabel(ms, tz)}, ${fmtTime(ms, tz)}`);
+  const hm = (min: number) => `${Math.trunc(min / 60)}:${pad(Math.trunc(min % 60))}`;
+  const dm = (v: number) => { const m = Math.trunc(Math.abs(v) * 60); return `${Math.trunc(m / 60)}° ${pad(m % 60)}′`; };
+  const span = (years: number) => { const months = Math.trunc(years * 12), days = Math.trunc((years * 12 - months) * 30); return str('pdf_ymd').replace('%1$d', String(Math.trunc(months / 12))).replace('%2$d', String(months % 12)).replace('%3$d', String(days)); };
+  const ghati = x.sinceSunrise === null ? null : (() => { const total = x.sinceSunrise / 24; return `${Math.trunc(total)} : ${pad(Math.trunc((total - Math.trunc(total)) * 60))}`; })();
+  const angula = Math.trunc(x.palabha), vyangula = Math.trunc((x.palabha - angula) * 60);
+  type Row = [string, string | null];
+  const table = (title: string, rows: Row[]) => {
+    const shown = rows.filter((r): r is [string, string] => !!r[1]);
+    return shown.length ? `<div class="card pad sec"><h3>${esc(title)}</h3><div class="tbl"><table><tbody>${shown.map(([k, v]) => `<tr><td>${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table></div></div>` : '';
+  };
+  const month = x.lunarMonth > 0 ? lunarMonthName(lang, x.lunarMonth) + (x.adhikMonth ? ` (${ui_.adhik})` : '') : null;
+  return [
+    table(heads.birth, [[str('pdf_day_night'), x.isDay === null ? null : str(x.isDay ? 'pdf_day_birth' : 'pdf_night_birth')], [str('pdf_palabha'), `${angula} / ${vyangula}`],
+      [str('pdf_ghati'), ghati], [str('pdf_sunrise'), clock(x.sunrise)], [str('pdf_sunset'), clock(x.sunset)]]),
+    table(heads.calendar, [[str('pdf_vikram'), x.vikram > 0 ? String(x.vikram) : null], [str('pdf_shaka'), x.shaka > 0 ? String(x.shaka) : null],
+      [str('pdf_samvatsara'), arr('pdf_samvatsara_names')[x.samvatsara]], [str('pdf_ayana'), str(x.uttarayana ? 'pdf_uttarayana' : 'pdf_dakshinayana')],
+      [str('pdf_ritu'), arr('pdf_ritu_names')[x.ritu]], [str('pdf_month'), month]]),
+    table(heads.sun, [[str('pdf_sankranti'), signs[x.sunSign]], [str('pdf_sun_degrees'), dm(x.sunDegree)], [str('pdf_sankranti_date'), stamp(x.sankranti)],
+      [str('pdf_ishtakaal'), x.sinceSunrise === null ? null : hm(x.sinceSunrise)]]),
+    table(heads.ends, [[str('pdf_tithi_ends'), stamp(x.tithiEnd)], [str('pdf_nakshatra_ends'), stamp(x.nakshatraEnd)], [str('pdf_yoga_ends'), stamp(x.yogaEnd)],
+      [str('pdf_next_yoga'), (a.yog as unknown as string[])[x.nextYoga]]]),
+    table(heads.attrs, [[str('pdf_charan'), `${naks[moon.nakshatra]} · ${t.pada} ${x.charan}`], [str('pdf_varna'), arr('pdf_varna_names')[K.RASHI_VARNA[moon.rashi]]],
+      [str('pdf_vashya'), arr('pdf_vashya_names')[moon.vashya]], [str('pdf_yoni'), arr('pdf_yoni_names')[K.NAK_YONI[moon.nakshatra]]],
+      [str('pdf_gana'), arr('pdf_gana_names')[K.NAK_GANA[moon.nakshatra]]], [str('pdf_nadi'), arr('pdf_nadi_names')[K.NADI_CYCLE[moon.nakshatra % 6]]],
+      [str('pdf_syllable'), arr('pdf_syllables')[x.syllable]]]),
+    table(heads.balance, [[str('pdf_mahadasha'), t.planets[x.dashaLord]], [str('pdf_served'), span(x.dashaServed * x.dashaYears)], [str('pdf_left'), span((1 - x.dashaServed) * x.dashaYears)]]),
+  ].join('');
+}
+/** Browsers turn the page into a PDF from the print dialog; the print style leaves only the report. */
+const printBtn = () => `<p class="sec noprint"><button class="btn" type="button" data-print>${esc(EXTRA_HEADS[lang].print)}</button></p>`;
 const S_nak = (lon: number) => Math.floor(((lon % 360) + 360) % 360 * 27 / 360) % 27;
 const appBox = () => `<a class="card tilecard sec" href="${playLink('kundli', lang)}" rel="noopener"><span class="tile"><img src="${BASE}/icons/kundli-chart.svg" width="24" height="24" alt=""></span><b>${esc(t.appH)}</b><span class="mut small">${esc(t.appP)}</span></a>`;
 
@@ -162,6 +205,7 @@ function kundliPage() {
   <div id="k-out" class="sec" aria-live="polite"></div>`;
   const one = personForm($('#k-one'), t.kundli, true), groom = personForm($('#k-g'), t.groom, false), bride = personForm($('#k-b'), t.bride, false);
   const out = $('#k-out');
+  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-print]')) { out.dataset.title = `${a.app_name} · ${EXTRA_HEADS[lang].printTitle}`; document.title = out.dataset.title; window.print(); } });
   root.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => b.addEventListener('click', () => {
     root.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
     $('#k-chart').hidden = b.dataset.tab !== 'chart'; $('#k-match').hidden = b.dataset.tab !== 'match'; out.innerHTML = '';
@@ -176,4 +220,68 @@ function kundliPage() {
   $('#k-mgo').addEventListener('click', () => { const g = groom(), b = bride(); if (!g || !b) return; out.innerHTML = matchReport(g, b); out.scrollIntoView({ behavior: 'smooth' }); });
 }
 
-if (cfg.page === 'muhurat') muhuratPage(); else kundliPage();
+
+// ---- Shraddha Tithi Finder --------------------------------------------------------------------------------------
+function shraddhaPage() {
+  const w = SHRADDHA[lang];
+  let place = savedPlace();
+  root.innerHTML = `<div class="card pad tool"><div class="frm">
+    <label>${esc(w.dod)}<input type="date" id="s-date" max="${toYmd(new Date())}"></label>
+    <label>${esc(w.tod)}<input type="time" id="s-time"><span class="mut small">${esc(w.todHint)}</span></label>
+    <label class="wide">${esc(w.place)}<span id="s-place" class="plc"></span></label></div>
+    <div id="s-tithi" class="sec" hidden></div>
+    <label class="chk"><input type="checkbox" id="s-unknown"> ${esc(w.noTithi)}</label>
+    <label class="chk"><input type="checkbox" id="s-husband"> ${esc(w.beforeHusband)}</label>
+    <label class="chk"><input type="checkbox" id="s-untimely"> ${esc(w.untimely)}</label>
+    <label class="chk"><input type="checkbox" id="s-vaishnava"> ${esc(w.vaishnava)}</label>
+    <button class="btn" type="button" id="s-go">${esc(w.find)}</button><p class="mut small" id="s-note">${esc(w.private)}</p></div>
+    <div id="k-out" class="sec" aria-live="polite"></div>`;
+  const placeHost = document.createElement('span'); $('#s-place').replaceWith(placeHost);
+  picker(placeHost, place, (p) => { place = p; refreshTithis(); });
+  window.addEventListener('ap-place', (e) => { place = (e as CustomEvent<PlaceInfo>).detail; refreshTithis(); });
+  const tithiName = (i: number) => `${i < 15 ? t.shukla : t.krishna} ${(a.tithi as unknown as string[])[i]}`;
+  const dateOf = () => $<HTMLInputElement>('#s-date').value;
+  const timeOf = () => $<HTMLInputElement>('#s-time').value;
+  /** Without a time, the tithis running on that date are offered; the first is the one at sunrise. */
+  function refreshTithis() {
+    const box = $('#s-tithi'), date = dateOf();
+    if (!date || timeOf() || $<HTMLInputElement>('#s-unknown').checked) { box.hidden = true; box.innerHTML = ''; return; }
+    const [y, m, d] = parts(date), list = H.tithisOnDate(zonedLocalToEpoch(place.tz, y, m, d, 12), place.tz);
+    box.hidden = false;
+    box.innerHTML = `<div class="mut small">${esc(w.pickTithi)}</div>${list.map((x, i) => `<label class="chk"><input type="radio" name="s-t" value="${x.tithi}"${i === 0 ? ' checked' : ''}> ${esc(tithiName(x.tithi))}</label>`).join('')}`;
+  }
+  ['#s-date', '#s-time'].forEach((id) => $(id).addEventListener('input', refreshTithis));
+  $('#s-unknown').addEventListener('change', refreshTithis);
+  const range = (s: { start: number; end: number }) => `${fmtTime(s.start, place.tz)} – ${fmtTime(s.end, place.tz)}`;
+  const dayLabel = (ms: number) => { const f = localFields(place.tz, ms); return `${weekdayName(lang, f.weekday)}, ${f.day} ${monthShort(lang, f.month)} ${f.year}`; };
+  const stamp = (ms: number) => { const f = localFields(place.tz, ms); return `${f.day} ${monthShort(lang, f.month)}, ${fmtTime(ms, place.tz)}`; };
+  $('#s-go').addEventListener('click', () => {
+    const note = $('#s-note'), out = $('#k-out');
+    note.textContent = w.private;
+    if (!dateOf()) { note.textContent = w.needDate; return; }
+    const [y, m, d] = parts(dateOf()), noon = zonedLocalToEpoch(place.tz, y, m, d, 12);
+    const unknown = $<HTMLInputElement>('#s-unknown').checked, time = timeOf();
+    let death: H.DeathTithi | null = null, deathMillis = noon;
+    if (!unknown) {
+      if (time) { const [hh, mm] = time.split(':').map(Number); deathMillis = zonedLocalToEpoch(place.tz, y, m, d, hh, mm); death = H.deathTithi(deathMillis); }
+      else { const pick = root.querySelector<HTMLInputElement>('input[name=s-t]:checked'); death = H.deathTithiOnDate(pick ? +pick.value : H.tithisOnDate(noon, place.tz)[0].tithi, noon); }
+    }
+    const rules: H.ShraddhaRules = { death, deathMillis, beforeHusband: $<HTMLInputElement>('#s-husband').checked, untimely: $<HTMLInputElement>('#s-untimely').checked, vaishnava: $<HTMLInputElement>('#s-vaishnava').checked };
+    const from = H.civilDay(Date.now(), place.tz).start;
+    const dates = H.shraddhaDates(rules, from, from + 3 * 366 * DAY, place.lat, place.lon, place.tz);
+    const header = death ? `<p><b>${esc(w.deathOn)}:</b> ${esc(tithiName(death.tithi))} · ${esc(lunarMonthName(lang, (death.monthSign + 3) % 12 + 1))}${death.adhik ? ` (${esc(w.adhik)})` : ''}</p>` : `<p class="mut">${esc(w.sarvapitri)}</p>`;
+    const rows = dates.map((x) => `<div class="card pad sec"><div class="eyebrow">${esc(x.kind === 'annual' ? w.annual : w.mahalaya)}</div><h3>${esc(dayLabel(x.day))}</h3>
+      <div class="kvs"><div class="card pad kv"><span class="mut small">${esc(tithiName(x.tithi))} · ${esc(w.whenTithi)}</span><b>${esc(stamp(x.tithiSpan.start))} – ${esc(stamp(x.tithiSpan.end))}</b></div>
+      <div class="card pad kv"><span class="mut small">${esc(w.aparahna)}</span><b>${esc(range(x.aparahna))}</b></div>
+      <div class="card pad kv"><span class="mut small">${esc(w.kutapa)}</span><b>${esc(range(x.kutapa))}</b></div>
+      <div class="card pad kv"><span class="mut small">${esc(w.rohina)}</span><b>${esc(range(x.rohina))}</b></div></div>
+      <p class="mut small">${esc(w.rules[x.rule])}</p></div>`).join('');
+    out.innerHTML = `<h2>${esc(w.upcoming)}</h2>${header}${rows || `<p class="mut">${esc(w.none)}</p>`}<p class="mut small">${esc(w.note)} ${esc(w.noteFirstYear)}</p>
+      <p class="sec noprint"><button class="btn" type="button" data-print>${esc(w.print)}</button></p>`;
+    out.scrollIntoView({ behavior: 'smooth' });
+  });
+  const out = $('#k-out');
+  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-print]')) { out.dataset.title = `${a.app_name} · ${w.title}`; document.title = out.dataset.title; window.print(); } });
+}
+
+if (cfg.page === 'muhurat') muhuratPage(); else if (cfg.page === 'shraddha') shraddhaPage(); else kundliPage();
