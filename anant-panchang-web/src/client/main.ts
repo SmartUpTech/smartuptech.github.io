@@ -164,6 +164,18 @@ function geo() {
   navigator.geolocation?.getCurrentPosition((pos) => choose({ name: u.location, lat: +pos.coords.latitude.toFixed(4), lon: +pos.coords.longitude.toFixed(4), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }));
 }
 
+// ---- external links open in a new tab, also those drawn by this script ----------------------------------------------
+function markExternal(scope: ParentNode) {
+  scope.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+    const url = new URL(a.getAttribute('href')!, location.href);
+    if (url.origin === location.origin && url.pathname.startsWith(BASE + '/')) return;
+    if (!/^https?:$/.test(url.protocol)) return;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+}
+markExternal(document);
+new MutationObserver(() => markExternal(document)).observe(document.body, { childList: true, subtree: true });
+
 // ---- start ------------------------------------------------------------------------------------------------------
 (async () => {
   const s = saved();

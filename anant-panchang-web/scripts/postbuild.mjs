@@ -25,3 +25,22 @@ const body = urls.filter((u) => u !== '').sort().map((u) => {
 }).join('\n');
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`);
 console.log('sitemap.xml:', urls.length, 'urls');
+
+// External links (anything outside this web app) open in a new tab, so visitors never leave the site. The browser script
+// does the same for links it draws itself (src/client/main.ts, markExternal).
+let changed = 0;
+(function walk(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) { walk(p); continue; }
+    if (!name.endsWith('.html')) continue;
+    const html = readFileSync(p, 'utf8');
+    const out = html.replace(/<a\b([^>]*?)\shref="(https?:\/\/[^"]+)"([^>]*)>/g, (all, before, url, after) => {
+      if (url.startsWith(SITE + '/') || /\starget=/.test(before + after)) return all;
+      const rest = (before + after).replace(/\srel="[^"]*"/, '');
+      return `<a${rest} href="${url}" target="_blank" rel="noopener noreferrer">`;
+    });
+    if (out !== html) { writeFileSync(p, out); changed++; }
+  }
+})(dist);
+console.log('external links opened in a new tab on', changed, 'pages');
