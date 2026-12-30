@@ -83,9 +83,9 @@ export const tools = (lang: Lang) => ({ ...common[lang], ...lists[lang] }) as un
 export const EVENT_ICONS = ['muhurat-vivah', 'muhurat-griha', 'muhurat-vehicle', 'muhurat-namkaran', 'muhurat-business'];
 
 /** Headings of the Janma Patrika sections that follow the charts (the app's Kundli PDF). */
-export const EXTRA_HEADS: Record<Lang, { birth: string; calendar: string; sun: string; ends: string; attrs: string; balance: string; rowDay: string }> = {
-  en: { birth: 'Birth details', calendar: 'Calendar at birth', sun: 'The Sun at birth', ends: 'Panchang ends after birth', attrs: 'Nakshatra attributes', balance: 'Dasha balance at birth', rowDay: 'Day' },
-  hi: { birth: 'जन्म विवरण', calendar: 'जन्म के समय का पंचांग', sun: 'जन्म के समय सूर्य', ends: 'जन्म के बाद समाप्ति', attrs: 'नक्षत्र के गुण', balance: 'जन्म के समय दशा शेष', rowDay: 'दिन' },
-  mr: { birth: 'जन्म तपशील', calendar: 'जन्माच्या वेळचे पंचांग', sun: 'जन्माच्या वेळी सूर्य', ends: 'जन्मानंतरचे समाप्ती वेळ', attrs: 'नक्षत्राचे गुण', balance: 'जन्मवेळी दशा शिल्लक', rowDay: 'दिवस' },
-  gu: { birth: 'જન્મ વિગતો', calendar: 'જન્મ સમયનું પંચાંગ', sun: 'જન્મ સમયે સૂર્ય', ends: 'જન્મ પછી સમાપ્તિ', attrs: 'નક્ષત્રના ગુણ', balance: 'જન્મ સમયે દશા શેષ', rowDay: 'દિવસ' },
+export const EXTRA_HEADS: Record<Lang, { birth: string; calendar: string; sun: string; ends: string; attrs: string; balance: string; rowDay: string; print: string; printTitle: string }> = {
+  en: { birth: 'Birth details', calendar: 'Calendar at birth', sun: 'The Sun at birth', ends: 'Panchang ends after birth', attrs: 'Nakshatra attributes', balance: 'Dasha balance at birth', rowDay: 'Day', print: 'Save as PDF / Print', printTitle: 'Janma Patrika' },
+  hi: { birth: 'जन्म विवरण', calendar: 'जन्म के समय का पंचांग', sun: 'जन्म के समय सूर्य', ends: 'जन्म के बाद समाप्ति', attrs: 'नक्षत्र के गुण', balance: 'जन्म के समय दशा शेष', rowDay: 'दिन', print: 'PDF सहेजें / प्रिंट करें', printTitle: 'जन्म पत्रिका' },
+  mr: { birth: 'जन्म तपशील', calendar: 'जन्माच्या वेळचे पंचांग', sun: 'जन्माच्या वेळी सूर्य', ends: 'जन्मानंतरचे समाप्ती वेळ', attrs: 'नक्षत्राचे गुण', balance: 'जन्मवेळी दशा शिल्लक', rowDay: 'दिवस', print: 'PDF जतन करा / प्रिंट करा', printTitle: 'जन्म पत्रिका' },
+  gu: { birth: 'જન્મ વિગતો', calendar: 'જન્મ સમયનું પંચાંગ', sun: 'જન્મ સમયે સૂર્ય', ends: 'જન્મ પછી સમાપ્તિ', attrs: 'નક્ષત્રના ગુણ', balance: 'જન્મ સમયે દશા શેષ', rowDay: 'દિવસ', print: 'PDF સાચવો / પ્રિન્ટ કરો', printTitle: 'જન્મ પત્રિકા' },
 };

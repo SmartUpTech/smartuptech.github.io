@@ -139,7 +139,7 @@ function chartReport(b: K.Birth, name: string, place: PlaceInfo): string {
   <div class="card pad sec"><h3>${esc(t.birthPanchang)}</h3><div class="kvs">${chip(t.tithi, `${bp.shukla ? t.shukla : t.krishna} ${tithis[bp.tithi]}`)}${chip(t.nakshatra, naks[bp.nakshatra])}${chip(t.yoga, yogs[bp.yoga])}${chip(t.karana, kar[bp.karana])}</div></div>
   <div class="card pad sec"><h3>${esc(t.dasha)}</h3><p class="mut small">${esc(t.antar)}: <b>${esc(t.planets[current.lord])} – ${esc(sub ? t.planets[sub.lord] : '')}</b> (${esc(t.till)} ${sub ? dateLabel(sub.end, b.tz) : ''})</p>
   <div class="tbl"><table><thead><tr><th>${esc(t.maha)}</th><th></th><th></th></tr></thead><tbody>${periods.map((p) => `<tr${p === current ? ' class="cur"' : ''}><td>${esc(t.planets[p.lord])}</td><td>${dateLabel(p.start, b.tz)}</td><td>${dateLabel(p.end, b.tz)}</td></tr>`).join('')}</tbody></table></div></div>
-  ${extrasReport(b, c, place)}${appBox()}`;
+  ${extrasReport(b, c, place)}${printBtn()}${appBox()}`;
 }
 
 // The sections that follow the charts in the app's Kundli PDF: birth details, calendar, the Sun, end times, attributes and dasha balance.
@@ -178,6 +178,8 @@ function extrasReport(b: K.Birth, c: K.Chart, place: PlaceInfo): string {
     table(heads.balance, [[str('pdf_mahadasha'), t.planets[x.dashaLord]], [str('pdf_served'), span(x.dashaServed * x.dashaYears)], [str('pdf_left'), span((1 - x.dashaServed) * x.dashaYears)]]),
   ].join('');
 }
+/** Browsers turn the page into a PDF from the print dialog; the print style leaves only the report. */
+const printBtn = () => `<p class="sec noprint"><button class="btn" type="button" data-print>${esc(EXTRA_HEADS[lang].print)}</button></p>`;
 const S_nak = (lon: number) => Math.floor(((lon % 360) + 360) % 360 * 27 / 360) % 27;
 const appBox = () => `<a class="card tilecard sec" href="${playLink('kundli', lang)}" rel="noopener"><span class="tile"><img src="${BASE}/icons/kundli-chart.svg" width="24" height="24" alt=""></span><b>${esc(t.appH)}</b><span class="mut small">${esc(t.appP)}</span></a>`;
 
@@ -200,6 +202,7 @@ function kundliPage() {
   <div id="k-out" class="sec" aria-live="polite"></div>`;
   const one = personForm($('#k-one'), t.kundli, true), groom = personForm($('#k-g'), t.groom, false), bride = personForm($('#k-b'), t.bride, false);
   const out = $('#k-out');
+  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-print]')) { out.dataset.title = `${a.app_name} · ${EXTRA_HEADS[lang].printTitle}`; document.title = out.dataset.title; window.print(); } });
   root.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => b.addEventListener('click', () => {
     root.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
     $('#k-chart').hidden = b.dataset.tab !== 'chart'; $('#k-match').hidden = b.dataset.tab !== 'match'; out.innerHTML = '';
