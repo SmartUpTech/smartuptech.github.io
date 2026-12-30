@@ -45,7 +45,7 @@ const links = [
 <meta property="og:site_name" content={appStrings('en').app_name}><meta property="og:locale" content={LANG_META[lang].ogLocale}>
 <meta property="og:image" content={`${SITE}${BASE}/brand/og.png`}><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FF6600">
-<link rel="icon" href={`${BASE}/brand/favicon.svg`} type="image/svg+xml"><link rel="apple-touch-icon" href={`${BASE}/brand/icon-180.png`}>
+<link rel="icon" href={`${BASE}/brand/icon-96.png`} type="image/png" sizes="96x96"><link rel="apple-touch-icon" href={`${BASE}/brand/icon-180.png`}>
 <link rel="manifest" href={`${BASE}/manifest.webmanifest`}>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&family=Noto+Serif+Devanagari:wght@400;500&family=Noto+Serif+Gujarati:wght@400;500&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ const links = [
 <body oncontextmenu="return false" oncopy="return false" oncut="return false">
 <noscript><div class="nojs" role="alert">{NOJS[lang][needsJs ? 1 : 0]}</div></noscript>
 <header class="nav"><div class="in">
-  <a class="logo hi" href={href(lang, '')}><img src={`${BASE}/brand/logo-mark.svg`} width="30" height="30" alt="">{u.brand}</a>
+  <a class="logo hi" href={href(lang, '')}><img class="lg" src={`${BASE}/brand/icon-96.png`} width="32" height="32" alt="">{u.brand}</a>
   <nav class="nl" aria-label="main">{links.map(([k, label, h]) => <a href={h} aria-current={nav === k ? 'page' : undefined}>{label}</a>)}</nav>
   <div class="tools">
     <div class="searchbox"><img src={`${BASE}/icons/search.webp`} width="18" height="18" alt=""><input id="q" type="search" autocomplete="off" placeholder={u.searchHint} aria-label={u.search} role="combobox" aria-expanded="false" aria-controls="results"><div id="results" class="results" role="listbox" hidden></div></div>
@@ -67,7 +67,7 @@ const links = [
   <div style="max-width:420px"><h4 class="hi">{u.brand}</h4><p style="margin:6px 0">{u.footerAbout}</p></div>
   <div><h4>{u.footerLinks}</h4><ul><li><a href={href(lang, '')}>{u.navPanchang}</a></li><li><a href={links[1][2]}>{u.navCalendar}</a></li><li><a href={links[2][2]}>{u.navFestivals}</a></li><li><a href={links[3][2]}>{u.navMuhurat}</a></li><li><a href={links[4][2]}>{u.navKundli}</a></li><li><a href={href(lang, 'learn/panchang/')}>{u.navLearn}</a></li><li><a href={href(lang, 'how-it-is-calculated/')}>{HOW[lang].title}</a></li></ul></div>
   <div><h4>{u.footerLang}</h4><ul>{LANGS.map((l) => <li><a href={`${BASE}/${l}/${path}`} hreflang={LANG_META[l].htmlLang}>{LANG_META[l].name}</a></li>)}</ul></div>
-  <div><h4>SmartUp Tech</h4><ul><li><a href="https://smartuptech.in/privacy-policy">{u.privacy}</a></li><li><a href="https://smartuptech.in/">smartuptech.in</a></li></ul><p style="margin:8px 0 0">© {new Date().getFullYear()} SmartUp Tech. {u.allRights}.</p></div>
+  <div><h4>SmartUp Tech</h4><ul><li><a href="https://smartuptech.in/privacy_policy.html">{u.privacy}</a></li><li><a href="https://smartuptech.in/">smartuptech.in</a></li></ul><p style="margin:8px 0 0">© {new Date().getFullYear()} SmartUp Tech. {u.allRights}.</p></div>
 </div></footer>
 <script id="ap-config" type="application/json" set:html={cfg}></script>
 <script src="../client/main.ts"></script>

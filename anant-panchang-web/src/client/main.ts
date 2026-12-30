@@ -6,6 +6,7 @@ import { dayHtml, monthHtml, placeToday } from '../lib/context.ts';
 import type { PlaceInfo } from '../lib/render.ts';
 import { cityHref, dayHref, dynamicHref, DATED_CITIES, WINDOW_AFTER, WINDOW_BEFORE, href } from '../lib/routes.ts';
 import { addYmd } from '../lib/render.ts';
+import { dayWords } from '../lib/dayWords.ts';
 import { loadNames } from '../lib/festivalData.ts';
 import { festivalSlug } from '../lib/festivals.ts';
 import { esc, parseYmd, ymd } from '../lib/format.ts';
@@ -95,13 +96,13 @@ function live() {
     }
     const bar = $('.daybar'), pin = $('.nowpin');
     if (bar && pin) { const t0 = +bar.getAttribute('data-t0')!, t1 = +bar.getAttribute('data-t1')!; if (now >= t0 && now <= t1) { pin.removeAttribute('hidden'); (pin as HTMLElement).style.left = `${((now - t0) / (t1 - t0)) * 100}%`; } }
-    const arc = $('[data-sun-arc]'), st = $('[data-sun-status]');
-    if (arc) {
-      const sr = +arc.getAttribute('data-sr')!, ss = +arc.getAttribute('data-ss')!, dot = arc.querySelector('[data-sun-dot]') as SVGElement;
-      if (now < sr) st && (st.textContent = u.sunNotRisen);
-      else if (now > ss) st && (st.textContent = u.sunHasSet);
-      else { const th = Math.PI * ((now - sr) / (ss - sr)); dot.setAttribute('cx', String(180 - 160 * Math.cos(th))); dot.setAttribute('cy', String(120 - 110 * Math.sin(th))); dot.removeAttribute('display'); }
-    }
+    document.querySelectorAll<SVGElement>('[data-arc]').forEach((arc) => {
+      const from = +arc.getAttribute('data-from')!, to = +arc.getAttribute('data-to')!, dot = arc.querySelector('[data-dot]') as SVGElement;
+      const st = arc.parentElement!.querySelector('[data-status]'), moon = arc.getAttribute('data-arc') === 'moon', dw = dayWords(lang);
+      if (now < from) { dot.setAttribute('display', 'none'); st && (st.textContent = moon ? dw.moonNot : u.sunNotRisen); }
+      else if (now > to) { dot.setAttribute('display', 'none'); st && (st.textContent = moon ? dw.moonSet : u.sunHasSet); }
+      else { const th = Math.PI * ((now - from) / (to - from)); dot.setAttribute('cx', String(180 - 160 * Math.cos(th))); dot.setAttribute('cy', String(90 - 80 * Math.sin(th))); dot.removeAttribute('display'); st && (st.textContent = ''); }
+    });
   };
   tick(); liveTimer = window.setInterval(tick, 30000);
 }
@@ -163,6 +164,18 @@ $('#city-pill')?.addEventListener('click', () => input?.focus());
 function geo() {
   navigator.geolocation?.getCurrentPosition((pos) => choose({ name: u.location, lat: +pos.coords.latitude.toFixed(4), lon: +pos.coords.longitude.toFixed(4), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }));
 }
+
+// ---- external links open in a new tab, also those drawn by this script ----------------------------------------------
+function markExternal(scope: ParentNode) {
+  scope.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+    const url = new URL(a.getAttribute('href')!, location.href);
+    if (url.origin === location.origin && url.pathname.startsWith(BASE + '/')) return;
+    if (!/^https?:$/.test(url.protocol)) return;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+}
+markExternal(document);
+new MutationObserver(() => markExternal(document)).observe(document.body, { childList: true, subtree: true });
 
 // ---- start ------------------------------------------------------------------------------------------------------
 (async () => {

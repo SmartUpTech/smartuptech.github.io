@@ -8,6 +8,8 @@ import { QUALITY } from '../engine/dayparts.ts';
 import type { Lang } from './langs.ts';
 import { BASE, playLink } from './langs.ts';
 import { appStrings, ui, weekdayName, lunarMonthName, gregMonthName } from './i18n.ts';
+import { blurb, dayWords, observedOn } from './dayWords.ts';
+import { tools } from './tools.ts';
 import { esc, fmtTime, fmtRange, addDays, daysInMonth, ymd, longDate, localYmd } from './format.ts';
 import { categoryOf, CATEGORY_ICON, festivalName, festivalSlug, shows, sortFestivals } from './festivals.ts';
 import type { Festival, MonthSystem, NameMap } from './festivals.ts';
@@ -63,13 +65,22 @@ export function moonSvg(tithiIdx: number, size = 150, label = ''): string {
   return `<svg width="${size}" height="${size}" viewBox="0 0 110 110" role="img" aria-label="${esc(label)}"><circle cx="55" cy="55" r="50" fill="${dark}"/><path d="${d}" fill="${lit}"/><circle cx="55" cy="55" r="50" fill="none" stroke="#C2410C" stroke-width="1.5"/></svg>`;
 }
 
-function sunArc(d: DayData, ctx: Ctx): string {
-  const u = ui(ctx.lang), tz = d.place.tz;
-  if (d.sunrise === null || d.sunset === null) return '';
-  return `<svg width="100%" viewBox="0 0 360 140" role="img" aria-label="${esc(`${appStrings(ctx.lang).sunrise} ${fmtTime(d.sunrise, tz)}, ${appStrings(ctx.lang).sunset} ${fmtTime(d.sunset, tz)}`)}" data-sun-arc data-sr="${d.sunrise}" data-ss="${d.sunset}">
-<path d="M20 120 A160 110 0 0 1 340 120" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><line x1="8" y1="120" x2="352" y2="120" stroke="#E7CDB8"/>
-<circle cx="20" cy="120" r="6" fill="#FF6600"/><circle cx="340" cy="120" r="6" fill="#7C2D12"/><circle data-sun-dot cx="180" cy="10" r="9" fill="#FF6600" stroke="#fff" stroke-width="2" display="none"/>
-<text x="20" y="138" font-size="12" fill="#7A6455">${fmtTime(d.sunrise, tz)}</text><text x="340" y="138" font-size="12" fill="#7A6455" text-anchor="end">${fmtTime(d.sunset, tz)}</text></svg>`;
+/** One arc for the Sun or the Moon: rise on the left, set on the right, the live dot moves along it. */
+function bodyArc(kind: 'sun' | 'moon', rise: number | null, set: number | null, d: DayData, ctx: Ctx): string {
+  const a = appStrings(ctx.lang), tz = d.place.tz, tw = tools(ctx.lang), dw = dayWords(ctx.lang);
+  const name = kind === 'sun' ? dw.sunMoonSun : dw.sunMoonMoon;
+  const riseWord = kind === 'sun' ? a.sunrise : a.moonrise, setWord = kind === 'sun' ? a.sunset : a.moonset;
+  const end = rise !== null && set !== null && set < rise ? set + 86_400_000 : set; // the Moon can set after midnight
+  const colour = kind === 'sun' ? '#FF6600' : '#7A6455';
+  const head = `<div class="bodyhd">${kind === 'sun' ? icon('vaar-sun', 18) : iconWebp('moonrise', 18)}<b>${esc(name)}</b></div>`;
+  if (rise === null || end === null) return `<div class="body">${head}<p class="mut small">${esc(riseWord)} ${rise !== null ? fmtTime(rise, tz) : '-'} · ${esc(setWord)} ${set !== null ? fmtTime(set, tz) : '-'}</p></div>`;
+  const pageDay = ymd(d.date.year, d.date.month, d.date.day);
+  // The Moon's rise and set are the ones nearest noon and may fall on the next date: say so instead of leaving a bare time.
+  const when = (t: number) => `${localYmd(t, tz) === pageDay ? '' : shortDate(localYmd(t, tz), ctx.lang) + ' '}${fmtTime(t, tz)}`;
+  return `<div class="body">${head}<svg width="100%" viewBox="0 0 360 110" role="img" aria-label="${esc(`${riseWord} ${when(rise)}, ${setWord} ${when(end)}`)}" data-arc="${kind}" data-from="${rise}" data-to="${end}">
+<path d="M20 90 A160 80 0 0 1 340 90" fill="none" stroke="${colour}" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><line x1="8" y1="90" x2="352" y2="90" stroke="#E7CDB8"/>
+<circle cx="20" cy="90" r="5" fill="${colour}"/><circle cx="340" cy="90" r="5" fill="#7C2D12"/><circle data-dot cx="180" cy="10" r="8" fill="${colour}" stroke="#fff" stroke-width="2" display="none"/></svg>
+<div class="rs"><span>${esc(riseWord)} <b>${when(rise)}</b></span><span>${esc(setWord)} <b>${when(end)}</b></span></div><div class="mut small arc-st" data-status></div></div>`;
 }
 
 /** One element card: the name, when it ends and what follows. */
@@ -132,13 +143,24 @@ function dayBar(d: DayData, ctx: Ctx): string {
   const mark = (s: { start: number; end: number } | null, cls: string, label: string) => s ? `<i class="mk ${cls}" style="left:${pct(s.start)}%;width:${(((s.end - s.start) / span) * 100).toFixed(3)}%" title="${esc(label)} ${fmtRange(s.start, s.end, tz)}"></i>` : '';
   const marks = mark(d.abhijit, 'mk-good', a.abhijit_muhurat) + mark(d.rahu, 'mk-bad', a.rahu_kaal) + mark(d.yamagand, 'mk-bad', a.yamagand) + mark(d.gulika, 'mk-bad', a.gulika_kaal);
   return `<div class="daybar" data-t0="${t0}" data-t1="${t1}" role="img" aria-label="${esc(a.choghadiya)}"><div class="segs">${seg}</div><div class="marks">${marks}</div><span class="nowpin" hidden>${u.now}</span></div>
-<div class="bar-ends"><span>${fmtTime(t0, tz)}</span><span>${fmtTime(d.sunset ?? t0, tz)}</span><span>${fmtTime(t1, tz)}</span></div>`;
+<div class="bar-ends"><span>${fmtTime(t0, tz)}</span><span>${fmtTime(d.sunset ?? t0, tz)}</span><span>${fmtTime(t1, tz)}</span></div>
+<div class="legend small mut"><span><i class="q-good"></i>${u.good}</span><span><i class="q-mixed"></i>${u.neutral}</span><span><i class="q-avoid"></i>${u.avoid}</span><span><i class="mk-good"></i>${esc(a.abhijit_muhurat)}</span><span><i class="mk-bad"></i>${esc(a.rahu_kaal)}, ${esc(a.yamagand)}, ${esc(a.gulika_kaal)}</span></div>`;
 }
 
 function chogTable(title: string, rows: DayData['dayChoghadiya'], d: DayData, ctx: Ctx): string {
   const a = appStrings(ctx.lang), u = ui(ctx.lang), tz = d.place.tz;
   const label = { good: u.good, mixed: u.neutral, avoid: u.avoid } as const;
   return `<div class="card chog"><h3>${esc(title)}</h3>${rows.map((c) => `<div class="trow q-${c.quality}" data-s="${c.start}" data-e="${c.end}"><span><i></i>${esc(a[c.name] as string)}</span><span class="mut">${fmtRange(c.start, c.end, tz)}</span><em>${label[c.quality]}</em></div>`).join('')}</div>`;
+}
+
+/** The festivals and vrats of a day, each with what it is and when it is kept, so a bare name such as Kalashtami is never left unexplained. */
+function festToday(list: Festival[], ctx: Ctx): string {
+  const dw = dayWords(ctx.lang);
+  const rows = sortFestivals(list.filter((f) => shows(f, ctx.system))).slice(0, 4).map((f) => {
+    const cat = categoryOf(f.n), on = observedOn(f.r, ctx.lang);
+    return `<a class="festrow" href="${href(ctx.lang, 'festival/' + festivalSlug(f.n) + '/')}"><span class="tile">${icon(CATEGORY_ICON[cat], 22)}</span><span><b>${esc(festivalName(f, ctx.lang, ctx.names, ctx.system))}</b>${on ? ` <span class="mut small">· ${esc(on)}</span>` : ''}<span class="mut small bl">${esc(blurb(f.n, cat, ctx.lang))}</span></span></a>`;
+  }).join('');
+  return rows ? `<div class="fest-row"><div class="eyebrow">${esc(dw.today)}</div>${rows}</div>` : '';
 }
 
 export function festivalChips(list: Festival[], ctx: Ctx, max = 6): string {
@@ -171,13 +193,13 @@ export function renderDay(d: DayData, ctx: Ctx): string {
   const moonLabel = `${u.moonPhase}: ${tl}`;
 
   const hero = `<section class="hero"><div class="in"><nav class="crumbs mut" aria-label="breadcrumb"><a href="${href(ctx.lang)}">${u.home}</a> / <a href="${href(ctx.lang, 'panchang/' + (ctx.place.slug ?? 'new-delhi') + '/')}">${u.navPanchang}</a> / <span>${longDate(ctx.lang, year, month, day)}</span></nav>
-<div class="hero-row"><div class="hero-main"><div class="datebox"><div class="bignum hi">${day}</div><div class="hi dm">${esc(gregMonthName(ctx.lang, month))} ${year}</div><div class="mut">${esc(weekdayName(ctx.lang, weekday))}</div></div>
+<div class="hero-row"><div class="hero-main"><div class="datebox"><div class="bignum hi">${day}</div><div class="hi dm">${esc(gregMonthName(ctx.lang, month))} ${year}</div><div class="mut">${esc(weekdayName(ctx.lang, weekday))}</div><div class="samv small">${esc(dayWords(ctx.lang).samvat)} ${sam} · ${esc(ml.name)}${ml.adhik ? ' (' + u.adhik + ')' : ''}</div></div>
 <div class="hero-t"><div class="eyebrow">${todayWord ? u.todaysTithi : u.tithi}</div><h1 class="hi tl">${esc(tl)}</h1><p class="small mut">${esc(sub)}</p>
 <div class="chips">${d.abhijit ? `<span class="chip good">${esc(a.abhijit_muhurat)} ${fmtRange(d.abhijit.start, d.abhijit.end, tz)}</span>` : ''}${d.rahu ? `<span class="chip bad">${esc(a.rahu_kaal)} ${fmtRange(d.rahu.start, d.rahu.end, tz)}</span>` : ''}</div>
 <div class="chips nav-chips"><a class="chip" href="${mkLink(prev)}" rel="prev">&larr; ${prev.day} ${esc(monthShort(ctx.lang, prev.month))}</a><a class="chip" href="${mkLink(next)}" rel="next">${next.day} ${esc(monthShort(ctx.lang, next.month))} &rarr;</a><label class="chip pick">${icon('calendar-condensed', 16)}<span>${u.pickDate}</span><input type="date" data-pick value="${ld}" aria-label="${u.pickDate}"></label><button class="chip" type="button" data-share>${icon('share', 16)}${u.share}</button></div></div>
 <div class="moon">${moonSvg(t0.name, 150, moonLabel)}</div></div>
-<aside class="card sun"><div class="sun-h"><div class="eyebrow">${u.sunMoon}</div><div class="mut">${u.samvat} ${sam} · ${esc(ml.name)}${ml.adhik ? ' (' + u.adhik + ')' : ''}</div></div>${sunArc(d, ctx)}<div class="sun-grid"><span>${iconWebp('moonrise', 18)} ${a.moonrise} ${d.moonrise !== null ? fmtTime(d.moonrise, tz) : '-'}</span><span>${iconWebp('moonset', 18)} ${a.moonset} ${d.moonset !== null ? fmtTime(d.moonset, tz) : '-'}</span></div><div class="mut sun-st" data-sun-status></div></aside></div>
-${dayFest.length ? `<div class="chips fest-row">${festivalChips(dayFest, ctx, 8)}</div>` : ''}</div></section>`;
+<aside class="card sun"><div class="eyebrow">${u.sunMoon}</div>${bodyArc('sun', d.sunrise, d.sunset, d, ctx)}${bodyArc('moon', d.moonrise, d.moonset, d, ctx)}</aside></div>
+${dayFest.length ? festToday(dayFest, ctx) : ''}</div></section>`;
 
   const nowStrip = `<div class="in"><div class="card nowstrip" data-now hidden><span class="live"><i></i>${u.now}</span><span data-now-chog></span><span class="mut" data-now-next></span></div></div>`;
 

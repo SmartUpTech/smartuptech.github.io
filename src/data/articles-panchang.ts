@@ -103,6 +103,8 @@ export const panchangArticles: Article[] = [
 
 			<h2>Conclusion</h2>
 			<p>Tithi and Nakshatra may capture the headlines, but Yoga and Karana are the unsung heroes of the Panchang framework. By understanding and respecting all five limbs, you unlock a holistic, time-tested framework for navigating life's endeavors in harmony with nature's cosmic rhythms.</p>
+
+			<p>See today's Yoga and Karana with their exact end times for your city on the <a href="https://smartuptech.in/anant-panchang-web/en/">Anant Panchang web app</a>, or keep them on your phone with the <a href="/apps/panchang">Anant Panchang app</a> from <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dyoga-and-karana-guide" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
 		`
 	},
 	{
@@ -164,6 +166,8 @@ export const panchangArticles: Article[] = [
 					</tr>
 				</table>
 			</section>
+
+			<p>All five limbs, worked out for the city you choose, are on the <a href="https://smartuptech.in/anant-panchang-web/en/">Anant Panchang web app</a> every day. The same Panchang, with notifications and widgets, is in the <a href="/apps/panchang">Anant Panchang app</a> on <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dwhat-is-panchang" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
 		`
 	},
 	{
@@ -228,6 +232,8 @@ export const panchangArticles: Article[] = [
 					</tr>
 				</table>
 			</section>
+
+			<p>Today's Tithi and the exact time it ends are on the <a href="https://smartuptech.in/anant-panchang-web/en/">Anant Panchang web app</a>. In the <a href="/apps/panchang">Anant Panchang app</a> you can tap the Tithi for its full timeline; get it from <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dtithi-explained" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
 		`
 	},
 	{
@@ -285,6 +291,8 @@ export const panchangArticles: Article[] = [
 					</tr>
 				</table>
 			</section>
+
+			<p>Check today's Nakshatra, and when it changes, on the <a href="https://smartuptech.in/anant-panchang-web/en/">Anant Panchang web app</a>, or open the <a href="/apps/panchang">Anant Panchang app</a> from <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dnakshatra-guide" target="_blank" rel="noopener noreferrer">Google Play</a> to see it with the rest of the day's Panchang.</p>
 		`
 	},
 	{
@@ -330,6 +338,8 @@ export const panchangArticles: Article[] = [
 
 			<h2>Technology and Muhurat</h2>
 			<p>Finding these windows manually is nearly impossible for a layperson. The <strong>Anant Panchang app</strong> simplifies this by highlighting 'Shubh' (auspicious) and 'Ashubh' (inauspicious) timings for your specific city, allowing you to plan your day with confidence.</p>
+
+			<p>To find dates for a marriage, griha pravesh, naming ceremony, vehicle or business, try the <a href="https://smartuptech.in/anant-panchang-web/en/muhurat/">Muhurat Finder</a> on the web. The <a href="/apps/panchang">Anant Panchang app</a> has it too, on <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Dmuhurat-guide" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
 		`
 	},
 	{
@@ -390,6 +400,8 @@ export const panchangArticles: Article[] = [
 					</tr>
 				</table>
 			</section>
+
+			<p>Rahu Kaal for your own city and date is on the <a href="https://smartuptech.in/anant-panchang-web/en/">Anant Panchang web app</a>. Install the <a href="/apps/panchang">Anant Panchang app</a> from <a href="https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar&referrer=utm_source%3Dwebsite%26utm_campaign%3Drahu-kaal-explained" target="_blank" rel="noopener noreferrer">Google Play</a> to have it, and the other kaals, on your phone.</p>
 		`
 	},
 	{
