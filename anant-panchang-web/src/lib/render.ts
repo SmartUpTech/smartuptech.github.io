@@ -1,5 +1,6 @@
 // Renders the Panchang of one day and the month calendar to HTML strings. The same functions run at build time (static
 // pages) and in the browser (any city, any date), so a page never differs between the two.
+import { muhuratLines } from './muhuratView.ts';
 import type { DayData } from '../engine/day.ts';
 import { computeDay } from '../engine/day.ts';
 import type { Place } from '../engine/day.ts';
@@ -154,11 +155,11 @@ function chogTable(title: string, rows: DayData['dayChoghadiya'], d: DayData, ct
 }
 
 /** The festivals and vrats of a day, each with what it is and when it is kept, so a bare name such as Kalashtami is never left unexplained. */
-function festToday(list: Festival[], ctx: Ctx): string {
+function festToday(list: Festival[], ctx: Ctx, date: string, tz: string, lat: number, lon: number): string {
   const dw = dayWords(ctx.lang);
   const rows = sortFestivals(list.filter((f) => shows(f, ctx.system))).slice(0, 4).map((f) => {
     const cat = categoryOf(f.n), on = observedOn(f.r, ctx.lang);
-    return `<a class="festrow" href="${href(ctx.lang, 'festival/' + festivalSlug(f.n) + '/')}"><span class="tile">${icon(CATEGORY_ICON[cat], 22)}</span><span><b>${esc(festivalName(f, ctx.lang, ctx.names, ctx.system))}</b>${on ? ` <span class="mut small">· ${esc(on)}</span>` : ''}<span class="mut small bl">${esc(blurb(f.n, cat, ctx.lang))}</span></span></a>`;
+    return `<a class="festrow" href="${href(ctx.lang, 'festival/' + festivalSlug(f.n) + '/')}"><span class="tile">${icon(CATEGORY_ICON[cat], 22)}</span><span><b>${esc(festivalName(f, ctx.lang, ctx.names, ctx.system))}</b>${on ? ` <span class="mut small">· ${esc(on)}</span>` : ''}<span class="mut small bl">${esc(blurb(f.n, cat, ctx.lang))}</span></span></a>${muhuratLines(f.n, date, { lat, lon, tz }, ctx.lang)}`;
   }).join('');
   return rows ? `<div class="fest-row"><div class="eyebrow">${esc(dw.today)}</div>${rows}</div>` : '';
 }
@@ -199,7 +200,7 @@ export function renderDay(d: DayData, ctx: Ctx): string {
 <div class="chips nav-chips"><a class="chip" href="${mkLink(prev)}" rel="prev">&larr; ${prev.day} ${esc(monthShort(ctx.lang, prev.month))}</a><a class="chip" href="${mkLink(next)}" rel="next">${next.day} ${esc(monthShort(ctx.lang, next.month))} &rarr;</a><label class="chip pick">${icon('calendar-condensed', 16)}<span>${u.pickDate}</span><input type="date" data-pick value="${ld}" aria-label="${u.pickDate}"></label><button class="chip" type="button" data-share>${icon('share', 16)}${u.share}</button></div></div>
 <div class="moon">${moonSvg(t0.name, 150, moonLabel)}</div></div>
 <aside class="card sun"><div class="eyebrow">${u.sunMoon}</div>${bodyArc('sun', d.sunrise, d.sunset, d, ctx)}${bodyArc('moon', d.moonrise, d.moonset, d, ctx)}</aside></div>
-${dayFest.length ? festToday(dayFest, ctx) : ''}</div></section>`;
+${dayFest.length ? festToday(dayFest, ctx, ld, tz, d.place.lat, d.place.lon) : ''}</div></section>`;
 
   const nowStrip = `<div class="in"><div class="card nowstrip" data-now hidden><span class="live"><i></i>${u.now}</span><span data-now-chog></span><span class="mut" data-now-next></span></div></div>`;
 

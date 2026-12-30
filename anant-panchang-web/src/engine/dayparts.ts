@@ -88,3 +88,18 @@ export function durMuhurta(weekday: number, sr: number, ss: number, nextSunrise:
   if (weekday !== 2 || nextSunrise === null) return spans;
   return [...spans, part(ss, nextSunrise, 6, 15)];
 }
+
+// Named parts used by the festival muhurats (muhurat/DayParts.kt of the app).
+export const pratahkala = (sr: number, ss: number) => part(sr, ss, 0, 5);
+export const madhyahna = (sr: number, ss: number) => part(sr, ss, 2, 5);
+export const aparahna = (sr: number, ss: number) => part(sr, ss, 3, 5);
+export const sayahna = (sr: number, ss: number) => part(sr, ss, 4, 5);
+export const forenoon = (sr: number, ss: number) => part(sr, ss, 0, 2);
+export const firstThird = (sr: number, ss: number) => part(sr, ss, 0, 3);
+export const pradosh = (ss: number, nextSr: number) => part(ss, nextSr, 0, 5);
+export const nishita = (ss: number, nextSr: number) => part(ss, nextSr, 7, 15);
+export const prahar = (index: number, ss: number, nextSr: number) => part(ss, nextSr, index, 4);
+export const eveningTenth = (ss: number, nextSr: number) => part(ss, nextSr, 0, 10);
+export const arunodaya = (sr: number): TimeSpan => ({ start: sr - 96 * MINUTE, end: sr });
+/** The 9 edges of the eight equal parts of [from, to]. */
+export const eighthEdges = (from: number, to: number) => Array.from({ length: 9 }, (_, i) => from + Math.trunc(((to - from) * i) / 8));

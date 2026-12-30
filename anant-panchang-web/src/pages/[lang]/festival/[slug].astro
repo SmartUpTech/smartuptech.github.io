@@ -8,6 +8,8 @@ import { ui, gregMonthName, weekdayName } from '../../../lib/i18n.ts';
 import { href } from '../../../lib/routes.ts';
 import { categoryOf, CATEGORY_ICON, festivalName, festivalSlug, defaultSystem, shows } from '../../../lib/festivals.ts';
 import { BASE } from '../../../lib/langs.ts';
+import { muhuratBlock } from '../../../lib/muhuratView.ts';
+import { festivalOf } from '../../../engine/festivalMuhurat.ts';
 import { blurb, dayWords, observedOn } from '../../../lib/dayWords.ts';
 export async function getStaticPaths() {
   const names = new Set<string>();
@@ -28,6 +30,8 @@ const wd = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return 
 const upcoming = rows.filter((r) => r.d >= new Date(BUILD_NOW).toISOString().slice(0, 10));
 const first = upcoming[0] ?? rows[0];
 const yr = first ? first.d.slice(0, 4) : '';
+const soon = upcoming.slice(0, 3).map((r) => r.d);
+const fmHtml = festivalOf(en) && soon.length ? muhuratBlock(en, soon, { lat: place.lat, lon: place.lon, tz: place.tz, name: place.displayName ?? place.name }, l) : '';
 const title = T.fest({ name, year: yr }), desc = T.festDesc({ name, dates: rows.slice(0, 5).map((r) => fmt(r.d)).join(', ') });
 const jsonld = [breadcrumbs(l, [[u.home, ''], [u.navFestivals, `festivals/${yr}/`], [name, `festival/${slug}/`]]), appLd(l),
   ...(first ? [{ '@context': 'https://schema.org', '@type': 'Event', name, startDate: first.d, endDate: first.d, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', location: { '@type': 'VirtualLocation', url: `https://smartuptech.in${BASE}/${l}/festival/${slug}/` }, description: desc }] : [])];
@@ -40,6 +44,7 @@ const jsonld = [breadcrumbs(l, [[u.home, ''], [u.navFestivals, `festivals/${yr}/
     {first && <p style="font-size:20px"><b style="font-weight:500">{fmt(first.d)}</b> <span class="mut">· {wd(first.d)}</span></p>}
     <p style="max-width:640px">{blurb(en, cat, l)}</p>
     {observedOn(first?.r, l) && <p class="mut">{dayWords(l).observed}: <b style="font-weight:500;color:var(--ink)">{observedOn(first?.r, l)}</b></p>}
+    {fmHtml && <section class="fmblock" data-fm data-event={en} data-dates={soon.join(',')} set:html={fmHtml}></section>}
     <h2 class="h2 hi">{u.datesTitle}</h2>
     <ul class="flist">{rows.map((r) => <li><div class="card frow"><span class="tile"><img class="ic" src={`${BASE}/icons/${CATEGORY_ICON[cat]}.svg`} width="24" height="24" alt=""></span><span class="fn"><b>{fmt(r.d)}</b><span class="mut small">{wd(r.d)}</span></span></div></li>)}</ul>
     <p class="mut small">{u.sunriseNote}</p>
