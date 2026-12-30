@@ -16,6 +16,13 @@ const { lang, title, description, path, nav = '', noindex = false, jsonld = [], 
 const u = ui(lang);
 const canonical = `${SITE}${BASE}/${lang}/${path}`;
 const cfg = JSON.stringify({ lang, base: BASE, ...config });
+const NOJS: Record<Lang, [string, string]> = {
+  hi: ['पूरे पंचांग के लिए JavaScript चालू करें।', 'यह पेज चलाने के लिए अपने ब्राउज़र में JavaScript चालू करें।'],
+  en: ['Turn on JavaScript to see times for your own city and date.', 'Turn on JavaScript in your browser to use this page.'],
+  mr: ['तुमच्या शहराच्या वेळा पाहण्यासाठी JavaScript चालू करा.', 'हे पान वापरण्यासाठी तुमच्या ब्राउझरमध्ये JavaScript चालू करा.'],
+  gu: ['તમારા શહેરના સમય જોવા માટે JavaScript ચાલુ કરો.', 'આ પેજ વાપરવા માટે તમારા બ્રાઉઝરમાં JavaScript ચાલુ કરો.'],
+};
+const needsJs = config.page === 'muhurat' || config.page === 'kundli';
 const links = [
   ['panchang', u.navPanchang, href(lang, '')], ['calendar', u.navCalendar, href(lang, `calendar/${new Date().getUTCFullYear()}/${new Date().getUTCMonth() + 1}/`)],
   ['festivals', u.navFestivals, href(lang, `festivals/${new Date().getUTCFullYear()}/`)], ['muhurat', u.navMuhurat, href(lang, 'muhurat/')],
@@ -45,6 +52,7 @@ const links = [
 {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)}></script>)}
 </head>
 <body oncontextmenu="return false" oncopy="return false" oncut="return false">
+<noscript><div class="nojs" role="alert">{NOJS[lang][needsJs ? 1 : 0]}</div></noscript>
 <header class="nav"><div class="in">
   <a class="logo hi" href={href(lang, '')}><img src={`${BASE}/brand/logo-mark.svg`} width="30" height="30" alt="">{u.brand}</a>
   <nav class="nl" aria-label="main">{links.map(([k, label, h]) => <a href={h} aria-current={nav === k ? 'page' : undefined}>{label}</a>)}</nav>

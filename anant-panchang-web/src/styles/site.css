@@ -155,3 +155,4 @@ html[lang=en] .eyebrow{letter-spacing:.14em;text-transform:uppercase}
 .score.q-excellent,.score.q-good{background:var(--good-bg)}.score.q-acceptable{background:var(--mid-bg)}.score.q-not_recommended{background:var(--bad-bg)}
 @media(max-width:640px){.mrow{grid-template-columns:56px 1fr}.mrow .chip{grid-column:2}.ev{min-width:calc(50% - 6px)}}
 .tool[hidden]{display:none}
+.nojs{background:var(--mid-bg);color:var(--mid);text-align:center;padding:10px 16px;font-size:14px}
