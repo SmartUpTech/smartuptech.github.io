@@ -27,11 +27,11 @@ python3 scripts/pick_top_cities.py && python3 scripts/build_search.py
 `/{lang}/` home, `/{lang}/panchang/{city}/` (49 pre-built cities) and `/{lang}/panchang/{city}/{date}/` (10 cities, 7 days back and 30 forward), `/{lang}/panchang/?c=...&d=...` (any city and date, built in the browser), `/{lang}/calendar/{year}/{month}/`, `/{lang}/festivals/{year}/`, `/{lang}/festival/{name}/` (all festivals), `/{lang}/learn/{topic}/`. 2026 to 2030 are covered by the festival data.
 
 ## Daily rebuild
-The site's GitHub Actions workflow also runs every day at 00:05 IST so that "today" pages carry the new date. Between rebuilds the browser corrects the date itself.
+The site's GitHub Actions workflow also runs four times a day (00:05, 06:05, 12:05 and 18:05 IST) so that "today" pages carry the new date. Between rebuilds the browser corrects the date itself.
 
 ## Moving to its own repo
 1. Copy this folder to the new repo. In `astro.config.mjs` set `site` to the new domain and `base` to `'/'`, and in `src/lib/langs.ts` set `SITE` and `BASE = ''`.
-2. Use a workflow that runs `npm ci && npm test && npm run build` and deploys `dist/` to GitHub Pages, with the same daily cron.
+2. Use a workflow that runs `npm ci && npm test && npm run build` and deploys `dist/` to GitHub Pages, with the same four-times-a-day cron.
 3. Remove the "Build Anant Panchang web" steps from smartuptech.github.io's workflow and add a redirect for `/anant-panchang-web/*`.
 
 ## Engine, Muhurat Finder and Kundli
