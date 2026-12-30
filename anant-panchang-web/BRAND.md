@@ -17,7 +17,7 @@ The accurate, reliable and golden source of information for the Panchang. Every 
 Authoritative, calm, plain. Say what the value is, never hedge ("approximate", "for guidance only", "consult a pandit" do not appear anywhere). Short sentences, everyday words, common English words transliterated rather than translated. No exclamation marks, no promises about luck or outcomes. Where the Panchang gives a rule (Rahu Kaal is avoided), state the rule and the time.
 
 ## Mark
-`public/brand/logo-mark.svg`: a calendar page with a rising sun over an open book on the app's orange. It is a simplified redraw of the Play Store icon (`public/brand/icon-512.png` is the Play Store icon itself). Use the mark with the wordmark in Noto Serif Devanagari, colour `#C2410C`. Keep clear space of half the mark's width. Do not recolour, outline or put it on busy photos.
+The logo is the app's own icon (`public/brand/icon-512.png`, copied from the Play Store icon `ic_launcher-playstore.png`); the site uses it everywhere (header, favicon, home-screen icon, share image). Never redraw it. Use it with the wordmark in Noto Serif Devanagari, colour `#C2410C`. Keep clear space of half the icon's width. Do not recolour, outline or put it on busy photos.
 
 ## Colour
 | Token | Value | Use |
