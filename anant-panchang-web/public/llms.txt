@@ -22,4 +22,6 @@
 - https://smartuptech.in/anant-panchang-web/sitemap.xml
 
 ## App
-- Anant Panchang for Android (notifications, widgets, Muhurat Finder, Kundli): https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar
+- Muhurat Finder (marriage, griha pravesh, vehicle, naming, business dates for any city): https://smartuptech.in/anant-panchang-web/en/muhurat/
+- Kundli and Kundli matching (birth chart, Navamsa, Vimshottari dasha, 36-point Ashtakoota): https://smartuptech.in/anant-panchang-web/en/kundli/
+- Anant Panchang for Android (notifications, widgets, saved Kundlis, PDF reports): https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar

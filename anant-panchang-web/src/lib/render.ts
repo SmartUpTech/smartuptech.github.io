@@ -25,7 +25,7 @@ const icon = (name: string, size = 22, cls = 'ic') => `<img class="${cls}" src="
 const iconWebp = (name: string, size = 22) => `<img class="ic-img" src="${BASE}/icons/${name}.webp" width="${size}" height="${size}" alt="" aria-hidden="true">`;
 /** "until 1:25 PM" in English; "1:25 PM तक" in the Indian languages, where until is a postposition. */
 const until = (lang: Lang, word: string, time: string) => (lang === 'en' ? `${word} ${time}` : `${time} ${word}`);
-const monthShort = (lang: Lang, m: number) => (lang === 'en' ? gregMonthName(lang, m).slice(0, 3) : gregMonthName(lang, m));
+export const monthShort = (lang: Lang, m: number) => (lang === 'en' ? gregMonthName(lang, m).slice(0, 3) : gregMonthName(lang, m));
 const arrow = (size = 16) => icon('arrow-right', size);
 
 export function vikramSamvat(year: number, month: number, masaNumber: number): number {
@@ -195,8 +195,8 @@ ${dayFest.length ? `<div class="chips fest-row">${festivalChips(dayFest, ctx, 8)
   const explore = `<section class="in sec"><div class="eyebrow">${u.explore}</div><div class="tiles">
 <a class="card tilecard" href="${href(ctx.lang, `calendar/${year}/${month}/`)}"><span class="tile">${icon('calendar-full', 24)}</span><b>${u.exploreCalendar}</b><span class="mut small">${u.exploreCalendarSub}</span></a>
 <a class="card tilecard" href="${href(ctx.lang, `festivals/${year}/`)}"><span class="tile">${icon('fest-festival', 24)}</span><b>${u.exploreFestivals}</b><span class="mut small">${u.exploreFestivalsSub}</span></a>
-<a class="card tilecard" href="${app}" rel="noopener"><span class="tile">${icon('muhurat-vivah', 24)}</span><b>${u.exploreMuhurat}</b><span class="mut small">${u.exploreMuhuratSub}</span></a>
-<a class="card tilecard" href="${app}" rel="noopener"><span class="tile">${icon('kundli-chart', 24)}</span><b>${u.exploreKundli}</b><span class="mut small">${u.exploreKundliSub}</span></a></div></section>`;
+<a class="card tilecard" href="${href(ctx.lang, 'muhurat/')}"><span class="tile">${icon('muhurat-vivah', 24)}</span><b>${u.exploreMuhurat}</b><span class="mut small">${u.exploreMuhuratSub}</span></a>
+<a class="card tilecard" href="${href(ctx.lang, 'kundli/')}"><span class="tile">${icon('kundli-chart', 24)}</span><b>${u.exploreKundli}</b><span class="mut small">${u.exploreKundliSub}</span></a></div></section>`;
 
   const up = ctx.upcoming.length ? `<section class="in sec"><div class="eyebrow">${u.upcoming}</div><div class="rail">${ctx.upcoming.map(({ f, days }) => {
     const cat = categoryOf(f.n); const [y, m, dd] = f.d.split('-').map(Number);

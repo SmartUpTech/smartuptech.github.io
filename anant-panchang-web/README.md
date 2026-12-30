@@ -33,3 +33,9 @@ The site's GitHub Actions workflow also runs every day at 00:05 IST so that "tod
 1. Copy this folder to the new repo. In `astro.config.mjs` set `site` to the new domain and `base` to `'/'`, and in `src/lib/langs.ts` set `SITE` and `BASE = ''`.
 2. Use a workflow that runs `npm ci && npm test && npm run build` and deploys `dist/` to GitHub Pages, with the same daily cron.
 3. Remove the "Build Anant Panchang web" steps from smartuptech.github.io's workflow and add a redirect for `/anant-panchang-web/*`.
+
+## Engine, Muhurat Finder and Kundli
+
+- `src/engine/sky.ts` is a port of the app's `astro/Sky.kt`, `MoonSeries.kt` and `DeltaT.kt`; every calculation (Sun, Moon, ayanamsa, tithi, nakshatra, yoga, karana, rise and set, lunar month, ascendant, Sankranti) lives there once. `tests/sky.test.ts` checks it against the JPL fixtures of the app's `EngineAccuracyTest`. Times shown are rounded to the nearest minute, as in the app.
+- `src/engine/muhurat.ts` ports `MuhuratRules` and `MuhuratEngine` (5-minute grid, edges to the second). `src/engine/kundli.ts` ports the chart, Vimshottari dasha, birth Panchang and Ashtakoota matching. Pages `/{lang}/muhurat/` and `/{lang}/kundli/` run in the browser (`src/client/tools.ts`); nothing is sent.
+- When `docs/17_Calculations.md` in the app changes, update these files to match.

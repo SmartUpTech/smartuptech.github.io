@@ -80,3 +80,11 @@ function build(from: number, to: number, names: CName[]): Choghadiya[] {
 }
 export const dayChoghadiya = (weekday: number, sr: number, ss: number) => build(sr, ss, DAY[weekday]);
 export const nightChoghadiya = (weekday: number, ss: number, nextSr: number) => build(ss, nextSr, NIGHT[weekday]);
+
+const DUR_MUHURTAS = [[14], [9, 12], [4], [8], [6, 12], [4, 9], [1, 2]]; // Sunday .. Saturday, counted from 1
+/** The one or two inauspicious muhurtas the weekday gives. Without [nextSunrise], Tuesday's night one is left out. */
+export function durMuhurta(weekday: number, sr: number, ss: number, nextSunrise: number | null): TimeSpan[] {
+  const spans = DUR_MUHURTAS[weekday].map((n) => part(sr, ss, n - 1, 15));
+  if (weekday !== 2 || nextSunrise === null) return spans;
+  return [...spans, part(ss, nextSunrise, 6, 15)];
+}
