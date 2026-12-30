@@ -157,3 +157,15 @@ html[lang=en] .eyebrow{letter-spacing:.14em;text-transform:uppercase}
 .tool[hidden]{display:none}
 .nojs{background:var(--mid-bg);color:var(--mid);text-align:center;padding:10px 16px;font-size:14px}
 .lg{border-radius:8px}
+
+/* sun and moon card, samvat line, festival rows */
+.sun .body+.body{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.bodyhd{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.rs{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}.rs b{font-weight:500;color:var(--ink)}.arc-st{min-height:20px;margin-top:2px}
+.samv{margin-top:6px;color:var(--or-dd)}
+.fest-row{display:grid;gap:8px;margin-top:18px}.festrow{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 1px 6px rgba(124,45,18,.08)}
+.festrow .tile{width:38px;height:38px;border-radius:12px}.festrow b{font-weight:500}.festrow .bl{display:block}
+/* header: logo and tools on the first row, the menu on a row of its own, never wrapped, in every language and width */
+.nav .in{justify-content:space-between}.nl{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:0}.nl a{white-space:nowrap;padding:10px 14px}
+.tools{flex-wrap:nowrap;margin-left:auto}.searchbox input{width:220px}.logo{padding:10px 0}
+@media(max-width:560px){.tools{flex-wrap:wrap}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{width:14px;height:8px;border-radius:3px;display:inline-block}.legend i.mk-good{background:#17694A}.legend i.mk-bad{background:#A3223A}
