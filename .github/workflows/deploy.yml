@@ -5,8 +5,9 @@ on:
     branches:
       - main
   schedule:
-    # Every day at 00:05 IST so that "today" pages of Anant Panchang are rebuilt for the new date.
-    - cron: '35 18 * * *'
+    # Four times a day (00:05, 06:05, 12:05 and 18:05 IST) so that the saved "today" pages of Anant Panchang
+    # stay close to the date of every time zone for readers and crawlers that do not run JavaScript.
+    - cron: '35 0,6,12,18 * * *'
   workflow_dispatch:
 
 permissions:
