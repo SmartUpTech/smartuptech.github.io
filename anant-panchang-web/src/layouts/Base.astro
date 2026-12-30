@@ -22,7 +22,7 @@ const NOJS: Record<Lang, [string, string]> = {
   mr: ['तुमच्या शहराच्या वेळा पाहण्यासाठी JavaScript चालू करा.', 'हे पान वापरण्यासाठी तुमच्या ब्राउझरमध्ये JavaScript चालू करा.'],
   gu: ['તમારા શહેરના સમય જોવા માટે JavaScript ચાલુ કરો.', 'આ પેજ વાપરવા માટે તમારા બ્રાઉઝરમાં JavaScript ચાલુ કરો.'],
 };
-const needsJs = config.page === 'muhurat' || config.page === 'kundli';
+const needsJs = config.page === 'muhurat' || config.page === 'kundli' || config.page === 'shraddha';
 const links = [
   ['panchang', u.navPanchang, href(lang, '')], ['calendar', u.navCalendar, href(lang, `calendar/${new Date().getUTCFullYear()}/${new Date().getUTCMonth() + 1}/`)],
   ['festivals', u.navFestivals, href(lang, `festivals/${new Date().getUTCFullYear()}/`)], ['muhurat', u.navMuhurat, href(lang, 'muhurat/')],
@@ -71,6 +71,6 @@ const links = [
 </div></footer>
 <script id="ap-config" type="application/json" set:html={cfg}></script>
 <script src="../client/main.ts"></script>
-{(config.page === 'muhurat' || config.page === 'kundli') && <script src="../client/tools.ts"></script>}
+{(config.page === 'muhurat' || config.page === 'kundli' || config.page === 'shraddha') && <script src="../client/tools.ts"></script>}
 </body>
 </html>

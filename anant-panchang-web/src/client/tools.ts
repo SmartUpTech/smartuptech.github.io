@@ -1,7 +1,10 @@
 // The Muhurat Finder and Kundli pages. Everything is calculated in the browser; nothing is sent or stored (only the chosen city).
 import type { Lang } from '../lib/langs.ts';
 import { playLink } from '../lib/langs.ts';
-import { appStrings, lunarMonthName, ui } from '../lib/i18n.ts';
+import { appStrings, lunarMonthName, ui, weekdayName } from '../lib/i18n.ts';
+import { SHRADDHA } from '../lib/shraddhaWords.ts';
+import * as H from '../engine/shraddha.ts';
+import { zonedLocalToEpoch } from '../engine/tz.ts';
 import { tools, EVENT_ICONS, EXTRA_HEADS } from '../lib/tools.ts';
 import { KUNDLI_NAMES } from '../lib/kundliNames.ts';
 import { href } from '../lib/routes.ts';
@@ -13,7 +16,7 @@ import { EVENT_IDS, findMuhurats, type EventId } from '../engine/muhurat.ts';
 import * as K from '../engine/kundli.ts';
 import { localFields } from '../engine/tz.ts';
 
-const cfg = JSON.parse(document.getElementById('ap-config')!.textContent || '{}') as { lang: Lang; base: string; page: 'muhurat' | 'kundli' };
+const cfg = JSON.parse(document.getElementById('ap-config')!.textContent || '{}') as { lang: Lang; base: string; page: 'muhurat' | 'kundli' | 'shraddha' };
 const lang = cfg.lang, BASE = cfg.base, t = tools(lang), a = appStrings(lang);
 const root = document.getElementById('tool-root')!;
 const KEY = 'ap_place_v1';
@@ -217,4 +220,68 @@ function kundliPage() {
   $('#k-mgo').addEventListener('click', () => { const g = groom(), b = bride(); if (!g || !b) return; out.innerHTML = matchReport(g, b); out.scrollIntoView({ behavior: 'smooth' }); });
 }
 
-if (cfg.page === 'muhurat') muhuratPage(); else kundliPage();
+
+// ---- Shraddha Tithi Finder --------------------------------------------------------------------------------------
+function shraddhaPage() {
+  const w = SHRADDHA[lang];
+  let place = savedPlace();
+  root.innerHTML = `<div class="card pad tool"><div class="frm">
+    <label>${esc(w.dod)}<input type="date" id="s-date" max="${toYmd(new Date())}"></label>
+    <label>${esc(w.tod)}<input type="time" id="s-time"><span class="mut small">${esc(w.todHint)}</span></label>
+    <label class="wide">${esc(w.place)}<span id="s-place" class="plc"></span></label></div>
+    <div id="s-tithi" class="sec" hidden></div>
+    <label class="chk"><input type="checkbox" id="s-unknown"> ${esc(w.noTithi)}</label>
+    <label class="chk"><input type="checkbox" id="s-husband"> ${esc(w.beforeHusband)}</label>
+    <label class="chk"><input type="checkbox" id="s-untimely"> ${esc(w.untimely)}</label>
+    <label class="chk"><input type="checkbox" id="s-vaishnava"> ${esc(w.vaishnava)}</label>
+    <button class="btn" type="button" id="s-go">${esc(w.find)}</button><p class="mut small" id="s-note">${esc(w.private)}</p></div>
+    <div id="k-out" class="sec" aria-live="polite"></div>`;
+  const placeHost = document.createElement('span'); $('#s-place').replaceWith(placeHost);
+  picker(placeHost, place, (p) => { place = p; refreshTithis(); });
+  window.addEventListener('ap-place', (e) => { place = (e as CustomEvent<PlaceInfo>).detail; refreshTithis(); });
+  const tithiName = (i: number) => `${i < 15 ? t.shukla : t.krishna} ${(a.tithi as unknown as string[])[i]}`;
+  const dateOf = () => $<HTMLInputElement>('#s-date').value;
+  const timeOf = () => $<HTMLInputElement>('#s-time').value;
+  /** Without a time, the tithis running on that date are offered; the first is the one at sunrise. */
+  function refreshTithis() {
+    const box = $('#s-tithi'), date = dateOf();
+    if (!date || timeOf() || $<HTMLInputElement>('#s-unknown').checked) { box.hidden = true; box.innerHTML = ''; return; }
+    const [y, m, d] = parts(date), list = H.tithisOnDate(zonedLocalToEpoch(place.tz, y, m, d, 12), place.tz);
+    box.hidden = false;
+    box.innerHTML = `<div class="mut small">${esc(w.pickTithi)}</div>${list.map((x, i) => `<label class="chk"><input type="radio" name="s-t" value="${x.tithi}"${i === 0 ? ' checked' : ''}> ${esc(tithiName(x.tithi))}</label>`).join('')}`;
+  }
+  ['#s-date', '#s-time'].forEach((id) => $(id).addEventListener('input', refreshTithis));
+  $('#s-unknown').addEventListener('change', refreshTithis);
+  const range = (s: { start: number; end: number }) => `${fmtTime(s.start, place.tz)} – ${fmtTime(s.end, place.tz)}`;
+  const dayLabel = (ms: number) => { const f = localFields(place.tz, ms); return `${weekdayName(lang, f.weekday)}, ${f.day} ${monthShort(lang, f.month)} ${f.year}`; };
+  const stamp = (ms: number) => { const f = localFields(place.tz, ms); return `${f.day} ${monthShort(lang, f.month)}, ${fmtTime(ms, place.tz)}`; };
+  $('#s-go').addEventListener('click', () => {
+    const note = $('#s-note'), out = $('#k-out');
+    note.textContent = w.private;
+    if (!dateOf()) { note.textContent = w.needDate; return; }
+    const [y, m, d] = parts(dateOf()), noon = zonedLocalToEpoch(place.tz, y, m, d, 12);
+    const unknown = $<HTMLInputElement>('#s-unknown').checked, time = timeOf();
+    let death: H.DeathTithi | null = null, deathMillis = noon;
+    if (!unknown) {
+      if (time) { const [hh, mm] = time.split(':').map(Number); deathMillis = zonedLocalToEpoch(place.tz, y, m, d, hh, mm); death = H.deathTithi(deathMillis); }
+      else { const pick = root.querySelector<HTMLInputElement>('input[name=s-t]:checked'); death = H.deathTithiOnDate(pick ? +pick.value : H.tithisOnDate(noon, place.tz)[0].tithi, noon); }
+    }
+    const rules: H.ShraddhaRules = { death, deathMillis, beforeHusband: $<HTMLInputElement>('#s-husband').checked, untimely: $<HTMLInputElement>('#s-untimely').checked, vaishnava: $<HTMLInputElement>('#s-vaishnava').checked };
+    const from = H.civilDay(Date.now(), place.tz).start;
+    const dates = H.shraddhaDates(rules, from, from + 3 * 366 * DAY, place.lat, place.lon, place.tz);
+    const header = death ? `<p><b>${esc(w.deathOn)}:</b> ${esc(tithiName(death.tithi))} · ${esc(lunarMonthName(lang, (death.monthSign + 3) % 12 + 1))}${death.adhik ? ` (${esc(w.adhik)})` : ''}</p>` : `<p class="mut">${esc(w.sarvapitri)}</p>`;
+    const rows = dates.map((x) => `<div class="card pad sec"><div class="eyebrow">${esc(x.kind === 'annual' ? w.annual : w.mahalaya)}</div><h3>${esc(dayLabel(x.day))}</h3>
+      <div class="kvs"><div class="card pad kv"><span class="mut small">${esc(tithiName(x.tithi))} · ${esc(w.whenTithi)}</span><b>${esc(stamp(x.tithiSpan.start))} – ${esc(stamp(x.tithiSpan.end))}</b></div>
+      <div class="card pad kv"><span class="mut small">${esc(w.aparahna)}</span><b>${esc(range(x.aparahna))}</b></div>
+      <div class="card pad kv"><span class="mut small">${esc(w.kutapa)}</span><b>${esc(range(x.kutapa))}</b></div>
+      <div class="card pad kv"><span class="mut small">${esc(w.rohina)}</span><b>${esc(range(x.rohina))}</b></div></div>
+      <p class="mut small">${esc(w.rules[x.rule])}</p></div>`).join('');
+    out.innerHTML = `<h2>${esc(w.upcoming)}</h2>${header}${rows || `<p class="mut">${esc(w.none)}</p>`}<p class="mut small">${esc(w.note)} ${esc(w.noteFirstYear)}</p>
+      <p class="sec noprint"><button class="btn" type="button" data-print>${esc(w.print)}</button></p>`;
+    out.scrollIntoView({ behavior: 'smooth' });
+  });
+  const out = $('#k-out');
+  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-print]')) { out.dataset.title = `${a.app_name} · ${w.title}`; document.title = out.dataset.title; window.print(); } });
+}
+
+if (cfg.page === 'muhurat') muhuratPage(); else if (cfg.page === 'shraddha') shraddhaPage(); else kundliPage();

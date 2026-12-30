@@ -1,5 +1,6 @@
 // Renders the Panchang of one day and the month calendar to HTML strings. The same functions run at build time (static
 // pages) and in the browser (any city, any date), so a page never differs between the two.
+import { SHRADDHA } from './shraddhaWords.ts';
 import { muhuratLines } from './muhuratView.ts';
 import type { DayData } from '../engine/day.ts';
 import { computeDay } from '../engine/day.ts';
@@ -219,6 +220,7 @@ ${dayFest.length ? festToday(dayFest, ctx, ld, tz, d.place.lat, d.place.lon) : '
 <a class="card tilecard" href="${href(ctx.lang, `calendar/${year}/${month}/`)}"><span class="tile">${icon('calendar-full', 24)}</span><b>${u.exploreCalendar}</b><span class="mut small">${u.exploreCalendarSub}</span></a>
 <a class="card tilecard" href="${href(ctx.lang, `festivals/${year}/`)}"><span class="tile">${icon('fest-festival', 24)}</span><b>${u.exploreFestivals}</b><span class="mut small">${u.exploreFestivalsSub}</span></a>
 <a class="card tilecard" href="${href(ctx.lang, 'muhurat/')}"><span class="tile">${icon('muhurat-vivah', 24)}</span><b>${u.exploreMuhurat}</b><span class="mut small">${u.exploreMuhuratSub}</span></a>
+<a class="card tilecard" href="${href(ctx.lang, 'shraddha/')}"><span class="tile">${icon('shraddha', 24)}</span><b>${SHRADDHA[ctx.lang].title}</b><span class="mut small">${SHRADDHA[ctx.lang].tileSub}</span></a>
 <a class="card tilecard" href="${href(ctx.lang, 'kundli/')}"><span class="tile">${icon('kundli-chart', 24)}</span><b>${u.exploreKundli}</b><span class="mut small">${u.exploreKundliSub}</span></a></div></section>`;
 
   const up = ctx.upcoming.length ? `<section class="in sec"><div class="eyebrow">${u.upcoming}</div><div class="rail">${ctx.upcoming.map(({ f, days }) => {

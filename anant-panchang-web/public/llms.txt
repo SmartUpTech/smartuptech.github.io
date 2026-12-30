@@ -23,5 +23,6 @@
 
 ## App
 - Muhurat Finder (marriage, griha pravesh, vehicle, naming, business dates for any city): https://smartuptech.in/anant-panchang-web/en/muhurat/
+- Shraddha Tithi Finder (annual Shraddha and Pitru Paksha dates from the date of death, with Kutapa, Rohina and Aparahna times): https://smartuptech.in/anant-panchang-web/en/shraddha/
 - Kundli and Kundli matching (birth chart, Navamsa, Vimshottari dasha, 36-point Ashtakoota): https://smartuptech.in/anant-panchang-web/en/kundli/
 - Anant Panchang for Android (notifications, widgets, saved Kundlis, PDF reports): https://play.google.com/store/apps/details?id=net.smartlogic.hinducalendar
