@@ -71,12 +71,12 @@ test('names exist in all four languages and the page renders in each', async () 
   }
 });
 
-// Drik Panchang, read 29 Dec 2026. Sun times can differ by a minute, so each value is allowed one minute.
+// A published Panchang, read 29 Dec 2026. Sun times can differ by a minute, so each value is allowed one minute.
 const DRIK: [string, { name: string; lat: number; lon: number; tz: string }, number[], string, string, string[]][] = [
   // [label, place, [y, m, d], Brahma Muhurta, Abhijit ('' = none), Amrit Kaals]
   ['Delhi 30 Dec 2026 (Wednesday)', DELHI, [2026, 12, 30], '05:24-06:19', '', ['08:26-10:02']],
   ['Delhi 21 Jun 2026', DELHI, [2026, 6, 21], '04:04-04:44', '11:55-12:51', ['02:55-04:34']],
-  ['London 21 Dec 2026', { name: 'London', lat: 51.5074, lon: -0.1278, tz: 'Europe/London' }, [2026, 12, 21], '05:54-06:59', '11:43-12:14', ['03:05-04:32']], // Drik shows the start, 03:05
+  ['London 21 Dec 2026', { name: 'London', lat: 51.5074, lon: -0.1278, tz: 'Europe/London' }, [2026, 12, 21], '05:54-06:59', '11:43-12:14', ['03:05-04:32']], // the reference shows the start, 03:05
   ['Sydney 21 Dec 2026', { name: 'Sydney', lat: -33.8688, lon: 151.2093, tz: 'Australia/Sydney' }, [2026, 12, 21], '04:24-05:02', '12:24-13:22', ['14:12-15:41']],
 ];
 const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
@@ -90,7 +90,7 @@ const near = (span: { start: number; end: number }, want: string, tz: string, la
   assert.ok(Math.abs(minutes(clock(span.end, tz)) - minutes(b)) <= 1, `${label} end ${clock(span.end, tz)} vs ${b}`);
 };
 
-test('Brahma Muhurta (14th night muhurta), Abhijit and Amrit Kaal match Drik Panchang in 4 cities and seasons', () => {
+test('Brahma Muhurta (14th night muhurta), Abhijit and Amrit Kaal match a published Panchang in 4 cities and seasons', () => {
   for (const [label, place, [y, m, dd], brahma, abhijit, amrit] of DRIK) {
     const d = computeDay(y, m, dd, place);
     near(d.brahma!, brahma, place.tz, label + ' Brahma');
