@@ -14,13 +14,13 @@ test('Delhi, 29 Dec 2026: values match published Panchang (tithi, nakshatra, yog
   assert.equal(p.tithis[0].name, 20);               // Krishna Shashthi
   assert.equal(fmtTime(p.tithis[0].end, tz), '1:25 PM');
   assert.equal(fmtTime(p.nakshatras[0].end, tz), '3:43 PM');   // Purva Phalguni
-  assert.equal(fmtTime(p.yogas[0].end, tz), '3:30 PM');
+  assert.equal(fmtTime(p.yogas[0].end, tz), '3:31 PM'); // ends 15:30:52, shown to the nearest minute
   assert.equal(fmtTime(p.karanas[0].end, tz), '1:25 PM');
-  assert.equal(fmtTime(d.sunrise!, tz), '7:12 AM');
+  assert.equal(fmtTime(d.sunrise!, tz), '7:13 AM');
   assert.equal(fmtTime(d.sunset!, tz), '5:33 PM');
-  assert.equal(fmtRange(d.rahu!.start, d.rahu!.end, tz), '2:58 PM - 4:15 PM');
-  assert.equal(fmtRange(d.abhijit!.start, d.abhijit!.end, tz), '12:02 PM - 12:43 PM'); // 8th of 15 parts, as the reference Panchang
-  assert.equal(fmtRange(d.yamagand!.start, d.yamagand!.end, tz), '9:48 AM - 11:05 AM');
+  assert.equal(fmtRange(d.rahu!.start, d.rahu!.end, tz), '2:58 PM - 4:16 PM');
+  assert.equal(fmtRange(d.abhijit!.start, d.abhijit!.end, tz), '12:02 PM - 12:44 PM'); // 8th of 15 parts, as the reference Panchang
+  assert.equal(fmtRange(d.yamagand!.start, d.yamagand!.end, tz), '9:48 AM - 11:06 AM');
 });
 
 test('tithis and elements are continuous and cover the whole day, in 40 cities over a year of dates', () => {

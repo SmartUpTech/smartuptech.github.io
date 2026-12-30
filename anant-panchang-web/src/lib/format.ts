@@ -14,15 +14,18 @@ export function addDays(y: number, m: number, d: number, n: number) {
 }
 export const daysInMonth = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 
-/** 7:12 AM. Western digits and AM/PM in every language: unambiguous, and what the app's share cards use. */
+/** Every time shown is rounded to the nearest minute, like the app (DayParts.nearestMinute). */
+const nearestMinute = (ms: number) => Math.floor((ms + 30_000) / 60_000) * 60_000;
+
+/** 7:13 AM. Western digits and AM/PM in every language: unambiguous, and what the app's share cards use. */
 export function fmtTime(ms: number, tz: string): string {
-  const f = localFields(tz, ms);
+  const f = localFields(tz, nearestMinute(ms));
   const h12 = f.hour % 12 === 0 ? 12 : f.hour % 12;
   return `${h12}:${pad(f.minute)} ${f.hour < 12 ? 'AM' : 'PM'}`;
 }
 export const fmtRange = (a: number, b: number, tz: string) => `${fmtTime(a, tz)} - ${fmtTime(b, tz)}`;
 export function fmtHM(ms: number, tz: string): string {
-  const f = localFields(tz, ms);
+  const f = localFields(tz, nearestMinute(ms));
   return `${pad(f.hour)}:${pad(f.minute)}`;
 }
 /** Local calendar date of an instant, as a string. */
